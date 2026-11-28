@@ -41,6 +41,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Install iSH build dependencies
+        run: |
+          python3 -m pip install meson ninja
+          brew install llvm
+          echo "DYLIX_LLD=$(brew --prefix llvm)/bin/ld.lld" >> $GITHUB_ENV
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
