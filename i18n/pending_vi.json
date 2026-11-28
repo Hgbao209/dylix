@@ -4,7 +4,7 @@
     {
       "key": "\n\n<project_context>\n以下为用户选择的本机附件索引；小文本正文可能已在上方附上，其余内容按需调用 read_attachment，使用 ID 和行号分段读取。路径是显示名称，不是服务器路径；附件不授予项目修改权限。\n%@\n</project_context>",
       "suggested": "",
-      "translation": "\n\n<dự án_bối cảnh>\nDưới đây là chỉ mục đính kèm gốc do người dùng chọn; phần nội dung văn bản nhỏ có thể đã được đính kèm ở trên, phần nội dung còn lại được đọc theo từng phân đoạn sử dụng ID và số dòng bằng cách gọi read_attachment theo yêu cầu. Đường dẫn là tên hiển thị, không phải đường dẫn máy chủ; tệp đính kèm không cấp quyền sửa đổi dự án.\n%@\n</project_context>",
+      "translation": "\n\n<project_context>\nDưới đây là chỉ mục tệp đính kèm cục bộ do người dùng chọn; nội dung văn bản ngắn có thể đã được đính kèm ở trên, phần còn lại gọi read_attachment theo ID và số dòng khi cần. Đường dẫn là tên hiển thị, không phải đường dẫn máy chủ; tệp đính kèm không cấp quyền sửa đổi dự án.\n%@\n</project_context>",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIChat.m:689"
@@ -31,7 +31,7 @@
     {
       "key": "\n\n分享和灵动岛扩展也需匹配。更改 Bundle ID 可能成为新应用，请先备份项目和会话。",
       "suggested": "",
-      "translation": "\n\nViệc chia sẻ và mở rộng Đảo thông minh cũng cần phải phù hợp. Việc thay đổi ID gói có thể trở thành một ứng dụng mới, vui lòng sao lưu dự án và phiên trước.",
+      "translation": "\n\nTiện ích mở rộng Chia sẻ và Dynamic Island cũng cần khớp. Thay đổi Bundle ID có thể tạo thành ứng dụng mới, vui lòng sao lưu dự án và phiên trước.",
       "count": 1,
       "occurrences": [
         "App/AI/Attachments/TFAIDirectoryPickerDiagnostics.m:54"
@@ -94,7 +94,7 @@
     {
       "key": "\n前往官网后展开获取界面，不会自动下载。",
       "suggested": "",
-      "translation": "\nTruy cập trang web chính thức và mở rộng giao diện mua lại. Nó sẽ không được tải xuống tự động.",
+      "translation": "\nMở trang web chính thức và mở rộng giao diện tải về, sẽ không tự động tải xuống.",
       "count": 1,
       "occurrences": [
         "App/AI/Resources/DXAppUpdateUI.m:36"
@@ -112,7 +112,7 @@
     {
       "key": "\n故障线程：%lu\n",
       "suggested": "",
-      "translation": "\nChủ đề lỗi: %lu\n",
+      "translation": "\nLuồng (thread) bị lỗi: %lu\n",
       "count": 1,
       "occurrences": [
         "App/RuntimeDiagnostics.m:84"
@@ -130,7 +130,7 @@
     {
       "key": "\n未找到故障线程。",
       "suggested": "",
-      "translation": "\nKhông tìm thấy chủ đề lỗi.",
+      "translation": "\nKhông tìm thấy luồng (thread) bị lỗi.",
       "count": 1,
       "occurrences": [
         "App/RuntimeDiagnostics.m:83"
@@ -157,7 +157,7 @@
     {
       "key": "\n预算紧张后进一步缩小结果预览：%@ 次",
       "suggested": "",
-      "translation": "\nThu hẹp hơn nữa kết quả sau khi ngân sách eo hẹp Xem trước: %@ lần",
+      "translation": "\nThu nhỏ thêm bản xem trước kết quả khi hạn mức eo hẹp: %@ lần",
       "count": 1,
       "occurrences": [
         "App/AI/Core/TFAIContextProjection.m:124"
@@ -220,7 +220,7 @@
     {
       "key": " · 头文件",
       "suggested": "",
-      "translation": " ·Tệp tiêu đề",
+      "translation": " · Tệp tiêu đề",
       "count": 2,
       "occurrences": [
         "App/AI/Attachments/TFAIAttachmentNames.h:8",
@@ -302,7 +302,7 @@
     {
       "key": " · 系统允许期间继续处理",
       "suggested": "",
-      "translation": " · Hệ thống cho phép tiếp tục xử lý trong kỳ",
+      "translation": " · Tiếp tục xử lý trong thời gian hệ thống cho phép",
       "count": 1,
       "occurrences": [
         "App/AI/Core/AIRuntime.m:148"
@@ -549,7 +549,7 @@
     {
       "key": "(?:circle|圆形|圆)",
       "suggested": "",
-      "translation": "(?:vòng tròn|vòng tròn|vòng tròn)",
+      "translation": "(?:circle|圆形|圆|hình tròn|tròn)",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:13"
@@ -558,7 +558,7 @@
     {
       "key": "(?:square|正方形|方形)",
       "suggested": "",
-      "translation": "(?:vuông|vuông|vuông)",
+      "translation": "(?:square|正方形|方形|hình vuông|vuông)",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:13"
@@ -567,7 +567,7 @@
     {
       "key": "(?i)%@\\s*(?:is|=|:|：|是|为|的颜色是|的颜色为|color\\s*is|colour\\s*is)?\\s*(red|blue|green|yellow|红色?|蓝色?|绿色?|黄色?)(?![a-z])",
       "suggested": "",
-      "translation": "(?i)%@\\s*(?:is|=|:|:|is|is|màu là|màu là|color\\s*is|colour\\s*is)?\\s*(đỏ|xanh dương|xanh lục|vàng|đỏ?|xanh lam?|xanh lục?|vàng?)(?![a-z])",
+      "translation": "(?i)%@\\s*(?:is|=|:|：|是|为|的颜色是|的颜色为|color\\s*is|colour\\s*is|màu là)?\\s*(red|blue|green|yellow|红色?|蓝色?|绿色?|黄色?|đỏ|xanh dương|xanh lam|xanh lục|vàng)(?![a-z])",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:13"
@@ -576,7 +576,7 @@
     {
       "key": "(?i)(red|blue|green|yellow|红色?|蓝色?|绿色?|黄色?)\\s*(?:的\\s*)?%@",
       "suggested": "",
-      "translation": "(?i)(đỏ|xanh dương|xanh lục|vàng|đỏ?|xanh lam?|xanh lục?|vàng?)\\s*(?:\\s*)?%@",
+      "translation": "(?i)(red|blue|green|yellow|红色?|蓝色?|绿色?|黄色?|đỏ|xanh dương|xanh lam|xanh lục|vàng)\\s*(?:的\\s*)?%@",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:13"
@@ -585,7 +585,7 @@
     {
       "key": "(?i)\\b(or|maybe|perhaps|guess|not|cannot)\\b|可能|或者|也许|看不",
       "suggested": "",
-      "translation": "(?i)\\b(hoặc|có thể|có lẽ|đoán|không|không thể)\\b|có thể|hoặc|có thể|không thể thấy",
+      "translation": "(?i)\\b(or|maybe|perhaps|guess|not|cannot)\\b|可能|或者|也许|看不|hoặc|có thể|có lẽ|đoán|không thể",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:13"
@@ -594,7 +594,7 @@
     {
       "key": "(重复.{0,10}[0-9一二三四五六七八九十百]+次|重复输出|重复写|原样重复|repeat.{0,24}(times|exactly)|verbatim)",
       "suggested": "",
-      "translation": "(Lặp lại.{0,10 tính năng",
+      "translation": "(重复.{0,10}[0-9一二三四五六七八九十百]+次|重复输出|重复写|原样重复|repeat.{0,24}(times|exactly)|verbatim|lặp lại.{0,10}[0-9]+\\s*lần)",
       "count": 1,
       "occurrences": [
         "App/AI/Core/TFAITextLoop.h:6"
@@ -612,7 +612,7 @@
     {
       "key": "<<<<<<< 本地\n%@\n=======\n%@\n>>>>>>> 合入方\n",
       "suggested": "",
-      "translation": "<<<<<<< địa phương\n%@\n=======\n%@\n>>>>>>> Bên hội nhập\n",
+      "translation": "<<<<<<< Cục bộ\n%@\n=======\n%@\n>>>>>>> Nhánh gộp vào\n",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:226"
@@ -630,7 +630,7 @@
     {
       "key": "AI 可推送当前项目的提交。首次确认实际远端与分支，随后相同目标自动上传；目标变化后再次确认。下载权限单独控制。",
       "suggested": "",
-      "translation": "AI có thể thúc đẩy các cam kết cho dự án hiện tại. Xác nhận đầu cuối và nhánh từ xa thực tế lần đầu tiên, sau đó tự động tải lên cùng một mục tiêu; xác nhận lại sau khi mục tiêu thay đổi. Quyền tải xuống được kiểm soát riêng lẻ.",
+      "translation": "AI có thể đẩy (push) các commit của dự án hiện tại. Xác nhận remote và nhánh ở lần đầu, các lần sau tự động đẩy lên cùng đích; nếu đổi đích sẽ hỏi lại. Quyền tải xuống được kiểm soát riêng.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIChat.m:674"
@@ -738,7 +738,7 @@
     {
       "key": "Anthropic 短时缓存",
       "suggested": "",
-      "translation": "Bộ nhớ đệm ngắn hạn nhân tạo",
+      "translation": "Bộ nhớ đệm ngắn hạn Anthropic",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:142"
@@ -756,7 +756,7 @@
     {
       "key": "Claude · thinking 预算",
       "suggested": "",
-      "translation": "Claude · tư duy ngân sách",
+      "translation": "Claude · hạn mức suy luận (thinking)",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:6"
@@ -856,7 +856,7 @@
     {
       "key": "Documents/头文件导出",
       "suggested": "",
-      "translation": "Xuất tài liệu/tệp tiêu đề",
+      "translation": "Documents/Xuất header",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:31"
@@ -865,7 +865,7 @@
     {
       "key": "Documents/接收文件",
       "suggested": "",
-      "translation": "Tài liệu/Nhận hồ sơ",
+      "translation": "Documents/Tệp đã nhận",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:31"
@@ -874,7 +874,7 @@
     {
       "key": "Documents/构建产物",
       "suggested": "",
-      "translation": "Tài liệu/Sản phẩm xây dựng",
+      "translation": "Documents/Bản dựng",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:31"
@@ -919,7 +919,7 @@
     {
       "key": "Dylix 是在 iPhone 本机工作的插件开发工具。\n\n• 创建、打开与压缩包导入项目，管理最近与本机项目。\n• 文件编辑、语法着色、行号、查找替换、错误位置跳转。\n• Makefile 常用静态配置识别、Objective-C / C / C++ / Objective-C++、多 Logos 源文件构建。\n• 导出 dylib 与 DEB，按项目覆盖全局构建设置，自定义产物名称。\n• 实时构建日志、结果导出、离线诊断与兼容修复。\n• Git 本地暂存、提交、差异、历史、分支合并、版本恢复与撤回。\n• HTTPS 克隆、获取、拉取、推送；冲突逐文件处理；认证令牌存钥匙串。",
       "suggested": "",
-      "translation": "Dylix là một công cụ phát triển plug-in hoạt động tự nhiên trên iPhone.\n\n• Tạo, mở và nhập các dự án vào các gói nén và quản lý các dự án gần đây và cục bộ.\n• Chỉnh sửa tập tin, tô màu cú pháp, đánh số dòng, tìm và thay thế, nhảy vị trí lỗi.\n• Makefile thường được sử dụng để nhận dạng cấu hình tĩnh, Objective-C / C / C++ / Objective-C++ và xây dựng tệp nguồn nhiều Logo.\n• Xuất dylib và DEB, ghi đè cài đặt bản dựng chung trên cơ sở từng dự án và tùy chỉnh tên sản phẩm.\n• Nhật ký xây dựng thời gian thực, xuất kết quả, chẩn đoán ngoại tuyến và sửa chữa tương thích.\n• Dàn dựng cục bộ Git, cam kết, sự khác biệt, lịch sử, sáp nhập nhánh, khôi phục và rút lại phiên bản.\n• HTTPS sao chép, lấy, kéo, đẩy; xung đột được xử lý từng tập tin; mã thông báo xác thực được lưu trữ trong móc khóa.",
+      "translation": "Dylix là công cụ phát triển tweak chạy trực tiếp trên iPhone.\n\n• Tạo, mở và nhập dự án từ gói nén, quản lý dự án gần đây và trên máy.\n• Chỉnh sửa tệp, tô màu cú pháp, số dòng, tìm & thay thế, nhảy đến vị trí lỗi.\n• Nhận diện cấu hình tĩnh Makefile, hỗ trợ Objective-C / C / C++ / Objective-C++ và build nhiều tệp nguồn Logos.\n• Xuất dylib và DEB, ghi đè cấu hình build chung theo từng dự án, tùy chỉnh tên tệp xuất.\n• Nhật ký build thời gian thực, xuất kết quả, chẩn đoán ngoại tuyến và sửa lỗi tương thích.\n• Git cục bộ: stage, commit, diff, lịch sử, gộp nhánh, khôi phục và hoàn tác phiên bản.\n• HTTPS clone, fetch, pull, push; xử lý xung đột theo từng tệp; lưu token xác thực trong Keychain.",
       "count": 1,
       "occurrences": [
         "App/Studio.m:330"
@@ -1028,7 +1028,7 @@
     {
       "key": "GitHub 令牌",
       "suggested": "",
-      "translation": "mã thông báo GitHub",
+      "translation": "token GitHub",
       "count": 2,
       "occurrences": [
         "App/AI/UI/TFAIWebSettings.m:14",
@@ -1038,7 +1038,7 @@
     {
       "key": "GitHub 拒绝此操作：请检查令牌仓库范围、创建仓库权限、组织策略或 API 频率限制。细粒度 PAT 创建个人仓库通常需要 Administration 写权限；后续推送还需 Contents 写权限。",
       "suggested": "",
-      "translation": "GitHub đang từ chối hoạt động này: Vui lòng kiểm tra phạm vi kho lưu trữ mã thông báo, tạo quyền của kho lưu trữ, chính sách tổ chức hoặc giới hạn tần suất API. PAT chi tiết thường yêu cầu quyền viết của Quản trị viên để tạo kho cá nhân; lần đẩy tiếp theo cũng yêu cầu quyền ghi Nội dung.",
+      "translation": "GitHub đang từ chối hoạt động này: Vui lòng kiểm tra phạm vi kho lưu trữ token, tạo quyền của kho lưu trữ, chính sách tổ chức hoặc giới hạn tần suất API. PAT chi tiết thường yêu cầu quyền viết của Quản trị viên để tạo kho cá nhân; lần đẩy tiếp theo cũng yêu cầu quyền ghi Nội dung.",
       "count": 1,
       "occurrences": [
         "App/GitHubRepositories.m:26"
@@ -1047,7 +1047,7 @@
     {
       "key": "GitHub 拒绝访问，可能涉及令牌权限、仓库访问权限或请求限流；本次响应未提供明确的额度耗尽标记",
       "suggested": "",
-      "translation": "GitHub từ chối quyền truy cập, điều này có thể liên quan đến quyền truy cập mã thông báo, quyền truy cập kho hoặc yêu cầu điều tiết; phản hồi này không cung cấp dấu hiệu hết hạn ngạch rõ ràng",
+      "translation": "GitHub từ chối quyền truy cập, điều này có thể liên quan đến quyền truy cập token, quyền truy cập kho hoặc yêu cầu điều tiết; phản hồi này không cung cấp dấu hiệu hết hạn ngạch rõ ràng",
       "count": 1,
       "occurrences": [
         "App/AI/Tools/TFAIWebTools.m:56"
@@ -1056,7 +1056,7 @@
     {
       "key": "GitHub 认证未通过，请在 AI 设置 → 联网检索检查专用 GitHub 令牌",
       "suggested": "",
-      "translation": "Xác thực GitHub không thành công, vui lòng kiểm tra mã thông báo GitHub chuyên dụng trong Cài đặt AI → Truy xuất mạng",
+      "translation": "Xác thực GitHub không thành công, vui lòng kiểm tra token GitHub chuyên dụng trong Cài đặt AI → Truy xuất mạng",
       "count": 1,
       "occurrences": [
         "App/AI/Tools/TFAIWebTools.m:51"
@@ -1147,7 +1147,7 @@
     {
       "key": "IPA 保留本机 · AI 可调用导出",
       "suggested": "",
-      "translation": "IPA vẫn giữ nguyên · Xuất khẩu có thể gọi bằng AI",
+      "translation": "Giữ IPA trên máy · AI có thể gọi xuất tệp",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISentAttachments.m:13"
@@ -1156,7 +1156,7 @@
     {
       "key": "IPA 应用归档 · 逐映像检查加密状态",
       "suggested": "",
-      "translation": "Kho lưu trữ ứng dụng IPA · Kiểm tra trạng thái mã hóa trên cơ sở từng hình ảnh",
+      "translation": "Archive ứng dụng IPA · Kiểm tra trạng thái mã hóa từng image",
       "count": 1,
       "occurrences": [
         "App/Incoming/TFIncoming.m:11"
@@ -1165,7 +1165,7 @@
     {
       "key": "Info.plist白名单元数据",
       "suggested": "",
-      "translation": "Dữ liệu ô tên trắng info.plist",
+      "translation": "Metadata whitelist của Info.plist",
       "count": 1,
       "occurrences": [
         "App/AI/Registry/TFAIToolIsolation.m:44"
@@ -1192,7 +1192,7 @@
     {
       "key": "Key 剩余额度",
       "suggested": "",
-      "translation": "Số dư chính còn lại",
+      "translation": "Hạn mức Key còn lại",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIUsageUI.m:74"
@@ -1201,7 +1201,7 @@
     {
       "key": "Key 额度",
       "suggested": "",
-      "translation": "Số tiền chính",
+      "translation": "Hạn mức Key",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIUsageUI.m:10"
@@ -1237,7 +1237,7 @@
     {
       "key": "Linux 导出",
       "suggested": "",
-      "translation": "Xuất khẩu Linux",
+      "translation": "Xuất từ Linux",
       "count": 1,
       "occurrences": [
         "App/AI/Actions/TFAISessionResources.m:23"
@@ -1374,7 +1374,7 @@
     {
       "key": "Linux 逆向工具",
       "suggested": "",
-      "translation": "Công cụ kỹ thuật đảo ngược Linux",
+      "translation": "Công cụ dịch ngược Linux",
       "count": 1,
       "occurrences": [
         "App/AI/Registry/TFAIToolRegistryUI.m:63"
@@ -1474,7 +1474,7 @@
     {
       "key": "MCP 配置或钥匙串保存失败（%d），未应用更改；请检查 App 签名权限",
       "suggested": "",
-      "translation": "Cấu hình MCP hoặc lưu chuỗi khóa không thành công (%d), các thay đổi không được áp dụng; vui lòng kiểm tra quyền ký ứng dụng",
+      "translation": "Cấu hình MCP hoặc lưu Keychain không thành công (%d), các thay đổi không được áp dụng; vui lòng kiểm tra quyền ký ứng dụng",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIMCP.m:72"
@@ -1510,7 +1510,7 @@
     {
       "key": "Makefile else 缺少条件或重复出现",
       "suggested": "",
-      "translation": "Điều kiện khác của Makefile bị thiếu hoặc lặp lại",
+      "translation": "Điều kiện else trong Makefile bị thiếu hoặc lặp lại",
       "count": 1,
       "occurrences": [
         "App/TheosMakefile.m:148"
@@ -1528,7 +1528,7 @@
     {
       "key": "Makefile include 循环或层级过深",
       "suggested": "",
-      "translation": "Vòng lặp bao gồm tệp Makefile hoặc cấp độ quá sâu",
+      "translation": "Makefile include bị lặp vòng hoặc lồng quá sâu",
       "count": 1,
       "occurrences": [
         "App/TheosMakefile.m:125"
@@ -1537,7 +1537,7 @@
     {
       "key": "Makefile include 超出工程目录",
       "suggested": "",
-      "translation": "Makefile bao gồm vượt quá thư mục dự án",
+      "translation": "Makefile include vượt ra ngoài thư mục dự án",
       "count": 2,
       "occurrences": [
         "App/TheosMakefile.m:127",
@@ -1592,7 +1592,7 @@
     {
       "key": "Objective-C 方法",
       "suggested": "",
-      "translation": "Phương pháp Objective-C",
+      "translation": "Phương thức Objective-C",
       "count": 1,
       "occurrences": [
         "App/Studio.m:1104"
@@ -1601,7 +1601,7 @@
     {
       "key": "PAT · 已保存到钥匙串",
       "suggested": "",
-      "translation": "PAT · đã lưu vào móc khóa",
+      "translation": "PAT · đã lưu vào Keychain",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:18"
@@ -1637,7 +1637,7 @@
     {
       "key": "Qwen · 开关与 token 预算",
       "suggested": "",
-      "translation": "Qwen · Ngân sách chuyển đổi và mã thông báo",
+      "translation": "Qwen · Công tắc và hạn mức token",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:6"
@@ -1646,7 +1646,7 @@
     {
       "key": "Responses 服务端因内容过滤提前结束，本轮工具未执行；请调整请求内容。",
       "suggested": "",
-      "translation": "Phản hồi Máy chủ kết thúc sớm do lọc nội dung và vòng công cụ này không được thực thi; vui lòng điều chỉnh nội dung yêu cầu.",
+      "translation": "Máy chủ Responses kết thúc sớm do bộ lọc nội dung, lượt công cụ này chưa được thực thi; vui lòng điều chỉnh nội dung yêu cầu.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:142"
@@ -1655,7 +1655,7 @@
     {
       "key": "Responses 服务端返回 %@（%@），本轮工具未执行。可检查供应商日志或切换其支持的 Chat Completions 协议；不会自动重试扣费。",
       "suggested": "",
-      "translation": "Phản hồi Máy chủ trả về %@ (%@) và vòng công cụ này chưa được thực thi. Bạn có thể kiểm tra nhật ký của nhà cung cấp hoặc chuyển đổi các giao thức Hoàn thành trò chuyện mà nó hỗ trợ; các khoản phí sẽ không được tự động thử lại.",
+      "translation": "Máy chủ Responses trả về %@ (%@), lượt công cụ này chưa được thực thi. Hãy kiểm tra nhật ký nhà cung cấp hoặc chuyển sang giao thức Chat Completions tương thích; không tự động thử lại gây tốn phí.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:146"
@@ -1664,7 +1664,7 @@
     {
       "key": "Responses 输出额度已耗尽（包含模型思考和正文），本轮工具未执行。可降低思考强度或拆分任务后继续；已完成的操作不会自动重放。",
       "suggested": "",
-      "translation": "Phản hồi Hạn ngạch đầu ra đã hết (bao gồm cả tư duy mô hình và văn bản), và đợt công cụ này vẫn chưa được thực thi. Bạn có thể giảm cường độ suy nghĩ hoặc tiếp tục sau khi chia nhỏ nhiệm vụ; các hoạt động đã hoàn thành sẽ không được tự động phát lại.",
+      "translation": "Hạn ngạch đầu ra Responses đã hết (gồm cả suy luận và nội dung), lượt công cụ này chưa được thực thi. Hãy giảm mức suy luận hoặc chia nhỏ tác vụ để tiếp tục; thao tác đã xong sẽ không chạy lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:141"
@@ -1765,7 +1765,7 @@
     {
       "key": "XZ / LZMA 压缩",
       "suggested": "",
-      "translation": "Nén Hz/LZMA",
+      "translation": "Nén XZ / LZMA",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHPackageCatalog.h:24"
@@ -1820,7 +1820,7 @@
     {
       "key": "control 缺少字段：",
       "suggested": "",
-      "translation": "điều khiển bị thiếu trường:",
+      "translation": "Tệp control thiếu trường:",
       "count": 1,
       "occurrences": [
         "App/DebPackage.m:125"
@@ -1838,7 +1838,7 @@
     {
       "key": "field 必须选择原始结果的文本字段，不能与 offset/limit 混用。 ",
       "suggested": "",
-      "translation": "trường phải chọn trường văn bản của kết quả ban đầu và không thể trộn lẫn với phần bù/giới hạn. ",
+      "translation": "Tham số field phải chọn trường văn bản của kết quả gốc, không dùng chung với offset/limit. ",
       "count": 1,
       "occurrences": [
         "App/AI/Core/TFAIContextProjection.m:94"
@@ -1856,7 +1856,7 @@
     {
       "key": "headers 必须是字典",
       "suggested": "",
-      "translation": "tiêu đề phải là từ điển",
+      "translation": "headers phải là một đối tượng (dictionary)",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIMCP.m:68"
@@ -1901,7 +1901,7 @@
     {
       "key": "if 条件",
       "suggested": "",
-      "translation": "nếu có điều kiện",
+      "translation": "điều kiện if",
       "count": 1,
       "occurrences": [
         "App/Studio.m:1104"
@@ -1928,7 +1928,7 @@
     {
       "key": "offset 应位于完整字符边界。",
       "suggested": "",
-      "translation": "phần bù phải nằm trên ranh giới ký tự đầy đủ.",
+      "translation": "offset phải nằm đúng ranh giới ký tự đầy đủ.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentContext.m:65"
@@ -1937,7 +1937,7 @@
     {
       "key": "offset 超出记忆范围。",
       "suggested": "",
-      "translation": "Phần bù vượt quá phạm vi bộ nhớ.",
+      "translation": "offset vượt quá phạm vi bộ nhớ.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentContext.m:63"
@@ -1982,7 +1982,7 @@
     {
       "key": "{\"mcpServers\":{\"本地服务\":{\"transport\":\"stdio\",\"command\":\"/usr/bin/python3\",\"args\":[]}}}",
       "suggested": "",
-      "translation": "{\"mcpServers\":{\"Dịch vụ cục bộ\":{\"transport://stdio\",\"command\":/usr/bin/python3\",\"args\":[]}}}",
+      "translation": "{\"mcpServers\":{\"Dịch vụ cục bộ\":{\"transport\":\"stdio\",\"command\":\"/usr/bin/python3\",\"args\":[]}}}",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:77"
@@ -2100,7 +2100,7 @@
     {
       "key": "下载中断；可再次选择继续，若续传数据失效请重新下载",
       "suggested": "",
-      "translation": "Quá trình tải xuống bị gián đoạn; bạn có thể chọn tiếp tục lại. Nếu dữ liệu sơ yếu lý lịch không thành công, vui lòng tải xuống lại.",
+      "translation": "Quá trình tải xuống bị gián đoạn; bạn có thể chọn tải tiếp. Nếu dữ liệu tải tiếp bị lỗi, vui lòng tải lại từ đầu.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRootCatalog.m:29"
@@ -2347,7 +2347,7 @@
     {
       "key": "不能重复请求头或覆盖传输字段；User-Agent 请使用专用设置。",
       "suggested": "",
-      "translation": "Bạn không thể lặp lại tiêu đề yêu cầu hoặc ghi đè các trường truyền tải; sử dụng cài đặt riêng tư cho Tác nhân người dùng.",
+      "translation": "Không lặp lại header hoặc ghi đè các trường transport; User-Agent hãy dùng cài đặt riêng.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:118"
@@ -2430,7 +2430,7 @@
     {
       "key": "交互需要当前 observe 返回的 snapshot；旧页面令牌已失效",
       "suggested": "",
-      "translation": "Tương tác yêu cầu ảnh chụp nhanh được trả về bởi lượt theo dõi hiện tại; mã thông báo trang cũ đã hết hạn",
+      "translation": "Tương tác yêu cầu ảnh chụp nhanh được trả về bởi lượt theo dõi hiện tại; token trang cũ đã hết hạn",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIWebDOM.m:25"
@@ -2592,7 +2592,7 @@
     {
       "key": "仅对 api.anthropic.com 官方 Messages 请求添加短时缓存断点，不发送保活请求。命中与价格取决于服务商；OpenAI 等自动缓存不受此开关影响。兼容中转不添加此字段。",
       "suggested": "",
-      "translation": "Chỉ thêm các điểm dừng bộ đệm ngắn hạn vào các yêu cầu Tin nhắn chính thức của api.anthropic.com và không gửi các yêu cầu duy trì. Lượt truy cập và giá cả phụ thuộc vào nhà cung cấp dịch vụ; bộ nhớ đệm tự động như OpenAI không bị ảnh hưởng bởi việc chuyển đổi này. Phương tiện công cộng tương thích không thêm trường này.",
+      "translation": "Chỉ thêm điểm ngắt cache ngắn hạn cho yêu cầu Messages chính thức của api.anthropic.com, không gửi yêu cầu giữ kết nối. Tỷ lệ trúng và giá tùy nhà cung cấp; cache tự động như OpenAI không bị ảnh hưởng. Proxy trung chuyển tương thích sẽ không thêm trường này.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:139"
@@ -2601,7 +2601,7 @@
     {
       "key": "仅开启思考，不承诺强度",
       "suggested": "",
-      "translation": "Chỉ cởi mở để suy nghĩ, không cam kết về cường độ",
+      "translation": "Chỉ bật suy luận, không cam kết mức độ",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:29"
@@ -2637,7 +2637,7 @@
     {
       "key": "仅本机",
       "suggested": "",
-      "translation": "Máy này chỉ",
+      "translation": "Chỉ trên máy này",
       "count": 1,
       "occurrences": [
         "App/Remote/DXRemoteSettings.m:95"
@@ -2835,7 +2835,7 @@
     {
       "key": "任务已完成，结果供父会话核对",
       "suggested": "",
-      "translation": "Nhiệm vụ đã hoàn thành, kết quả có sẵn để xác minh trước phiên họp phụ huynh",
+      "translation": "Tác vụ đã hoàn tất, kết quả đã sẵn sàng để phiên chính đối chiếu",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAISubtasks.m:15"
@@ -3075,7 +3075,7 @@
     {
       "key": "使用 mcpServers JSON，最多 32 项；支持 HTTP 或显式 transport:stdio。",
       "suggested": "",
-      "translation": "Sử dụng mcpServers JSON, tối đa 32 mục; hỗ trợ HTTP hoặc truyền tải rõ ràng: stdio.",
+      "translation": "Dùng JSON mcpServers, tối đa 32 mục; hỗ trợ HTTP hoặc transport:stdio rõ ràng.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIMCP.m:65"
@@ -3138,7 +3138,7 @@
     {
       "key": "保存实际文件后重新计时，连续编辑合并成一次提交。范围 5～3600 秒。",
       "suggested": "",
-      "translation": "Sau khi lưu tệp thực tế và đặt lại thời gian, các chỉnh sửa liên tiếp sẽ được hợp nhất thành một cam kết. Phạm vi: 5 ~ 3600 giây.",
+      "translation": "Sau khi lưu tệp thực tế và đặt lại thời gian, các chỉnh sửa liên tiếp sẽ được hợp nhất thành một commit. Phạm vi: 5 ~ 3600 giây.",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:119"
@@ -3229,7 +3229,7 @@
     {
       "key": "保留",
       "suggested": "",
-      "translation": "Dự trữ",
+      "translation": "Giữ lại",
       "count": 8,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:26",
@@ -3462,7 +3462,7 @@
     {
       "key": "先校验官方归档并导入独立 fakefs，再安排下次重启切换。当前环境保持运行；切换前完整备份，可恢复快照。切换影响全部终端，已安装工具随所选环境变化；请先打开一次终端创建共享环境。",
       "suggested": "",
-      "translation": "Trước tiên, hãy xác minh kho lưu trữ chính thức và nhập các bản giả mạo độc lập, sau đó sắp xếp công tắc khởi động lại tiếp theo. Môi trường hiện tại vẫn đang chạy; một bản sao lưu hoàn chỉnh trước khi chuyển đổi và các ảnh chụp nhanh có thể được khôi phục. Việc chuyển đổi ảnh hưởng đến tất cả các Terminal và các công cụ được cài đặt sẽ thay đổi theo môi trường đã chọn; vui lòng mở terminal một lần để tạo môi trường chia sẻ.",
+      "translation": "Trước tiên xác minh archive chính thức và nhập fakefs độc lập, rồi lên lịch chuyển ở lần khởi động sau. Môi trường hiện tại vẫn chạy; sao lưu đầy đủ trước khi chuyển và có thể khôi phục snapshot. Việc chuyển ảnh hưởng đến mọi Terminal; công cụ đã cài thay đổi theo môi trường đã chọn. Hãy mở Terminal một lần để tạo môi trường dùng chung.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRootCatalogUI.m:18"
@@ -3498,7 +3498,7 @@
     {
       "key": "全局 GLOBAL.md",
       "suggested": "",
-      "translation": "GLOBAL.md dùng chung",
+      "translation": "GLOBAL.md toàn cục",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:33"
@@ -3681,7 +3681,7 @@
     {
       "key": "关联完成",
       "suggested": "",
-      "translation": "Hiệp hội đã hoàn thành",
+      "translation": "Đã liên kết xong",
       "count": 1,
       "occurrences": [
         "App/Studio.m:1486"
@@ -3728,7 +3728,7 @@
     {
       "key": "关键词最长200字。",
       "suggested": "",
-      "translation": "Độ dài tối đa của từ khóa là 200 từ.",
+      "translation": "Từ khóa tối đa 200 ký tự.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentContext.m:60"
@@ -3776,7 +3776,7 @@
     {
       "key": "关闭思考",
       "suggested": "",
-      "translation": "Suy nghĩ khép kín",
+      "translation": "Tắt chế độ suy luận",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:73"
@@ -4104,7 +4104,7 @@
     {
       "key": "分支、暂存、获取、合并与冲突处理",
       "suggested": "",
-      "translation": "Phân nhánh, dàn dựng, tìm nạp, hợp nhất và xử lý xung đột",
+      "translation": "Phân nhánh, staging, tìm nạp, hợp nhất và xử lý xung đột",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:190"
@@ -4755,7 +4755,7 @@
     {
       "key": "反汇编与对象文件分析",
       "suggested": "",
-      "translation": "Tháo gỡ và phân tích tập tin đối tượng",
+      "translation": "Dịch ngược (disassemble) và phân tích tệp đối tượng",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHPackageCatalog.h:19"
@@ -4837,7 +4837,7 @@
     {
       "key": "取消下载并保留续传",
       "suggested": "",
-      "translation": "Hủy tải xuống và tiếp tục tiếp tục",
+      "translation": "Hủy tải xuống và giữ dữ liệu tải tiếp",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRootCatalogUI.m:11"
@@ -4882,7 +4882,7 @@
     {
       "key": "取消暂存…",
       "suggested": "",
-      "translation": "Hủy dàn dựng…",
+      "translation": "Hủy stage…",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:193"
@@ -5367,7 +5367,7 @@
     {
       "key": "命令已取消",
       "suggested": "",
-      "translation": "Lệnh đã bị hủy",
+      "translation": "Đã hủy lệnh",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:464"
@@ -5580,7 +5580,7 @@
     {
       "key": "填写 JSON 对象，例如 {\"X-Client-Name\":\"my-client\"}。值只存钥匙串，不向模型提供。Authorization 会覆盖默认 API 密钥鉴权；User-Agent 使用专用入口。填 {} 清除。",
       "suggested": "",
-      "translation": "Điền vào đối tượng JSON, ví dụ {\"X-Client-Name:\"my-client\"}. Giá trị chỉ được lưu trữ trong móc khóa và không được cung cấp cho mô hình. Ủy quyền ghi đè xác thực khóa API mặc định; Tác nhân người dùng sử dụng một mục nhập chuyên dụng. Điền vào {} để xóa.",
+      "translation": "Điền đối tượng JSON, ví dụ {\"X-Client-Name\":\"my-client\"}. Giá trị chỉ lưu trong Keychain, không gửi cho mô hình. Authorization sẽ ghi đè xác thực API Key mặc định; User-Agent dùng mục cài đặt riêng. Điền {} để xóa.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:107"
@@ -5763,7 +5763,7 @@
     {
       "key": "备份密码未能保存到钥匙串；本次仍可备份，下次需重新输入。",
       "suggested": "",
-      "translation": "Không thể lưu mật khẩu dự phòng vào móc khóa; lần này vẫn có thể sao lưu được và cần phải nhập lại vào lần sau.",
+      "translation": "Không thể lưu mật khẩu dự phòng vào Keychain; lần này vẫn có thể sao lưu được và cần phải nhập lại vào lần sau.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:17"
@@ -6016,7 +6016,7 @@
     {
       "key": "复制与移动目标仅限 /workspace",
       "suggested": "",
-      "translation": "Chỉ sao chép và di chuyển mục tiêu/không gian làm việc",
+      "translation": "Đích sao chép và di chuyển chỉ giới hạn trong /workspace",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:99"
@@ -6855,7 +6855,7 @@
     {
       "key": "导入工程",
       "suggested": "",
-      "translation": "Dự án nhập khẩu",
+      "translation": "Nhập dự án",
       "count": 1,
       "occurrences": [
         "App/Studio.m:86"
@@ -7068,7 +7068,7 @@
     {
       "key": "将使用导入的 control 和过滤 plist。",
       "suggested": "",
-      "translation": "Bảng điều khiển và bộ lọc đã nhập sẽ được sử dụng.",
+      "translation": "Sẽ sử dụng tệp control và filter plist đã nhập.",
       "count": 1,
       "occurrences": [
         "App/main.m:523"
@@ -7095,7 +7095,7 @@
     {
       "key": "尚无可调思考接口，请在模型能力与思考适配中配置。未发送测试请求，不代表模型不能思考。",
       "suggested": "",
-      "translation": "Chưa có giao diện tư duy điều chỉnh được, vui lòng cấu hình nó trong khả năng mô hình và khả năng thích ứng tư duy. Chỉ vì yêu cầu kiểm tra chưa được gửi không có nghĩa là mô hình không thể suy nghĩ.",
+      "translation": "Chưa có giao diện suy luận điều chỉnh được, vui lòng cấu hình nó trong khả năng mô hình và khả năng thích ứng suy luận. Chỉ vì yêu cầu kiểm tra chưa được gửi không có nghĩa là mô hình không thể suy nghĩ.",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:101"
@@ -7185,7 +7185,7 @@
     {
       "key": "尚未暂存 · 可确认后保存全部更改",
       "suggested": "",
-      "translation": "Chưa được dàn dựng · Tất cả các thay đổi có thể được lưu sau khi xác nhận",
+      "translation": "Chưa stage · Có thể xác nhận để lưu toàn bộ thay đổi",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:190"
@@ -7430,7 +7430,7 @@
     {
       "key": "已保存到钥匙串 · 点击替换",
       "suggested": "",
-      "translation": "Đã lưu vào Chuỗi khóa · Nhấp vào Thay thế",
+      "translation": "Đã lưu vào Keychain · Nhấp vào Thay thế",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:92"
@@ -7642,7 +7642,7 @@
     {
       "key": "已完成恢复的暂存与回滚副本",
       "suggested": "",
-      "translation": "Các bản sao dàn dựng và khôi phục của quá trình khôi phục đã hoàn tất",
+      "translation": "Các bản sao staging và khôi phục của quá trình khôi phục đã hoàn tất",
       "count": 1,
       "occurrences": [
         "App/StorageSpace.m:39"
@@ -7896,7 +7896,7 @@
     {
       "key": "已记住 · 本机钥匙串",
       "suggested": "",
-      "translation": "Đã ghi nhớ · Chuỗi khóa gốc",
+      "translation": "Đã ghi nhớ · Keychain gốc",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:104"
@@ -7932,7 +7932,7 @@
     {
       "key": "已选 %lu 类内容%@",
       "suggested": "",
-      "translation": "Đã chọn %lu nội dung lớp học%@",
+      "translation": "Đã chọn %lu danh mục nội dung%@",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:76"
@@ -7979,7 +7979,7 @@
     {
       "key": "已配置 %lu 项 · 值保存在钥匙串",
       "suggested": "",
-      "translation": "%lu mục được định cấu hình · giá trị được lưu trong móc khóa",
+      "translation": "%lu mục được định cấu hình · giá trị được lưu trong Keychain",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:84"
@@ -8083,7 +8083,7 @@
     {
       "key": "应用已审核修改",
       "suggested": "",
-      "translation": "Ứng dụng đã được xem xét và sửa đổi",
+      "translation": "Áp dụng thay đổi đã duyệt",
       "count": 1,
       "occurrences": [
         "App/AI/Registry/TFAIToolRegistryUI.m:63"
@@ -8192,7 +8192,7 @@
     {
       "key": "当前 Gemini 适配不包含所选思考档位，请刷新档位或调整接口",
       "suggested": "",
-      "translation": "Bản chuyển thể Song Tử hiện tại không bao gồm thiết bị tư duy đã chọn, vui lòng làm mới thiết bị hoặc điều chỉnh giao diện",
+      "translation": "Cấu hình Gemini hiện tại không hỗ trợ mức suy luận đã chọn, vui lòng làm mới hoặc điều chỉnh giao diện",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:157"
@@ -8228,7 +8228,7 @@
     {
       "key": "当前仓库认证方案",
       "suggested": "",
-      "translation": "Current Warehouse Certification Scheme",
+      "translation": "Phương thức xác thực kho lưu trữ hiện tại",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:103"
@@ -8246,7 +8246,7 @@
     {
       "key": "当前会话 · 点击可更换",
       "suggested": "",
-      "translation": "Current session · Click to change",
+      "translation": "Phiên hiện tại · Nhấn để đổi",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:62"
@@ -8282,7 +8282,7 @@
     {
       "key": "当前会话未更新",
       "suggested": "",
-      "translation": "The current session is not updated",
+      "translation": "Phiên hiện tại chưa được cập nhật",
       "count": 1,
       "occurrences": [
         "App/Studio.m:1486"
@@ -8291,7 +8291,7 @@
     {
       "key": "当前会话的浏览器标签",
       "suggested": "",
-      "translation": "The browser tab of the current session",
+      "translation": "Tab trình duyệt của phiên hiện tại",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIReadOnlyBrowser.m:95"
@@ -8309,7 +8309,7 @@
     {
       "key": "当前全局：保留完整符号",
       "suggested": "",
-      "translation": "Current global: keep complete symbols",
+      "translation": "Mặc định toàn cục: giữ nguyên đầy đủ ký hiệu",
       "count": 1,
       "occurrences": [
         "App/Studio.m:365"
@@ -8336,7 +8336,7 @@
     {
       "key": "当前已是最新版本",
       "suggested": "",
-      "translation": "Currently the latest version",
+      "translation": "Hiện đã là phiên bản mới nhất",
       "count": 1,
       "occurrences": [
         "App/AI/Resources/DXAppUpdateUI.m:35"
@@ -8354,7 +8354,7 @@
     {
       "key": "当前服务声明的思考档位 · 测试不是启用条件",
       "suggested": "",
-      "translation": "Thiết bị tư duy cho việc khai báo dịch vụ hiện tại · Thử nghiệm không phải là điều kiện cho phép",
+      "translation": "Mức suy luận do dịch vụ khai báo · Kiểm thử không phải điều kiện bắt buộc",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:40"
@@ -8426,7 +8426,7 @@
     {
       "key": "当前模型已禁用图片，或当前服务声明不支持图片。请在模型能力中调整配置或选择支持图片的模型；原图片与会话保留。",
       "suggested": "",
-      "translation": "Hình ảnh bị tắt đối với kiểu máy hiện tại hoặc dịch vụ hiện tại cho biết hình ảnh không được hỗ trợ. Vui lòng điều chỉnh cấu hình theo khả năng của mô hình hoặc chọn mô hình hỗ trợ hình ảnh; the original images and sessions are retained.",
+      "translation": "Mô hình hiện tại đã tắt hình ảnh hoặc dịch vụ không hỗ trợ. Vui lòng điều chỉnh trong phần khả năng mô hình hoặc chọn mô hình hỗ trợ ảnh; ảnh gốc và phiên vẫn được giữ lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:162"
@@ -8444,7 +8444,7 @@
     {
       "key": "当前模型手动配置",
       "suggested": "",
-      "translation": "Current model manual configuration",
+      "translation": "Cấu hình thủ công cho mô hình hiện tại",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIRegistry.m:113"
@@ -8453,7 +8453,7 @@
     {
       "key": "当前环境不完整；原数据保留，不执行重建。",
       "suggested": "",
-      "translation": "The current environment is incomplete; dữ liệu gốc được giữ lại và việc xây dựng lại không được thực hiện.",
+      "translation": "Môi trường hiện tại không đầy đủ; dữ liệu gốc được giữ lại và không thực hiện tạo lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironment.m:104"
@@ -8480,7 +8480,7 @@
     {
       "key": "当前编辑已另存：",
       "suggested": "",
-      "translation": "The current edit has been saved as:",
+      "translation": "Bản chỉnh sửa hiện tại đã được lưu thành:",
       "count": 1,
       "occurrences": [
         "App/Studio.m:945"
@@ -8489,7 +8489,7 @@
     {
       "key": "当前范围：%@ / 当前会话\n设置随会话保存，停止任务不清除选择。完全访问包含本会话 Linux 命令及进程控制，免逐条确认；仍隔离于 iOS。参考附件保持只读。",
       "suggested": "",
-      "translation": "Current scope: %@ / current session\nCác cài đặt được lưu cùng với phiên và việc dừng tác vụ sẽ không xóa lựa chọn. Toàn quyền truy cập bao gồm các lệnh Linux và kiểm soát quy trình cho phiên này, không cần xác nhận từng mục; vẫn bị cô lập khỏi iOS. Tệp đính kèm tham chiếu vẫn ở chế độ chỉ đọc.",
+      "translation": "Phạm vi hiện tại: %@ / phiên hiện tại\nCài đặt được lưu theo phiên, dừng tác vụ không xóa lựa chọn. Toàn quyền truy cập gồm lệnh Linux và quản lý tiến trình trong phiên này, không hỏi từng bước; vẫn cách ly khỏi iOS. Tệp đính kèm tham chiếu giữ ở chế độ chỉ đọc.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelControls.m:44"
@@ -8507,7 +8507,7 @@
     {
       "key": "当前连接手动配置 · 仅作用于此端点、协议与模型",
       "suggested": "",
-      "translation": "Cấu hình thủ công kết nối hiện tại · Chỉ ảnh hưởng đến điểm cuối, giao thức và mô hình này",
+      "translation": "Cấu hình thủ công kết nối hiện tại · Chỉ ảnh hưởng đến endpoint, giao thức và mô hình này",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:56"
@@ -8516,7 +8516,7 @@
     {
       "key": "当前适配不包含所选思考档位，请刷新档位或在模型能力中调整接口",
       "suggested": "",
-      "translation": "Sự thích ứng hiện tại không bao gồm công cụ tư duy đã chọn. Vui lòng làm mới thiết bị hoặc điều chỉnh giao diện trong khả năng của mô hình.",
+      "translation": "Cấu hình hiện tại không hỗ trợ mức suy luận đã chọn. Vui lòng làm mới hoặc điều chỉnh giao diện trong phần khả năng mô hình.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:174"
@@ -8525,7 +8525,7 @@
     {
       "key": "当前适配没有可调档位，沿用服务默认；可在下方手动适配。",
       "suggested": "",
-      "translation": "Không có thiết bị điều chỉnh nào trong phiên bản hiện tại và mặc định dịch vụ được sử dụng; manual adaptation can be done below.",
+      "translation": "Cấu hình hiện tại không có mức điều chỉnh, dùng mặc định của dịch vụ; có thể tùy chỉnh thủ công bên dưới.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelControls.m:31"
@@ -8562,7 +8562,7 @@
     {
       "key": "待删除环境路径异常。",
       "suggested": "",
-      "translation": "The environment path to be deleted is abnormal.",
+      "translation": "Đường dẫn môi trường cần xóa không hợp lệ.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironment.m:100"
@@ -8571,7 +8571,7 @@
     {
       "key": "待手动补充的 Make 变量：",
       "suggested": "",
-      "translation": "Make variables to be manually added:",
+      "translation": "Biến Make cần bổ sung thủ công:",
       "count": 1,
       "occurrences": [
         "App/ArchiveImport.m:335"
@@ -8724,7 +8724,7 @@
     {
       "key": "思考接口",
       "suggested": "",
-      "translation": "Hãy suy nghĩ về giao diện",
+      "translation": "Giao diện suy luận",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:29"
@@ -8733,7 +8733,7 @@
     {
       "key": "思考接口与档位",
       "suggested": "",
-      "translation": "Hãy suy nghĩ về giao diện và bánh răng",
+      "translation": "Giao diện & mức suy luận",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:20"
@@ -8742,7 +8742,7 @@
     {
       "key": "思考控制 · 选择后发送对应参数；默认沿用服务设置",
       "suggested": "",
-      "translation": "Suy nghĩ về điều khiển · Gửi các thông số tương ứng sau khi lựa chọn; cài đặt dịch vụ sẽ được sử dụng theo mặc định",
+      "translation": "Điều khiển suy luận · Gửi tham số tương ứng khi chọn; mặc định dùng theo dịch vụ",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelControls.m:31"
@@ -8887,7 +8887,7 @@
     {
       "key": "恢复日志路径不合法。",
       "suggested": "",
-      "translation": "Đường dẫn nhật ký khôi phục là bất hợp pháp.",
+      "translation": "Đường dẫn nhật ký khôi phục không hợp lệ.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:143"
@@ -8968,7 +8968,7 @@
     {
       "key": "成功",
       "suggested": "",
-      "translation": "sự thành công",
+      "translation": "Thành công",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIActivity.m:6"
@@ -9049,7 +9049,7 @@
     {
       "key": "所选切片含加密范围，不能交给反编译引擎",
       "suggested": "",
-      "translation": "Lát được chọn chứa phạm vi mã hóa và không thể được chuyển giao cho công cụ giải mã.",
+      "translation": "Slice đã chọn chứa phạm vi mã hóa, không thể đưa cho công cụ decompile.",
       "count": 1,
       "occurrences": [
         "App/AI/Binary/TFAIBinary.m:141"
@@ -9076,7 +9076,7 @@
     {
       "key": "手动",
       "suggested": "",
-      "translation": "Hướng dẫn sử dụng",
+      "translation": "Thủ công",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:29"
@@ -9085,7 +9085,7 @@
     {
       "key": "手动关闭思考参数 · 使用服务默认行为",
       "suggested": "",
-      "translation": "Tắt các tham số phản chiếu theo cách thủ công · Sử dụng hành vi mặc định của dịch vụ",
+      "translation": "Tắt thủ công tham số suy luận · Dùng hành vi mặc định của dịch vụ",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:79"
@@ -9148,7 +9148,7 @@
     {
       "key": "手动：",
       "suggested": "",
-      "translation": "Hướng dẫn sử dụng:",
+      "translation": "Thủ công:",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIPersonaUI.m:150"
@@ -9425,7 +9425,7 @@
     {
       "key": "按需加载可减少每轮工具定义；AI 先发现工具再使用，可能增加一次往返。关闭即恢复完整工具。原有工具、权限和审批保留，从下一次请求生效。",
       "suggested": "",
-      "translation": "Tải theo yêu cầu giúp giảm định nghĩa dao mỗi vòng; AI phát hiện ra các công cụ trước rồi mới sử dụng chúng, có thể sẽ bổ sung thêm một chuyến đi khứ hồi nữa. Việc đóng sẽ khôi phục lại công cụ hoàn chỉnh. Các công cụ, quyền và phê duyệt ban đầu được giữ lại và sẽ có hiệu lực từ yêu cầu tiếp theo.",
+      "translation": "Tải theo yêu cầu giúp giảm định nghĩa công cụ mỗi lượt; AI tìm công cụ trước khi dùng, có thể thêm một lượt gọi. Tắt để khôi phục toàn bộ công cụ. Công cụ, quyền và phê duyệt cũ vẫn giữ nguyên, áp dụng từ yêu cầu tiếp theo.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:139"
@@ -9524,7 +9524,7 @@
     {
       "key": "接收思考参数，并观察到公开思考摘要或 reasoning token 用量",
       "suggested": "",
-      "translation": "Nhận các thông số tư duy và quan sát các bản tóm tắt tư duy công cộng hoặc cách sử dụng mã thông báo lý luận",
+      "translation": "Đã nhận tham số suy luận và ghi nhận tóm tắt suy luận công khai hoặc lượng token suy luận",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:64"
@@ -9562,7 +9562,7 @@
     {
       "key": "推送失败，本地提交已保留",
       "suggested": "",
-      "translation": "Đẩy không thành công, cam kết cục bộ được giữ lại",
+      "translation": "Đẩy không thành công, commit cục bộ được giữ lại",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:105"
@@ -9580,7 +9580,7 @@
     {
       "key": "提交历史",
       "suggested": "",
-      "translation": "Lịch sử cam kết",
+      "translation": "Lịch sử commit",
       "count": 3,
       "occurrences": [
         "App/GitUI.m:190",
@@ -9591,7 +9591,7 @@
     {
       "key": "提交者与配置来源",
       "suggested": "",
-      "translation": "Các cam kết và nguồn cấu hình",
+      "translation": "Người commit và nguồn cấu hình",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:97"
@@ -9727,7 +9727,7 @@
     {
       "key": "撤回未完成",
       "suggested": "",
-      "translation": "Rút tiền chưa hoàn thành",
+      "translation": "Hoàn tác chưa hoàn tất",
       "count": 2,
       "occurrences": [
         "App/AI/UI/TFAIChat.m:664",
@@ -9791,7 +9791,7 @@
     {
       "key": "操作已取消。本机提交与已接收对象均保留。",
       "suggested": "",
-      "translation": "Hoạt động đã bị hủy bỏ. Cả cam kết gốc và đối tượng nhận được đều được giữ nguyên.",
+      "translation": "Hoạt động đã bị hủy bỏ. Cả commit gốc và đối tượng nhận được đều được giữ nguyên.",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:209"
@@ -9800,7 +9800,7 @@
     {
       "key": "操作已配对 FLEX",
       "suggested": "",
-      "translation": "Hoạt động ghép nối FLEX",
+      "translation": "Thao tác với FLEX đã ghép nối",
       "count": 1,
       "occurrences": [
         "App/AI/Registry/TFAIToolRegistryUI.m:63"
@@ -10648,7 +10648,7 @@
     {
       "key": "无法读取请求头钥匙串，请解锁设备并检查签名权限。",
       "suggested": "",
-      "translation": "Không thể đọc chuỗi khóa tiêu đề yêu cầu, vui lòng mở khóa thiết bị và kiểm tra quyền ký.",
+      "translation": "Không thể đọc Keychain tiêu đề yêu cầu, vui lòng mở khóa thiết bị và kiểm tra quyền ký.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIConnections.m:14"
@@ -10713,7 +10713,7 @@
     {
       "key": "显式关闭，仅适用于支持关闭值的接口",
       "suggested": "",
-      "translation": "Tắt máy rõ ràng, chỉ khả dụng cho các giao diện hỗ trợ giá trị tắt máy",
+      "translation": "Tắt rõ ràng, chỉ áp dụng cho giao diện hỗ trợ giá trị tắt",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:29"
@@ -11023,7 +11023,7 @@
     {
       "key": "服务声明、模型族建议和实际响应验证分别显示。支持思考不等于支持调节强度；开关型接口只提供开关。",
       "suggested": "",
-      "translation": "Tuyên bố dịch vụ, đề xuất dòng mô hình và xác minh phản hồi thực tế được hiển thị riêng. Hỗ trợ tư duy không có nghĩa là hỗ trợ điều chỉnh cường độ; giao diện loại chuyển đổi chỉ cung cấp chuyển mạch.",
+      "translation": "Tuyên bố dịch vụ, đề xuất dòng mô hình và xác minh phản hồi thực tế được hiển thị riêng. Hỗ trợ suy luận không có nghĩa là hỗ trợ điều chỉnh cường độ; giao diện loại chuyển đổi chỉ cung cấp chuyển mạch.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:24"
@@ -11032,7 +11032,7 @@
     {
       "key": "服务声明支持思考 · 按协议提供兼容控制，未实测",
       "suggested": "",
-      "translation": "Tuyên bố dịch vụ hỗ trợ tư duy · Cung cấp khả năng điều khiển tương thích theo thỏa thuận, chưa được kiểm tra",
+      "translation": "Tuyên bố dịch vụ hỗ trợ suy luận · Cung cấp khả năng điều khiển tương thích theo thỏa thuận, chưa được kiểm tra",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:70"
@@ -11136,7 +11136,7 @@
     {
       "key": "未匹配本机构建，请保留该次 symbols.json 与 report.json",
       "suggested": "",
-      "translation": "Bản dựng gốc không khớp, vui lòng giữ lại biểu tượng.json và report.json",
+      "translation": "Không khớp bản dựng cục bộ, vui lòng giữ lại symbols.json và report.json",
       "count": 1,
       "occurrences": [
         "App/RuntimeDiagnostics.m:85"
@@ -11625,7 +11625,7 @@
     {
       "key": "本机历史工具记录（仅供核对）：\n",
       "suggested": "",
-      "translation": "Bản ghi công cụ lịch sử địa phương (chỉ để xác minh):\n",
+      "translation": "Lịch sử công cụ cục bộ (chỉ để đối chiếu):\n",
       "count": 1,
       "occurrences": [
         "App/AI/Core/TFAIRecovery.m:6"
@@ -11698,7 +11698,7 @@
     {
       "key": "本机环境",
       "suggested": "",
-      "translation": "môi trường bản địa",
+      "translation": "Môi trường cục bộ",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:15"
@@ -11716,7 +11716,7 @@
     {
       "key": "本机项目",
       "suggested": "",
-      "translation": "dự án bản địa",
+      "translation": "Dự án cục bộ",
       "count": 2,
       "occurrences": [
         "App/Incoming/TFIncomingUI.m:28",
@@ -12238,7 +12238,7 @@
     {
       "key": "模型能力与思考适配",
       "suggested": "",
-      "translation": "Khả năng làm mẫu và thích ứng tư duy",
+      "translation": "Khả năng làm mẫu và thích ứng suy luận",
       "count": 3,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:14",
@@ -12249,7 +12249,7 @@
     {
       "key": "模型自行思考，未声明可调档位；可手动适配",
       "suggested": "",
-      "translation": "Mô hình tự suy nghĩ và không khai báo các bánh răng có thể điều chỉnh; nó có thể được điều chỉnh bằng tay.",
+      "translation": "Mô hình tự suy luận, không khai báo mức có thể điều chỉnh; có thể thích ứng thủ công.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIProtocol.m:57"
@@ -13176,7 +13176,7 @@
     {
       "key": "测试为可选诊断，不影响功能启用；只发送内置题目，可能产生少量 API 用量。参数被接受但没有思考摘要或 reasoning token 用量时显示未证实，不判为不支持。",
       "suggested": "",
-      "translation": "Xét nghiệm này là chẩn đoán tùy chọn và không ảnh hưởng đến việc kích hoạt chức năng; chỉ các câu hỏi cài sẵn mới được gửi và có thể tạo ra một lượng nhỏ mức sử dụng API. Khi tham số được chấp nhận nhưng không có bản tóm tắt suy nghĩ hoặc cách sử dụng mã thông báo lý luận, thì tham số đó được hiển thị là chưa được xác nhận và không bị đánh giá là không được hỗ trợ.",
+      "translation": "Xét nghiệm này là chẩn đoán tùy chọn và không ảnh hưởng đến việc kích hoạt chức năng; chỉ các câu hỏi cài sẵn mới được gửi và có thể tạo ra một lượng nhỏ mức sử dụng API. Khi tham số được chấp nhận nhưng không có bản tóm tắt suy nghĩ hoặc cách sử dụng token lý luận, thì tham số đó được hiển thị là chưa được xác nhận và không bị đánh giá là không được hỗ trợ.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:25"
@@ -13185,7 +13185,7 @@
     {
       "key": "测试当前思考参数",
       "suggested": "",
-      "translation": "Kiểm tra các thông số tư duy hiện tại",
+      "translation": "Kiểm tra các thông số suy luận hiện tại",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:31"
@@ -13316,7 +13316,7 @@
     {
       "key": "添加 GitHub、Gitee 等服务账号，PAT 保存到钥匙串",
       "suggested": "",
-      "translation": "Thêm GitHub, Gitee và các tài khoản dịch vụ khác, đồng thời lưu PAT vào móc khóa",
+      "translation": "Thêm GitHub, Gitee và các tài khoản dịch vụ khác, đồng thời lưu PAT vào Keychain",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:60"
@@ -13442,7 +13442,7 @@
     {
       "key": "清除此端点、模型的手动配置",
       "suggested": "",
-      "translation": "Xóa cấu hình thủ công cho điểm cuối, kiểu máy này",
+      "translation": "Xóa cấu hình thủ công cho endpoint, kiểu máy này",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:31"
@@ -13734,7 +13734,7 @@
     {
       "key": "环境变量（钥匙串）",
       "suggested": "",
-      "translation": "Biến môi trường (móc khóa)",
+      "translation": "Biến môi trường (Keychain)",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:49"
@@ -13934,7 +13934,7 @@
     {
       "key": "留空保留原令牌；输入可更换",
       "suggested": "",
-      "translation": "Để trống để giữ lại mã thông báo gốc; nhập để thay thế nó",
+      "translation": "Để trống để giữ lại token gốc; nhập để thay thế nó",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:18"
@@ -13952,7 +13952,7 @@
     {
       "key": "留空跟随全局。支持 {name}、{version}、{platform}、{packageArch}、{scheme} 等模板参数；点完成后自动保存。",
       "suggested": "",
-      "translation": "Để trống để theo dõi bức tranh tổng thể. Hỗ trợ các tham số mẫu như {name}, {version}, {platform}, {packageArch}, {scheme}, v.v.; tự động lưu sau khi nhấp vào Kết thúc.",
+      "translation": "Để trống để dùng chung. Hỗ trợ các tham số mẫu như {name}, {version}, {platform}, {packageArch}, {scheme}, v.v.; tự động lưu sau khi nhấn Kết thúc.",
       "count": 1,
       "occurrences": [
         "App/Studio.m:288"
@@ -13961,7 +13961,7 @@
     {
       "key": "留空跟随全局。预览使用本项目元数据和本次打开设置的时间。支持 {name}、{product}、{version}、{platform}（iphoneos）、{packageArch}（arm / arm64 / arm64e）、{scheme}（rootless / rootful / roothide）、{arch}（CPU）、{date}、{time}、{package}、{author}。{architecture} 保留兼容旧模板。自动添加扩展名；DEB 重名时追加编号；独立 dylib 仅导出一个（首个所选包类型）。",
       "suggested": "",
-      "translation": "Để trống để theo dõi bức tranh tổng thể. Bản xem trước sử dụng siêu dữ liệu của dự án này và thời gian cài đặt mở đầu này. Hỗ trợ {name}, {product}, {version}, {platform} (iphoneos), {packageArch} (arm/arm64/arm64e), {scheme} (rootless/rootful/roothide), {arch} (CPU), {date}, {time}, {package}, {author}. {architecture} vẫn tương thích với các mẫu cũ hơn. Tiện ích mở rộng được tự động thêm vào; một số được thêm vào khi DEB có cùng tên; dylib độc lập chỉ xuất một (loại gói được chọn đầu tiên).",
+      "translation": "Để trống để dùng chung. Bản xem trước dùng siêu dữ liệu dự án này và thời điểm mở cài đặt này. Hỗ trợ {name}, {product}, {version}, {platform} (iphoneos), {packageArch} (arm/arm64/arm64e), {scheme} (rootless/rootful/roothide), {arch} (CPU), {date}, {time}, {package}, {author}. {architecture} vẫn tương thích với template cũ. Tự động thêm đuôi; DEB trùng tên sẽ được đánh số; mỗi dylib độc lập chỉ xuất một (loại gói được chọn đầu tiên).",
       "count": 1,
       "occurrences": [
         "App/Studio.m:230"
@@ -14233,7 +14233,7 @@
     {
       "key": "硅基流动 / Qwen · enable_thinking",
       "suggested": "",
-      "translation": "Dòng chảy dựa trên silicon / Qwen · Enable_thinking",
+      "translation": "SiliconFlow / Qwen · enable_thinking",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:6"
@@ -14597,7 +14597,7 @@
     {
       "key": "粘贴 mcpServers JSON。HTTP 使用 url/headers；本地使用 transport:stdio、command（Linux 绝对路径）、args（数组）。env 字典的值只存钥匙串；不要将密钥放进 args。启动前需确认。",
       "suggested": "",
-      "translation": "Dán JSON của mcpServers. HTTP sử dụng url/tiêu đề; local sử dụng Transport:stdio, command (đường dẫn tuyệt đối của Linux), args (mảng). Các giá trị trong từ điển env chỉ lưu trữ móc khóa; đừng đặt chìa khóa vào args. Xác nhận là cần thiết trước khi bắt đầu.",
+      "translation": "Dán JSON của mcpServers. HTTP dùng url/headers; local dùng transport:stdio, command (đường dẫn tuyệt đối Linux), args (mảng). Giá trị trong từ điển env chỉ lưu trong Keychain; không đưa khóa bí mật vào args. Cần xác nhận trước khi khởi động.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:79"
@@ -14633,7 +14633,7 @@
     {
       "key": "红色：HEAD；绿色：暂存区",
       "suggested": "",
-      "translation": "Màu đỏ: ĐẦU; màu xanh lá cây: khu vực lưu trữ tạm thời",
+      "translation": "Màu đỏ: HEAD; màu xanh lá cây: vùng staging",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:194"
@@ -14761,7 +14761,7 @@
     {
       "key": "终端文件系统维护；App 数据备份请前往设置",
       "suggested": "",
-      "translation": "Bảo trì hệ thống tập tin đầu cuối; để sao lưu dữ liệu ứng dụng, vui lòng đi tới Cài đặt",
+      "translation": "Bảo trì hệ thống tệp Terminal; để sao lưu dữ liệu ứng dụng, vui lòng đi tới Cài đặt",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:40"
@@ -15247,7 +15247,7 @@
     {
       "key": "自动按端点、协议、服务声明和模型族适配。中转使用别名或特殊参数时可手动指定；默认不发送额外思考参数。选定接口后可勾选它实际支持的档位，配置仅作用于此连接、端点与模型。",
       "suggested": "",
-      "translation": "Tự động điều chỉnh theo điểm cuối, giao thức, khai báo dịch vụ và dòng mô hình. Khi sử dụng bí danh hoặc tham số đặc biệt để truyền, bạn có thể chỉ định chúng theo cách thủ công; theo mặc định, không có tham số bổ sung nào được gửi. Sau khi chọn giao diện, bạn có thể kiểm tra các bánh răng mà nó thực sự hỗ trợ. Cấu hình chỉ áp dụng cho kết nối, điểm cuối và mô hình này.",
+      "translation": "Tự thích ứng theo endpoint, giao thức, khai báo dịch vụ và dòng mô hình. Khi dùng proxy với alias hoặc tham số đặc biệt, có thể chỉ định thủ công; mặc định không gửi tham số suy luận bổ sung. Sau khi chọn giao diện, có thể chọn các mức mà nó thực sự hỗ trợ. Cấu hình chỉ áp dụng cho kết nối, endpoint và mô hình này.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:23"
@@ -15256,7 +15256,7 @@
     {
       "key": "自动推送当前项目到 Git 远端",
       "suggested": "",
-      "translation": "Tự động đẩy dự án hiện tại đến đầu cuối Git",
+      "translation": "Tự động đẩy dự án hiện tại đến remote Git",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelControls.m:44"
@@ -15484,7 +15484,7 @@
     {
       "key": "记住的密码仅保存在本机钥匙串，不进入备份、偏好或日志。请另行保存密码，换设备或更换签名后可能无法读取。关闭记住会清除钥匙串中的备份密码。包含凭据时必须加密。",
       "suggested": "",
-      "translation": "Mật khẩu đã nhớ chỉ được lưu trong móc khóa cục bộ và không nhập bản sao lưu, tùy chọn hoặc nhật ký. Vui lòng lưu mật khẩu riêng. Nó có thể không được đọc sau khi thay đổi thiết bị hoặc thay đổi chữ ký. Tắt Ghi nhớ sẽ xóa mật khẩu sao lưu khỏi Chuỗi khóa. Thông tin xác thực phải được mã hóa khi được đưa vào.",
+      "translation": "Mật khẩu đã nhớ chỉ được lưu trong Keychain cục bộ và không nhập bản sao lưu, tùy chọn hoặc nhật ký. Vui lòng lưu mật khẩu riêng. Nó có thể không được đọc sau khi thay đổi thiết bị hoặc thay đổi chữ ký. Tắt Ghi nhớ sẽ xóa mật khẩu sao lưu khỏi Keychain. Thông tin xác thực phải được mã hóa khi được đưa vào.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:98"
@@ -15980,7 +15980,7 @@
     {
       "key": "请检查终端工具安装状态",
       "suggested": "",
-      "translation": "Vui lòng kiểm tra trạng thái cài đặt công cụ đầu cuối",
+      "translation": "Vui lòng kiểm tra trạng thái cài đặt công cụ Terminal",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHMirrors.m:34"
@@ -16025,7 +16025,7 @@
     {
       "key": "请求头适用于模型发现、能力测试和对话，值存入钥匙串。HTTP 不加密，建议仅用于可信局域网；公网 HTTP 需另行明确启用。官方 OAuth 保持 HTTPS，不附加自定义请求头。",
       "suggested": "",
-      "translation": "Tiêu đề yêu cầu được sử dụng để khám phá mô hình, kiểm tra khả năng và đối thoại, đồng thời các giá trị được lưu trữ trong chuỗi khóa. HTTP không được mã hóa và được khuyến nghị chỉ sử dụng trên các mạng LAN đáng tin cậy; HTTP mạng công cộng cần được kích hoạt riêng biệt. OAuth chính thức duy trì HTTPS và không thêm tiêu đề yêu cầu tùy chỉnh.",
+      "translation": "Tiêu đề yêu cầu được sử dụng để khám phá mô hình, kiểm tra khả năng và đối thoại, đồng thời các giá trị được lưu trữ trong Keychain. HTTP không được mã hóa và được khuyến nghị chỉ sử dụng trên các mạng LAN đáng tin cậy; HTTP mạng công cộng cần được kích hoạt riêng biệt. OAuth chính thức duy trì HTTPS và không thêm tiêu đề yêu cầu tùy chỉnh.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:74"
@@ -16034,7 +16034,7 @@
     {
       "key": "请求头钥匙串保存失败；连接设置未保存。",
       "suggested": "",
-      "translation": "Không lưu được chuỗi khóa tiêu đề yêu cầu; cài đặt kết nối chưa được lưu.",
+      "translation": "Không lưu được Keychain tiêu đề yêu cầu; cài đặt kết nối chưa được lưu.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIConnections.m:50"
@@ -16043,7 +16043,7 @@
     {
       "key": "请求头钥匙串数据无效，请重新配置。",
       "suggested": "",
-      "translation": "Dữ liệu chuỗi khóa tiêu đề yêu cầu không hợp lệ, vui lòng định cấu hình lại dữ liệu đó.",
+      "translation": "Dữ liệu Keychain tiêu đề yêu cầu không hợp lệ, vui lòng định cấu hình lại dữ liệu đó.",
       "count": 1,
       "occurrences": [
         "App/AI/Providers/TFAIConnections.m:15"
@@ -16052,7 +16052,7 @@
     {
       "key": "请求已接受思考参数，但未返回可观察的思考摘要或 reasoning token 用量；不能据此断言档位已生效，也不判为不支持。",
       "suggested": "",
-      "translation": "Yêu cầu đã chấp nhận tham số suy nghĩ nhưng không trả về bản tóm tắt suy nghĩ có thể quan sát được hoặc cách sử dụng mã thông báo lý luận; điều này không thể được sử dụng để kết luận rằng thiết bị đang hoạt động và cũng không được coi là không được hỗ trợ.",
+      "translation": "Yêu cầu đã chấp nhận tham số suy nghĩ nhưng không trả về bản tóm tắt suy nghĩ có thể quan sát được hoặc cách sử dụng token lý luận; điều này không thể được sử dụng để kết luận rằng thiết bị đang hoạt động và cũng không được coi là không được hỗ trợ.",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:106"
@@ -16614,7 +16614,7 @@
     {
       "key": "输入完整 JSON 字典替换环境配置，如 {\"SERVICE_TOKEN\":\"你的值\"}。值只保存钥匙串，不写入配置文件、日志或工具历史。{} 清空。修改后须重新启动并授权工具。",
       "suggested": "",
-      "translation": "Nhập từ điển JSON hoàn chỉnh để thay thế cấu hình môi trường, chẳng hạn như {\"SERVICE_TOKEN://your value\"}. Các giá trị chỉ lưu móc khóa và không ghi vào tệp cấu hình, nhật ký hoặc lịch sử công cụ. {} Thông thoáng. Sau khi sửa đổi, bạn phải khởi động lại và ủy quyền cho công cụ.",
+      "translation": "Nhập từ điển JSON hoàn chỉnh để thay thế cấu hình môi trường, chẳng hạn như {\"SERVICE_TOKEN\":\"giá trị của bạn\"}. Các giá trị chỉ lưu trong Keychain, không ghi vào tệp cấu hình, nhật ký hoặc lịch sử công cụ. {} để xóa sạch. Sau khi sửa đổi, bạn phải khởi động lại và cấp quyền cho công cụ.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:49"
@@ -16749,7 +16749,7 @@
     {
       "key": "返回 probe_ping 函数调用，参数 value = OK",
       "suggested": "",
-      "translation": "Trả về lệnh gọi hàm thăm dò_ping, giá trị tham số = OK",
+      "translation": "Trả về lệnh gọi hàm probe_ping, tham số value = OK",
       "count": 1,
       "occurrences": [
         "App/AI/Transport/TFAITransport.m:64"
@@ -16996,7 +16996,7 @@
     {
       "key": "逆向引擎入口仅支持 ARM64 / arm64e 切片",
       "suggested": "",
-      "translation": "Mục nhập công cụ đảo ngược chỉ hỗ trợ các lát ARM64/arm64e",
+      "translation": "Điểm vào công cụ đảo ngược chỉ hỗ trợ slice ARM64/arm64e",
       "count": 1,
       "occurrences": [
         "App/AI/Binary/TFAIBinary.m:140"
@@ -17095,7 +17095,7 @@
     {
       "key": "选择思考接口",
       "suggested": "",
-      "translation": "Chọn giao diện tư duy",
+      "translation": "Chọn giao diện suy luận",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:40"
@@ -17342,7 +17342,7 @@
     {
       "key": "重签名时必须使主应用 Bundle ID、application-identifier 和描述文件授权匹配；分享/灵动岛扩展也需各自匹配的描述文件。优先保留原 Bundle ID。更换 Bundle ID 会建立新沙盒，请先备份；App Group 可用不能替代标识校验。此异常尚不能单独证明目录选择失败的根因。",
       "suggested": "",
-      "translation": "Khi ký lại, ID gói ứng dụng chính, mã nhận dạng ứng dụng và ủy quyền tệp mô tả phải khớp nhau; tiện ích mở rộng chia sẻ/Đảo thông minh cũng cần các tệp mô tả phù hợp của riêng chúng. Ưu tiên giữ lại Bundle ID gốc. Việc thay đổi ID gói sẽ tạo một hộp cát mới, vui lòng sao lưu nó trước; Tính khả dụng của Nhóm ứng dụng không thể thay thế xác minh ID. Riêng ngoại lệ này không chứng minh được nguyên nhân cốt lõi của lỗi lựa chọn thư mục.",
+      "translation": "Khi ký lại, Bundle ID của app chính, application-identifier và quyền của profile phải khớp nhau; tiện ích mở rộng Share/Dynamic Island cũng cần profile riêng phù hợp. Ưu tiên giữ Bundle ID gốc. Đổi Bundle ID sẽ tạo sandbox mới, hãy sao lưu trước; App Group không thay thế được việc kiểm tra định danh. Riêng ngoại lệ này chưa đủ để kết luận nguyên nhân lỗi chọn thư mục.",
       "count": 1,
       "occurrences": [
         "App/AI/Attachments/TFAIDirectoryPickerDiagnostics.m:44"
@@ -17380,7 +17380,7 @@
     {
       "key": "钥匙串不可用，恢复已回滚。",
       "suggested": "",
-      "translation": "Chuỗi khóa không khả dụng và quá trình khôi phục đã được khôi phục.",
+      "translation": "Keychain không khả dụng và quá trình khôi phục đã được khôi phục.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:151"
@@ -17389,7 +17389,7 @@
     {
       "key": "钥匙串保存失败（%d）；请检查 App 签名与钥匙串权限，未将值改存到文件",
       "suggested": "",
-      "translation": "Lưu chuỗi khóa không thành công (%d); vui lòng kiểm tra chữ ký ứng dụng và quyền truy cập chuỗi khóa. Giá trị không được lưu vào tập tin.",
+      "translation": "Lưu Keychain không thành công (%d); vui lòng kiểm tra chữ ký ứng dụng và quyền truy cập Keychain. Giá trị không được lưu vào tập tin.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIMCP.m:60"
@@ -17398,7 +17398,7 @@
     {
       "key": "钥匙串读取失败，请解锁设备后重试；未创建不完整密钥备份。",
       "suggested": "",
-      "translation": "Đọc chuỗi khóa không thành công, vui lòng mở khóa thiết bị và thử lại; bản sao lưu khóa không đầy đủ chưa được tạo.",
+      "translation": "Đọc Keychain không thành công, vui lòng mở khóa thiết bị và thử lại; bản sao lưu khóa không đầy đủ chưa được tạo.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:36"
@@ -18079,7 +18079,7 @@
     {
       "key": "默认标准。不改变模型或思考档位，不截断代码；用户在消息中明确指定的格式优先。",
       "suggested": "",
-      "translation": "Tiêu chuẩn mặc định. Không có thay đổi nào về mô hình hoặc công cụ tư duy, không cắt bớt mã; định dạng được người dùng chỉ định rõ ràng trong tin nhắn sẽ được ưu tiên.",
+      "translation": "Tiêu chuẩn mặc định. Không có thay đổi nào về mô hình hoặc công cụ suy luận, không cắt bớt mã; định dạng được người dùng chỉ định rõ ràng trong tin nhắn sẽ được ưu tiên.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:139"
