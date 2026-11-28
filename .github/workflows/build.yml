@@ -45,7 +45,11 @@ jobs:
         run: |
           python3 -m pip install meson ninja
           brew install llvm
-          echo "DYLIX_LLD=$(brew --prefix llvm)/bin/ld.lld" >> $GITHUB_ENV
+          LLVM_BIN="$(brew --prefix llvm)/bin"
+          echo "DYLIX_LLD=$LLVM_BIN/ld.lld" >> $GITHUB_ENV
+          # iSH's ARM64 VDSO meson target hardcodes /opt/homebrew/opt/llvm/bin/clang.
+          sudo mkdir -p /opt/homebrew/opt/llvm/bin
+          sudo ln -sf "$LLVM_BIN/ld.lld" /opt/homebrew/opt/llvm/bin/ld.lld
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
