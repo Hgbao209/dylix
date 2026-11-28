@@ -13,9 +13,9 @@
 - (void)left{self.active=NO;}
 - (void)entered{self.active=YES;for(NSString *root in self.pending.allKeys)[self schedule:root trigger:self.pending[root] delay:2];}
 - (void)cancelPending:(NSString *)root{self.generations[root]=@([self.generations[root] unsignedIntegerValue]+1);[self.pending removeObjectForKey:root];}
-- (void)saved:(NSString *)root{NSDictionary *s=[TMCGitPreferences effective:root];if([s[@"enabled"] boolValue]&&[s[@"afterSave"] boolValue])[self schedule:root trigger:@"保存修改" delay:MAX(5,MIN(3600,[s[@"delay"] doubleValue]))];}
+- (void)saved:(NSString *)root{NSDictionary *s=[TMCGitPreferences effective:root];if([s[@"enabled"] boolValue]&&[s[@"afterSave"] boolValue])[self schedule:root trigger:DXLoc(@"保存修改") delay:MAX(5,MIN(3600,[s[@"delay"] doubleValue]))];}
 - (void)buildStarted:(NSString *)root{[TMCGitLease setBuilding:YES root:root];}
-- (void)buildFinished:(NSString *)root success:(BOOL)success{[TMCGitLease setBuilding:NO root:root];NSDictionary *s=[TMCGitPreferences effective:root];if(success&&[s[@"enabled"] boolValue]&&[s[@"afterBuild"] boolValue])[self schedule:root trigger:@"构建成功" delay:1];else if(self.pending[root])[self schedule:root trigger:self.pending[root] delay:2];}
+- (void)buildFinished:(NSString *)root success:(BOOL)success{[TMCGitLease setBuilding:NO root:root];NSDictionary *s=[TMCGitPreferences effective:root];if(success&&[s[@"enabled"] boolValue]&&[s[@"afterBuild"] boolValue])[self schedule:root trigger:DXLoc(@"构建成功") delay:1];else if(self.pending[root])[self schedule:root trigger:self.pending[root] delay:2];}
 - (void)schedule:(NSString *)root trigger:(NSString *)trigger delay:(NSTimeInterval)delay{
  if(![NSFileManager.defaultManager fileExistsAtPath:[root stringByAppendingPathComponent:@".git"]])return;
  NSUInteger generation=[self.generations[root] unsignedIntegerValue]+1;self.generations[root]=@(generation);self.pending[root]=trigger;

@@ -3,7 +3,7 @@
 #import "TFAIUIHelpers.h"
 #import "../Providers/TFAIProtocol.h"
 #import "../Providers/TFAIRegistry.h"
-static NSString *TFProbeTitle(NSString *key){return @{@"text":@"文本响应",@"stream":DXLoc(@"流式响应"),@"image":DXLoc(@"图片理解"),@"tools":DXLoc(@"工具调用"),@"thinking":@"深度思考"}[key]?:DXLoc(@"能力测试");}
+static NSString *TFProbeTitle(NSString *key){return @{@"text":DXLoc(@"文本响应"),@"stream":DXLoc(@"流式响应"),@"image":DXLoc(@"图片理解"),@"tools":DXLoc(@"工具调用"),@"thinking":DXLoc(@"深度思考")}[key]?:DXLoc(@"能力测试");}
 static NSString *TFProbeState(NSString *state){return @{@"pass":DXLoc(@"✅ 本次验证通过"),@"fail":DXLoc(@"❌ 本次请求失败"),@"unknown":DXLoc(@"⚠️ 本次未证实"),@"running":DXLoc(@"正在测试"),@"pending":DXLoc(@"尚未测试")}[state]?:DXLoc(@"尚未测试");}
 NSDictionary *TFAIRecordProbeResult(NSMutableDictionary *connection,NSString *capability,NSDictionary *result,NSError *error){
  BOOL pass=!error&&[result[@"status"] isEqual:@"supported"];NSString *detail=error.localizedDescription?:result[@"detail"]?:DXLoc(@"服务已响应，但本次回答未提供足够的能力证据。");
@@ -20,10 +20,10 @@ NSDictionary *TFAIRecordProbeResult(NSMutableDictionary *connection,NSString *ca
 static NSString *TFValue(id obj){if([obj isKindOfClass:NSString.class])return obj;if([NSJSONSerialization isValidJSONObject:obj])return [[NSString alloc]initWithData:[NSJSONSerialization dataWithJSONObject:obj options:NSJSONWritingPrettyPrinted error:nil] encoding:NSUTF8StringEncoding];return obj?[obj description]:DXLoc(@"未记录");}
 NSString *TFAIProbeReport(NSDictionary *record,NSString *capability){
  NSDictionary *d=[record[@"diagnostics"] isKindOfClass:NSDictionary.class]?record[@"diagnostics"]:@{};NSMutableString *report=[NSMutableString stringWithFormat:@"Dylix · %@\n%@\n%@\n",TFProbeTitle(capability),TFProbeState(record[@"state"]),record[@"detail"]?:DXLoc(@"尚无测试记录")];
- NSArray *fields=@[@[@"timestamp",DXLoc(@"测试时间")],@[@"duration",DXLoc(@"耗时（秒）")],@[@"protocol",DXLoc(@"协议")],@[@"model",DXLoc(@"模型")],@[@"endpoint",DXLoc(@"请求地址")],@[@"httpStatus",DXLoc(@"HTTP状态")],@[@"requestSummary",DXLoc(@"测试内容")],@[@"expected",DXLoc(@"预期结果")],@[@"reason",DXLoc(@"判定原因")],@[@"responseText",DXLoc(@"模型实际回答")],@[@"responseBody",DXLoc(@"服务原始响应（截断并脱敏）")],@[@"reasoningSummary",@"实际发送的思考参数"]];
+ NSArray *fields=@[@[@"timestamp",DXLoc(@"测试时间")],@[@"duration",DXLoc(@"耗时（秒）")],@[@"protocol",DXLoc(@"协议")],@[@"model",DXLoc(@"模型")],@[@"endpoint",DXLoc(@"请求地址")],@[@"httpStatus",DXLoc(@"HTTP状态")],@[@"requestSummary",DXLoc(@"测试内容")],@[@"expected",DXLoc(@"预期结果")],@[@"reason",DXLoc(@"判定原因")],@[@"responseText",DXLoc(@"模型实际回答")],@[@"responseBody",DXLoc(@"服务原始响应（截断并脱敏）")],@[@"reasoningSummary",DXLoc(@"实际发送的思考参数")]];
  for(NSArray *f in fields)if(d[f[0]])[report appendFormat:@"\n%@\n%@\n",f[1],TFValue(d[f[0]])];
  if(record[@"saveWarning"])[report appendFormat:DXLoc(@"\n保存提示：%@\n"),record[@"saveWarning"]];
- [report appendString:@"\n测试仅使用内置样例；未发送项目、会话或用户附件。测试是可选诊断，不是启用条件；测试失败不会禁用功能。\n"];
+ [report appendString:DXLoc(@"\n测试仅使用内置样例；未发送项目、会话或用户附件。测试是可选诊断，不是启用条件；测试失败不会禁用功能。\n")];
  return report;
 }
 @interface TFAITestDetail : UITableViewController
@@ -41,15 +41,15 @@ NSString *TFAIProbeReport(NSDictionary *record,NSString *capability){
 - (void)rebuild{
  NSDictionary *d=[self.record[@"diagnostics"] isKindOfClass:NSDictionary.class]?self.record[@"diagnostics"]:@{};
  NSMutableArray *summary=[NSMutableArray arrayWithObject:@{@"title":TFProbeState(self.record[@"state"]),@"text":self.record[@"detail"]?:DXLoc(@"尚未测试。点击右上角重试图标测试此项。")}];
- for(NSArray *f in @[@[@"protocol",DXLoc(@"协议")],@[@"model",DXLoc(@"模型")],@[@"endpoint",@"实际请求地址"],@[@"httpStatus",DXLoc(@"HTTP 状态")],@[@"timestamp",DXLoc(@"测试时间")],@[@"duration",DXLoc(@"耗时")]])if(d[f[0]]){NSString *value=TFValue(d[f[0]]);if([f[0] isEqual:@"timestamp"]&&[d[f[0]] isKindOfClass:NSNumber.class]){NSDateFormatter *format=[NSDateFormatter new];format.dateFormat=@"yyyy/MM/dd HH:mm:ss";value=[format stringFromDate:[NSDate dateWithTimeIntervalSince1970:[d[f[0]] doubleValue]]];}if([f[0] isEqual:@"duration"])value=[NSString stringWithFormat:DXLoc(@"%.2f 秒"),[d[f[0]] doubleValue]];[summary addObject:@{@"title":f[1],@"text":value}];}
- NSMutableArray *request=[NSMutableArray new];if(d[@"testImage"])[request addObject:@{@"title":DXLoc(@"本次测试图片"),@"image":d[@"testImage"]}];[request addObject:@{@"title":DXLoc(@"测试提示词与发送内容"),@"text":TFValue(d[@"requestSummary"]?:DXLoc(@"历史版本未记录测试内容，请重新测试此项。")),@"mono":@YES}];if(d[@"reasoningSummary"])[request addObject:@{@"title":@"实际发送的思考参数",@"text":TFValue(d[@"reasoningSummary"]),@"mono":@YES}];if(d[@"expected"])[request addObject:@{@"title":DXLoc(@"预期结果"),@"text":TFValue(d[@"expected"])}];
+ for(NSArray *f in @[@[@"protocol",DXLoc(@"协议")],@[@"model",DXLoc(@"模型")],@[@"endpoint",DXLoc(@"实际请求地址")],@[@"httpStatus",DXLoc(@"HTTP 状态")],@[@"timestamp",DXLoc(@"测试时间")],@[@"duration",DXLoc(@"耗时")]])if(d[f[0]]){NSString *value=TFValue(d[f[0]]);if([f[0] isEqual:@"timestamp"]&&[d[f[0]] isKindOfClass:NSNumber.class]){NSDateFormatter *format=[NSDateFormatter new];format.dateFormat=@"yyyy/MM/dd HH:mm:ss";value=[format stringFromDate:[NSDate dateWithTimeIntervalSince1970:[d[f[0]] doubleValue]]];}if([f[0] isEqual:@"duration"])value=[NSString stringWithFormat:DXLoc(@"%.2f 秒"),[d[f[0]] doubleValue]];[summary addObject:@{@"title":f[1],@"text":value}];}
+ NSMutableArray *request=[NSMutableArray new];if(d[@"testImage"])[request addObject:@{@"title":DXLoc(@"本次测试图片"),@"image":d[@"testImage"]}];[request addObject:@{@"title":DXLoc(@"测试提示词与发送内容"),@"text":TFValue(d[@"requestSummary"]?:DXLoc(@"历史版本未记录测试内容，请重新测试此项。")),@"mono":@YES}];if(d[@"reasoningSummary"])[request addObject:@{@"title":DXLoc(@"实际发送的思考参数"),@"text":TFValue(d[@"reasoningSummary"]),@"mono":@YES}];if(d[@"expected"])[request addObject:@{@"title":DXLoc(@"预期结果"),@"text":TFValue(d[@"expected"])}];
  NSMutableArray *response=[NSMutableArray new];for(NSArray *f in @[@[@"reason",DXLoc(@"判定原因")],@[@"responseText",DXLoc(@"模型实际回答")],@[@"responseBody",DXLoc(@"服务原始响应 · 已截断并脱敏")]])if(d[f[0]])[response addObject:@{@"title":f[1],@"text":TFValue(d[f[0]]),@"mono":@(![f[0] isEqual:@"reason"])}];if(!response.count)[response addObject:@{@"title":DXLoc(@"暂无详细响应"),@"text":DXLoc(@"历史版本只保存了结论。重新测试后可查看请求内容、HTTP 状态和模型实际回答。")}];
  self.sections=@[summary,request,response];[self.tableView reloadData];
 }
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)t{return self.sections.count;}
 - (NSInteger)tableView:(UITableView *)t numberOfRowsInSection:(NSInteger)s{return self.sections[s].count;}
-- (NSString *)tableView:(UITableView *)t titleForHeaderInSection:(NSInteger)s{return @[@"测试结果",DXLoc(@"内置测试样例"),DXLoc(@"响应与判定")][s];}
-- (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s{return s==2?@"结果只反映本次请求。服务路由、图片格式、提示词和模型实际输出均会影响结论。长按文字可选中复制，也可用右上角复制完整结果。":nil;}
+- (NSString *)tableView:(UITableView *)t titleForHeaderInSection:(NSInteger)s{return @[DXLoc(@"测试结果"),DXLoc(@"内置测试样例"),DXLoc(@"响应与判定")][s];}
+- (NSString *)tableView:(UITableView *)t titleForFooterInSection:(NSInteger)s{return s==2?DXLoc(@"结果只反映本次请求。服务路由、图片格式、提示词和模型实际输出均会影响结论。长按文字可选中复制，也可用右上角复制完整结果。"):nil;}
 - (UITableViewCell *)tableView:(UITableView *)t cellForRowAtIndexPath:(NSIndexPath *)i{
  NSDictionary *row=self.sections[i.section][i.row];UITableViewCell *c=[[UITableViewCell alloc]initWithStyle:UITableViewCellStyleDefault reuseIdentifier:nil];c.selectionStyle=UITableViewCellSelectionStyleNone;
  UIStackView *stack=[UIStackView new];stack.axis=UILayoutConstraintAxisVertical;stack.spacing=8;stack.translatesAutoresizingMaskIntoConstraints=NO;[c.contentView addSubview:stack];UILabel *title=[UILabel new];title.text=row[@"title"];title.font=[UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];title.textColor=UIColor.secondaryLabelColor;title.numberOfLines=0;[stack addArrangedSubview:title];

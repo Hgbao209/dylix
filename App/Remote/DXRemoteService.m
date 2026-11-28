@@ -153,7 +153,7 @@ static NSDictionary *Error(NSInteger status,NSString *code,NSString *message){re
  if([NSProcessInfo.processInfo.arguments containsObject:@"--remote-test"])address=@"127.0.0.1";
 #endif
  dispatch_async(self.queue,^{if([@[@"running",@"starting"] containsObject:self.state])return;
-  self.failure=nil;if(!address){self.state=@"failed";self.failure=@"请连接提供私有 IPv4 的 Wi-Fi，或切换到仅本机模式";[self publish];return;}
+  self.failure=nil;if(!address){self.state=@"failed";self.failure=DXLoc(@"请连接提供私有 IPv4 的 Wi-Fi，或切换到仅本机模式");[self publish];return;}
   self.address=address;NSError *error=nil;self.wantsHTTP=YES;self.state=@"starting";NSString *fixed=DXRemoteGetSecret(self.fixedAccount);if(fixed.length)[self.access setFixedCode:fixed error:nil];else[self.access rotateCode];
   if(![self.server startAddress:address port:self.port error:&error]){self.state=@"failed";self.failure=error.localizedDescription;[self.access resetEphemeral];}[self publish];
  });
@@ -161,7 +161,7 @@ static NSDictionary *Error(NSInteger status,NSString *code,NSString *message){re
 - (void)stop{[self endBackgroundGrace];dispatch_async(self.queue,^{self.wantsHTTP=NO;self.wantsDAV=NO;[self.davServer stop];self.davState=@"stopped";self.davCredential=nil;[self.workspace stop];[self.server stop];[self.access resetEphemeral];self.state=@"stopped";[self.access record:@"server_stopped"];[self publish];});}
 - (void)setNetworkMode:(NSString *)mode{
  if(![@[@"wifi",@"local"] containsObject:mode])return;
- dispatch_async(self.queue,^{if(self.wantsHTTP||self.wantsDAV){self.failure=@"请先关闭 HTTP 与 WebDAV，再切换连接方式";[self publish];return;}[NSUserDefaults.standardUserDefaults setObject:mode forKey:@"DylixRemoteNetworkMode"];self.failure=nil;dispatch_async(dispatch_get_main_queue(),^{[self refresh];});});
+ dispatch_async(self.queue,^{if(self.wantsHTTP||self.wantsDAV){self.failure=DXLoc(@"请先关闭 HTTP 与 WebDAV，再切换连接方式");[self publish];return;}[NSUserDefaults.standardUserDefaults setObject:mode forKey:@"DylixRemoteNetworkMode"];self.failure=nil;dispatch_async(dispatch_get_main_queue(),^{[self refresh];});});
 }
 - (void)setPort:(NSUInteger)port{if(port<1024||port>65535)return;dispatch_async(self.queue,^{if([@[@"running",@"starting"] containsObject:self.state])return;self->_port=port;
 #if TARGET_OS_SIMULATOR
@@ -176,7 +176,7 @@ static NSDictionary *Error(NSInteger status,NSString *code,NSString *message){re
 #if TARGET_OS_SIMULATOR
  if([NSProcessInfo.processInfo.arguments containsObject:@"--remote-test"])address=@"127.0.0.1";
 #endif
- dispatch_async(self.queue,^{if(!root||!address){self.davError=@"请选择存在的内部项目；局域网模式需连接 Wi-Fi，本机模式无需 Wi-Fi";[self publish];return;}[self.davServer stop];self.address=address;self.davProject=project;self.davRoot=root;self.davReadOnly=readOnly;self.davError=nil;
+ dispatch_async(self.queue,^{if(!root||!address){self.davError=DXLoc(@"请选择存在的内部项目；局域网模式需连接 Wi-Fi，本机模式无需 Wi-Fi");[self publish];return;}[self.davServer stop];self.address=address;self.davProject=project;self.davRoot=root;self.davReadOnly=readOnly;self.davError=nil;
  NSError *error=nil;if(self.davCredential[@"id"])[self.access revoke:self.davCredential[@"id"] error:nil];self.wantsDAV=YES;self.davCredential=[self.access issueDAV:project readOnly:readOnly error:&error];if(!self.davCredential){self.davState=@"failed";self.davError=error.localizedDescription?:DXLoc(@"生成 WebDAV 授权失败");[self publish];return;}
  self.davState=@"starting";if(![self.davServer startAddress:address port:self.davPort error:&error]){self.davState=@"failed";self.davError=error.localizedDescription;}[self publish];});
 }

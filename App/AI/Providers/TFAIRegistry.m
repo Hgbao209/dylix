@@ -82,10 +82,10 @@ NSDictionary *TFAICatalogModelMetadata(NSDictionary *c){
  static NSDictionary *catalog;static dispatch_once_t once;dispatch_once(&once,^{catalog=Catalog(@"ModelCapabilities");});
  NSString *host=[NSURL URLWithString:c[@"baseURL"]?:@""].host.lowercaseString?:@"",*key=TFCatalogKey(c[@"model"]);
  for(NSDictionary *provider in catalog[@"providers"])if([provider[@"hosts"] containsObject:host]){
-  NSDictionary *row=TFDict(provider[@"models"])[key];if(row){NSMutableDictionary *out=[row mutableCopy];out[@"authoritative"]=@YES;out[@"source"]=@"内置目录 · 同服务声明，未实测";return out;}
+  NSDictionary *row=TFDict(provider[@"models"])[key];if(row){NSMutableDictionary *out=[row mutableCopy];out[@"authoritative"]=@YES;out[@"source"]=DXLoc(@"内置目录 · 同服务声明，未实测");return out;}
  }
  NSDictionary *row=TFDict(catalog[@"fallback"])[key];if(!row)return @{};
- NSMutableDictionary *out=[row mutableCopy];out[@"authoritative"]=@NO;out[@"source"]=@"内置目录 · 跨服务参考，未实测";return out;
+ NSMutableDictionary *out=[row mutableCopy];out[@"authoritative"]=@NO;out[@"source"]=DXLoc(@"内置目录 · 跨服务参考，未实测");return out;
 }
 NSArray<NSString *> *TFAIThinkingWires(NSString *protocol){
  NSString *wire=TFAIWireProtocol(protocol?:@"chat");
@@ -110,22 +110,22 @@ NSArray<NSDictionary *> *TFAIFamilyReasoningOptions(NSDictionary *c){
 }
 NSDictionary *TFAIResolvedCapability(NSDictionary *c,NSString *key){
  NSDictionary *manual=TFDict(TFDict(c[@"capabilityOverrides"])[TFAICapabilityScope(c)]);NSString *setting=manual[key];
- if([@[@"supported",@"unsupported"] containsObject:setting?:@""])return @{@"state":setting,@"source":@"当前模型手动配置"};
+ if([@[@"supported",@"unsupported"] containsObject:setting?:@""])return @{@"state":setting,@"source":DXLoc(@"当前模型手动配置")};
  BOOL sameScope=!c[@"capabilitiesScope"]||[c[@"capabilitiesScope"] isEqual:TFAICapabilityScope(c)];
- if(sameScope&&[TFDict(c[@"capabilities"])[key] isEqual:@"supported"])return @{@"state":@"supported",@"source":@"实际响应已验证"};
- NSString *declared=TFDict(TFAIModelMetadata(c)[@"capabilities"])[key];if(declared)return @{@"state":declared,@"source":@"当前服务模型列表声明，未实测"};
+ if(sameScope&&[TFDict(c[@"capabilities"])[key] isEqual:@"supported"])return @{@"state":@"supported",@"source":DXLoc(@"实际响应已验证")};
+ NSString *declared=TFDict(TFAIModelMetadata(c)[@"capabilities"])[key];if(declared)return @{@"state":declared,@"source":DXLoc(@"当前服务模型列表声明，未实测")};
  NSDictionary *catalog=TFAICatalogModelMetadata(c);NSString *state=catalog[@"capabilities"][key];
  if([state isEqual:@"supported"]||([catalog[@"authoritative"] boolValue]&&[state isEqual:@"unsupported"]))return @{@"state":state,@"source":catalog[@"source"]};
  NSString *model=TFAINormalizedModelID(c[@"model"]);BOOL known=NO;
  if([key isEqual:@"image"])known=[model rangeOfString:@"^(gpt-(4o|4\\.1|5|6)|claude-(3|sonnet-4|opus-4|haiku-4|opus-5)|gemini-(2|3)|qwen.*-vl|glm-.*v|kimi-k2\\.5)" options:NSRegularExpressionSearch].location!=NSNotFound;
  if([key isEqual:@"tools"])known=[model rangeOfString:@"^(gpt-(4o|4\\.1|5|6)|o[34]|claude-|gemini-(2|3)|deepseek-|qwen3|glm-[45]|kimi-k2)" options:NSRegularExpressionSearch].location!=NSNotFound;
- if(known)return @{@"state":@"supported",@"source":@"模型族建议，当前服务尚未实测"};
- return @{@"state":@"unknown",@"source":@"服务未声明；无需预先测试"};
+ if(known)return @{@"state":@"supported",@"source":DXLoc(@"模型族建议，当前服务尚未实测")};
+ return @{@"state":@"unknown",@"source":DXLoc(@"服务未声明；无需预先测试")};
 }
 BOOL TFAIToolsAllowed(NSDictionary *c){return (!c[@"toolsEnabled"]||[c[@"toolsEnabled"] boolValue])&&![TFAIResolvedCapability(c,@"tools")[@"state"] isEqual:@"unsupported"];}
 BOOL TFAIImagesAllowed(NSDictionary *c){return ![TFAIResolvedCapability(c,@"image")[@"state"] isEqual:@"unsupported"];}
 NSDictionary *TFAIObservedCapabilities(NSDictionary *c){NSMutableDictionary *out=[NSMutableDictionary new];BOOL sameScope=!c[@"capabilitiesScope"]||[c[@"capabilitiesScope"] isEqual:TFAICapabilityScope(c)];for(NSString *k in @[@"text",@"stream",@"image",@"tools",@"thinking"]){NSString *s=c[@"capabilities"][k];out[k]=sameScope&&[s isEqual:@"supported"]?s:@"unknown";}return out;}
 NSString *TFAIConnectionCaption(NSDictionary *c){
- NSMutableArray *available=[NSMutableArray new];for(NSString *key in @[@"text",@"stream",@"image",@"tools"]){NSDictionary *r=TFAIResolvedCapability(c,key);if([r[@"state"] isEqual:@"supported"])[available addObject:@{@"text":DXLoc(@"文本"),@"stream":DXLoc(@"流式"),@"image":@"图片",@"tools":DXLoc(@"工具")}[key]];}
- return [NSString stringWithFormat:@"%@ · %@ · %@",TFAIProvider(c[@"protocol"])[@"name"]?:c[@"name"]?:DXLoc(@"未选服务商"),c[@"model"]?:DXLoc(@"未选模型"),available.count?[available componentsJoinedByString:@"/"]:@"未声明能力可直接尝试，无需先测试"];
+ NSMutableArray *available=[NSMutableArray new];for(NSString *key in @[@"text",@"stream",@"image",@"tools"]){NSDictionary *r=TFAIResolvedCapability(c,key);if([r[@"state"] isEqual:@"supported"])[available addObject:@{@"text":DXLoc(@"文本"),@"stream":DXLoc(@"流式"),@"image":DXLoc(@"图片"),@"tools":DXLoc(@"工具")}[key]];}
+ return [NSString stringWithFormat:@"%@ · %@ · %@",TFAIProvider(c[@"protocol"])[@"name"]?:c[@"name"]?:DXLoc(@"未选服务商"),c[@"model"]?:DXLoc(@"未选模型"),available.count?[available componentsJoinedByString:@"/"]:DXLoc(@"未声明能力可直接尝试，无需先测试")];
 }

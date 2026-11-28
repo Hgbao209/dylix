@@ -48,13 +48,13 @@ static BOOL PublicAddress(const struct sockaddr *sa){if(sa->sa_family==AF_INET){
  if(code<200||code>=300||r.expectedContentLength>2*1024*1024){
  NSString *reason=DXLoc(@"目标页面请求失败");BOOL github=[r.URL.host.lowercaseString isEqual:@"api.github.com"];
  NSString *remaining=[self.response valueForHTTPHeaderField:@"X-RateLimit-Remaining"],*reset=[self.response valueForHTTPHeaderField:@"X-RateLimit-Reset"],*retry=[self.response valueForHTTPHeaderField:@"Retry-After"];
- if(code==401)reason=github?@"GitHub 认证未通过，请在 AI 设置 → 联网检索检查专用 GitHub 令牌":DXLoc(@"服务认证未通过，请检查对应服务令牌");
+ if(code==401)reason=github?DXLoc(@"GitHub 认证未通过，请在 AI 设置 → 联网检索检查专用 GitHub 令牌"):DXLoc(@"服务认证未通过，请检查对应服务令牌");
  else if(code==402&&[r.URL.host.lowercaseString isEqual:@"api.exa.ai"])reason=DXLoc(@"Exa 额度或余额不足，请检查 Exa 控制台");
  else if(code==403||code==429){
- if(github&&remaining.length&&remaining.integerValue==0){BOOL authenticated=[t.originalRequest valueForHTTPHeaderField:@"Authorization"].length>0;reason=authenticated?@"GitHub API 当前认证额度已用完":DXLoc(@"GitHub API 匿名访问额度已用完；可在 AI 设置 → 联网检索配置专用 GitHub 令牌");if(reset.doubleValue>0){NSDateFormatter *date=[NSDateFormatter new];date.dateFormat=@"MM-dd HH:mm:ss";reason=[reason stringByAppendingFormat:DXLoc(@"。额度预计恢复：%@"),[date stringFromDate:[NSDate dateWithTimeIntervalSince1970:reset.doubleValue]]];}}
+ if(github&&remaining.length&&remaining.integerValue==0){BOOL authenticated=[t.originalRequest valueForHTTPHeaderField:@"Authorization"].length>0;reason=authenticated?DXLoc(@"GitHub API 当前认证额度已用完"):DXLoc(@"GitHub API 匿名访问额度已用完；可在 AI 设置 → 联网检索配置专用 GitHub 令牌");if(reset.doubleValue>0){NSDateFormatter *date=[NSDateFormatter new];date.dateFormat=@"MM-dd HH:mm:ss";reason=[reason stringByAppendingFormat:DXLoc(@"。额度预计恢复：%@"),[date stringFromDate:[NSDate dateWithTimeIntervalSince1970:reset.doubleValue]]];}}
  else if(retry.length)reason=[NSString stringWithFormat:DXLoc(@"服务触发请求限流，Retry-After：%@"),[retry substringToIndex:MIN(80,retry.length)]];
- else reason=github?@"GitHub 拒绝访问，可能涉及令牌权限、仓库访问权限或请求限流；本次响应未提供明确的额度耗尽标记":DXLoc(@"服务拒绝访问，可能涉及访问策略、认证或限流");
- reason=[reason stringByAppendingString:@"。请停止重复同类请求，向用户说明当前阻碍；等待额度恢复或更正认证后再尝试。公开内容可尝试其网页链接。"];
+ else reason=github?DXLoc(@"GitHub 拒绝访问，可能涉及令牌权限、仓库访问权限或请求限流；本次响应未提供明确的额度耗尽标记"):DXLoc(@"服务拒绝访问，可能涉及访问策略、认证或限流");
+ reason=[reason stringByAppendingString:DXLoc(@"。请停止重复同类请求，向用户说明当前阻碍；等待额度恢复或更正认证后再尝试。公开内容可尝试其网页链接。")];
  }
  self.failure=E(code<200||code>=300?[NSString stringWithFormat:@"HTTP %ld：%@",(long)code,reason]:DXLoc(@"响应超过 2 MB，请选择更具体的页面或文件"));completion(NSURLSessionResponseCancel);return;
  }completion(NSURLSessionResponseAllow);

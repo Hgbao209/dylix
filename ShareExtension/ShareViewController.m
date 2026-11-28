@@ -71,7 +71,7 @@
  NSURL *group=TFShareContainer();
  NSMutableArray *providers=[NSMutableArray new];for(NSExtensionItem *item in self.extensionContext.inputItems)for(NSItemProvider *p in item.attachments)if(TFShareProviderHasFile(p))[providers addObject:p];
  NSMutableArray *types=[NSMutableArray new];for(NSItemProvider *p in providers)[types addObject:p.registeredTypeIdentifiers?:@[]];self.providerTypes=types;
- if(!providers.count||providers.count>20){self.receivePhase=@"unsupportedProviders";[self showRecovery];self.status.text=@"每次接收 1–20 个文件或文件夹；文件夹会作为 ZIP 副本导入，不是持续挂载。请勿分享网页链接。";self.done.hidden=NO;return;}
+ if(!providers.count||providers.count>20){self.receivePhase=@"unsupportedProviders";[self showRecovery];self.status.text=DXLoc(@"每次接收 1–20 个文件或文件夹；文件夹会作为 ZIP 副本导入，不是持续挂载。请勿分享网页链接。");self.done.hidden=NO;return;}
  NSString *job=NSUUID.UUID.UUIDString;
  NSURL *pending=group?[group URLByAppendingPathComponent:@"TweakForgeShare/Pending" isDirectory:YES]:[NSURL fileURLWithPath:NSTemporaryDirectory() isDirectory:YES];
  NSURL *staging=[pending URLByAppendingPathComponent:[@".receiving-" stringByAppendingString:job] isDirectory:YES];

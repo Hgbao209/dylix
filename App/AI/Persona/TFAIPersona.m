@@ -9,7 +9,7 @@ static BOOL ModeValid(id mode){return [mode isKindOfClass:NSString.class]&&[@[@"
 static BOOL StringArrayValid(id value){if(value==nil)return YES;if(![value isKindOfClass:NSArray.class])return NO;for(id item in value)if(![item isKindOfClass:NSString.class])return NO;return YES;}
 // Additive v3 metadata; v1/v2 readers migrate with a private snapshot.
 static NSNumber *PersonaStorageVersion(void){return @3;}
-NSString *TFAIPersonaModeLabel(NSString *mode){return [mode isEqual:@"prepend"]?@"前置":[mode isEqual:@"replace"]?@"替换":DXLoc(@"后置");}
+NSString *TFAIPersonaModeLabel(NSString *mode){return [mode isEqual:@"prepend"]?DXLoc(@"前置"):[mode isEqual:@"replace"]?DXLoc(@"替换"):DXLoc(@"后置");}
 @implementation TFAIPersona
 - (instancetype)initWithJSON:(NSDictionary *)j {
  if(![j isKindOfClass:NSDictionary.class]||![j[@"id"] isKindOfClass:NSString.class]||![[NSUUID alloc]initWithUUIDString:j[@"id"]]||![j[@"name"] isKindOfClass:NSString.class]||![j[@"body"] isKindOfClass:NSString.class]||!ModeValid(j[@"mode"])||![j[@"updatedAt"] isKindOfClass:NSNumber.class]||![j[@"isBuiltin"] isKindOfClass:NSNumber.class])return nil;

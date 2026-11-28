@@ -50,7 +50,7 @@ BOOL TMCCopyProject(NSString *root,NSString *destination,BOOL share,NSProgress *
   if(progress.cancelled)return Fail(error,NSUserCancelledError,DXLoc(@"已取消准备项目"));
   if(Excluded(relative,share)){[enumerator skipDescendants];continue;}
   NSDictionary *a=[fm attributesOfItemAtPath:[root stringByAppendingPathComponent:relative] error:error];if(!a)return NO;
-  if([a[NSFileType] isEqual:NSFileTypeSymbolicLink])return Fail(error,3,[@"项目含链接，请先转换为普通文件：" stringByAppendingString:relative]);
+  if([a[NSFileType] isEqual:NSFileTypeSymbolicLink])return Fail(error,3,[DXLoc(@"项目含链接，请先转换为普通文件：") stringByAppendingString:relative]);
   if([a[NSFileType] isEqual:NSFileTypeDirectory])continue;
   if(![a[NSFileType] isEqual:NSFileTypeRegular])return Fail(error,3,DXLoc(@"项目含特殊文件"));
   bytes+=[a[NSFileSize] unsignedLongLongValue];[files addObject:relative];

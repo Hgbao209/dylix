@@ -37,8 +37,8 @@ NSDictionary *TFAIThinkingConfiguration(NSDictionary *c){
  NSString *declaredThinking=metadata[@"capabilities"][@"thinking"];
  BOOL explicitlyOff=[declaredThinking isEqual:@"unsupported"];
  BOOL fixed=[control isEqual:@"fixed"];
- if([metadata[@"efforts"] count]){levels=metadata[@"efforts"];source=@"当前服务声明的思考档位 · 测试不是启用条件";}
- else if(control||declaredWire||declaredThinking){source=@"当前服务模型列表声明 · 尚未实测";}
+ if([metadata[@"efforts"] count]){levels=metadata[@"efforts"];source=DXLoc(@"当前服务声明的思考档位 · 测试不是启用条件");}
+ else if(control||declaredWire||declaredThinking){source=DXLoc(@"当前服务模型列表声明 · 尚未实测");}
  else {
   if([catalog[@"efforts"] count]){levels=catalog[@"efforts"];source=catalog[@"source"];}
   if([catalog[@"authoritative"] boolValue]){
@@ -53,8 +53,8 @@ NSDictionary *TFAIThinkingConfiguration(NSDictionary *c){
  NSDictionary *map=[c[@"thinkingOverrides"] isKindOfClass:NSDictionary.class]?c[@"thinkingOverrides"]:@{};
  id raw=map[TFAIThinkingScope(c)];NSDictionary *override=[raw isKindOfClass:NSDictionary.class]?raw:nil;
  BOOL manual=override&&[TFAIThinkingWires(c[@"protocol"]) containsObject:override[@"wire"]?:@""];
- if(manual){wire=override[@"wire"];levels=[override[@"levels"] isKindOfClass:NSArray.class]?override[@"levels"]:@[];source=@"当前连接手动配置 · 仅作用于此端点、协议与模型";explicitlyOff=NO;fixed=NO;}
- else if(explicitlyOff||fixed){levels=@[];source=explicitlyOff?@"当前服务或目录声明不支持思考，可手动适配":@"模型自行思考，未声明可调档位；可手动适配";}
+ if(manual){wire=override[@"wire"];levels=[override[@"levels"] isKindOfClass:NSArray.class]?override[@"levels"]:@[];source=DXLoc(@"当前连接手动配置 · 仅作用于此端点、协议与模型");explicitlyOff=NO;fixed=NO;}
+ else if(explicitlyOff||fixed){levels=@[];source=explicitlyOff?DXLoc(@"当前服务或目录声明不支持思考，可手动适配"):DXLoc(@"模型自行思考，未声明可调档位；可手动适配");}
  else {
   BOOL toggle=[@[@"enable_thinking",@"chat_template_kwargs"] containsObject:wire];
   BOOL enabledOnly=[levels containsObject:@"enabled"]||[familyLevels containsObject:@"enabled"];
@@ -67,16 +67,16 @@ NSDictionary *TFAIThinkingConfiguration(NSDictionary *c){
    if([wire isEqual:@"thinking"])levels=@[@"none",@"enabled"];
    else if(toggle)levels=@[@"none",@"enabled"];
    else levels=@[@"low",@"medium",@"high"];
-   source=[declaredThinking isEqual:@"supported"]?@"服务声明支持思考 · 按协议提供兼容控制，未实测":@"协议兼容选项 · 能力未声明，按需尝试；默认不发送参数";
+   source=[declaredThinking isEqual:@"supported"]?DXLoc(@"服务声明支持思考 · 按协议提供兼容控制，未实测"):DXLoc(@"协议兼容选项 · 能力未声明，按需尝试；默认不发送参数");
   }
  }
- NSDictionary *names=@{@"none":@"关闭思考",@"minimal":DXLoc(@"最少"),@"low":DXLoc(@"轻"),@"medium":DXLoc(@"中"),@"high":DXLoc(@"高"),@"xhigh":DXLoc(@"极高"),@"ultra":@"Ultra",@"max":DXLoc(@"最高"),@"enabled":DXLoc(@"开启思考")};
+ NSDictionary *names=@{@"none":DXLoc(@"关闭思考"),@"minimal":DXLoc(@"最少"),@"low":DXLoc(@"轻"),@"medium":DXLoc(@"中"),@"high":DXLoc(@"高"),@"xhigh":DXLoc(@"极高"),@"ultra":@"Ultra",@"max":DXLoc(@"最高"),@"enabled":DXLoc(@"开启思考")};
  NSMutableArray *options=[NSMutableArray arrayWithObject:@{@"id":@"auto",@"name":DXLoc(@"默认")}];
  for(NSString *level in @[@"none",@"minimal",@"low",@"medium",@"high",@"xhigh",@"ultra",@"max",@"enabled"]){
   if(![levels containsObject:level]||![TFAIThinkingLevelsForWire(wire) containsObject:level])continue;
   [options addObject:@{@"id":level,@"name":names[level]}];
  }
- if([wire isEqual:@"disabled"])source=@"手动关闭思考参数 · 使用服务默认行为";
+ if([wire isEqual:@"disabled"])source=DXLoc(@"手动关闭思考参数 · 使用服务默认行为");
  return @{@"options":options,@"source":source,@"wire":wire,@"scope":TFAIThinkingScope(c),@"manual":@(manual)};
 }
 static void TFApplyThinking(NSMutableDictionary *body,NSDictionary *c,NSString *effort){
@@ -110,14 +110,14 @@ static BOOL LocalHost(NSString *host){
 }
 NSDictionary *TFAIValidatedCustomHeaders(id raw,NSError **error){
  if(!raw)return @{};
- if(![raw isKindOfClass:NSDictionary.class]||[raw count]>32){if(error)*error=TFAIError(5,@"请求头必须是 JSON 对象，最多 32 项。");return nil;}
+ if(![raw isKindOfClass:NSDictionary.class]||[raw count]>32){if(error)*error=TFAIError(5,DXLoc(@"请求头必须是 JSON 对象，最多 32 项。"));return nil;}
  NSCharacterSet *names=[[NSCharacterSet characterSetWithCharactersInString:@"!#$%&'*+-.^_`|~0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"] invertedSet];
  NSSet *reserved=[NSSet setWithArray:@[@"host",@"content-length",@"transfer-encoding",@"connection",@"proxy-connection",@"proxy-authorization",@"trailer",@"te",@"upgrade",@"accept-encoding",@"content-type",@"accept",@"user-agent"]];
  NSMutableDictionary *out=[NSMutableDictionary new];NSMutableSet *seen=[NSMutableSet new];NSUInteger total=0;
- for(id name in raw){id value=raw[name];if(![name isKindOfClass:NSString.class]||![name length]||[name length]>128||[name rangeOfCharacterFromSet:names].location!=NSNotFound||![value isKindOfClass:NSString.class]){if(error)*error=TFAIError(5,@"请求头名称须为合法 HTTP 字段名，值须为单行字符串。");return nil;}
- NSString *lower=[name lowercaseString];if([reserved containsObject:lower]||[seen containsObject:lower]){if(error)*error=TFAIError(5,@"不能重复请求头或覆盖传输字段；User-Agent 请使用专用设置。");return nil;}
- for(NSUInteger i=0;i<[value length];i++){unichar ch=[value characterAtIndex:i];if(ch<32||ch>126){if(error)*error=TFAIError(5,@"请求头值只接受可打印 ASCII，不能含换行或控制字符。");return nil;}}
- total+=[name length]+[value length];if([value length]>4096||total>16384){if(error)*error=TFAIError(5,@"单个请求头值最多 4096 字符，总大小最多 16 KiB。");return nil;}[seen addObject:lower];out[name]=value;
+ for(id name in raw){id value=raw[name];if(![name isKindOfClass:NSString.class]||![name length]||[name length]>128||[name rangeOfCharacterFromSet:names].location!=NSNotFound||![value isKindOfClass:NSString.class]){if(error)*error=TFAIError(5,DXLoc(@"请求头名称须为合法 HTTP 字段名，值须为单行字符串。"));return nil;}
+ NSString *lower=[name lowercaseString];if([reserved containsObject:lower]||[seen containsObject:lower]){if(error)*error=TFAIError(5,DXLoc(@"不能重复请求头或覆盖传输字段；User-Agent 请使用专用设置。"));return nil;}
+ for(NSUInteger i=0;i<[value length];i++){unichar ch=[value characterAtIndex:i];if(ch<32||ch>126){if(error)*error=TFAIError(5,DXLoc(@"请求头值只接受可打印 ASCII，不能含换行或控制字符。"));return nil;}}
+ total+=[name length]+[value length];if([value length]>4096||total>16384){if(error)*error=TFAIError(5,DXLoc(@"单个请求头值最多 4096 字符，总大小最多 16 KiB。"));return nil;}[seen addObject:lower];out[name]=value;
  }
  return out;
 }
@@ -138,12 +138,12 @@ static NSString *Str(id value){return [value isKindOfClass:NSString.class]?value
 static NSString *ResponsesFailure(NSDictionary *response){
  NSString *reason=[response[@"incomplete_details"] isKindOfClass:NSDictionary.class]?Str(response[@"incomplete_details"][@"reason"]):@"";
  NSString *code=[response[@"error"] isKindOfClass:NSDictionary.class]?Str(response[@"error"][@"code"]):@"";
- if([reason isEqual:@"max_output_tokens"])return @"Responses 输出额度已耗尽（包含模型思考和正文），本轮工具未执行。可降低思考强度或拆分任务后继续；已完成的操作不会自动重放。";
- if([reason isEqual:@"content_filter"])return @"Responses 服务端因内容过滤提前结束，本轮工具未执行；请调整请求内容。";
- NSString *detail=@"服务端未提供原因";NSString *value=reason.length?reason:code;
+ if([reason isEqual:@"max_output_tokens"])return DXLoc(@"Responses 输出额度已耗尽（包含模型思考和正文），本轮工具未执行。可降低思考强度或拆分任务后继续；已完成的操作不会自动重放。");
+ if([reason isEqual:@"content_filter"])return DXLoc(@"Responses 服务端因内容过滤提前结束，本轮工具未执行；请调整请求内容。");
+ NSString *detail=DXLoc(@"服务端未提供原因");NSString *value=reason.length?reason:code;
  NSCharacterSet *allowed=[NSCharacterSet characterSetWithCharactersInString:@"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-. "];
  if(value.length&&value.length<=80&&[value rangeOfCharacterFromSet:allowed.invertedSet].location==NSNotFound)detail=value;
- return [NSString stringWithFormat:@"Responses 服务端返回 %@（%@），本轮工具未执行。可检查供应商日志或切换其支持的 Chat Completions 协议；不会自动重试扣费。",Str(response[@"status"]).length?Str(response[@"status"]):@"未完成状态",detail];
+ return [NSString stringWithFormat:DXLoc(@"Responses 服务端返回 %@（%@），本轮工具未执行。可检查供应商日志或切换其支持的 Chat Completions 协议；不会自动重试扣费。"),Str(response[@"status"]).length?Str(response[@"status"]):DXLoc(@"未完成状态"),detail];
 }
 static NSString *JSONText(id o){NSData *d=[NSJSONSerialization dataWithJSONObject:o?:@{} options:NSJSONWritingSortedKeys error:nil];return d?[[NSString alloc]initWithData:d encoding:NSUTF8StringEncoding]:@"{}";}
 static NSDictionary *TFAIGeminiRequest(NSArray *messages,NSDictionary *c,NSArray *tools,NSError **error){
@@ -154,12 +154,12 @@ static NSDictionary *TFAIGeminiRequest(NSArray *messages,NSDictionary *c,NSArray
  else if(!native){if(text.length)[parts addObject:@{@"text":text}];for(NSDictionary *im in m[@"images"]){NSString *data=Str(im[@"data"]),*mime=Str(im[@"mime"]);bytes+=data.length;if(![@[@"image/png",@"image/jpeg",@"image/webp",@"image/gif"] containsObject:mime]||![[NSData alloc]initWithBase64EncodedString:data options:0]||bytes>12*1024*1024){if(error)*error=TFAIError(4,DXLoc(@"图片格式或编码大小无效"));return nil;}[parts addObject:@{@"inlineData":@{@"mimeType":mime,@"data":data}}];}for(NSDictionary *call in m[@"tool_calls"]){NSString *name=Str(call[@"name"]);if(!name.length||![call[@"arguments"] isKindOfClass:NSDictionary.class]){if(error)*error=TFAIError(30,DXLoc(@"工具调用格式有误"));return nil;}[parts addObject:@{@"functionCall":@{@"name":name,@"args":call[@"arguments"]}}];}}
  if(!parts.count)continue;NSString *wireRole=[role isEqual:@"assistant"]?@"model":@"user";NSMutableDictionary *last=contents.lastObject;if([last[@"role"] isEqual:wireRole])[(NSMutableArray *)last[@"parts"] addObjectsFromArray:parts];else[contents addObject:[@{@"role":wireRole,@"parts":parts} mutableCopy]];
  }
- NSMutableDictionary *body=[@{@"contents":contents,@"generationConfig":[@{@"maxOutputTokens":@4096} mutableCopy]} mutableCopy];if(system.count)body[@"systemInstruction"]=@{@"parts":system};NSString *effort=Str(c[@"reasoningEffort"]);if(effort.length&&![effort isEqual:@"auto"]){if(![[TFAIReasoningOptions(c) valueForKey:@"id"] containsObject:effort]){if(error)*error=TFAIError(5,@"当前 Gemini 适配不包含所选思考档位，请刷新档位或调整接口");return nil;}TFApplyThinking(body,c,effort);}
+ NSMutableDictionary *body=[@{@"contents":contents,@"generationConfig":[@{@"maxOutputTokens":@4096} mutableCopy]} mutableCopy];if(system.count)body[@"systemInstruction"]=@{@"parts":system};NSString *effort=Str(c[@"reasoningEffort"]);if(effort.length&&![effort isEqual:@"auto"]){if(![[TFAIReasoningOptions(c) valueForKey:@"id"] containsObject:effort]){if(error)*error=TFAIError(5,DXLoc(@"当前 Gemini 适配不包含所选思考档位，请刷新档位或调整接口"));return nil;}TFApplyThinking(body,c,effort);}
  if(tools.count&&TFAIToolsAllowed(c)){NSMutableArray *functions=[NSMutableArray new];for(NSDictionary *tool in tools){NSMutableDictionary *f=[tool mutableCopy];NSDictionary *schema=f[@"parameters"];if(schema){[f removeObjectForKey:@"parameters"];f[@"parametersJsonSchema"]=schema;}[functions addObject:f];}body[@"tools"]=@[@{@"functionDeclarations":functions}];if([c[@"_probeToolName"] isEqual:@"probe_ping"])body[@"toolConfig"]=@{@"functionCallingConfig":@{@"mode":@"ANY",@"allowedFunctionNames":@[@"probe_ping"]}};}return body;
 }
 NSDictionary *TFAIRequestBody(NSArray *messages,NSDictionary *c,NSArray *tools,BOOL stream,NSError **error){
  NSString *model=Str(c[@"model"]),*original=c[@"protocol"]?:@"chat",*protocol=WireProtocol(original);if(!model.length){if(error)*error=TFAIError(3,DXLoc(@"请先选择或填写模型 ID"));return nil;}
- if(!TFAIImagesAllowed(c))for(NSDictionary *message in messages)if([message[@"images"] count]){if(error)*error=TFAIError(32,@"当前模型已禁用图片，或当前服务声明不支持图片。请在模型能力中调整配置或选择支持图片的模型；原图片与会话保留。");return nil;}
+ if(!TFAIImagesAllowed(c))for(NSDictionary *message in messages)if([message[@"images"] count]){if(error)*error=TFAIError(32,DXLoc(@"当前模型已禁用图片，或当前服务声明不支持图片。请在模型能力中调整配置或选择支持图片的模型；原图片与会话保留。"));return nil;}
  BOOL anthropicCache=[protocol isEqual:@"anthropic"]&&[NSUserDefaults.standardUserDefaults boolForKey:@"Dylix.AI.AnthropicCache"]&&[[NSURL URLWithString:Str(c[@"baseURL"])].host.lowercaseString isEqual:@"api.anthropic.com"]&&!c[@"_probeToolName"];
  if([protocol isEqual:@"gemini"])return TFAIGeminiRequest(messages,c,tools,error);NSMutableDictionary *body=[@{@"model":model,@"stream":@(stream)} mutableCopy];if([protocol isEqual:@"chat"]&&stream&&![c[@"omitStreamUsage"] boolValue])body[@"stream_options"]=@{@"include_usage":@YES};NSMutableArray *out=[NSMutableArray new];NSMutableArray *system=[NSMutableArray new];NSUInteger imageBytes=0;
  for(id entry in messages){if(![entry isKindOfClass:NSDictionary.class])continue;NSDictionary *m=entry;NSString *role=Str(m[@"role"]),*text=Str(m[@"content"]);if(![@[@"system",@"user",@"assistant",@"tool"] containsObject:role])continue;NSArray *calls=[m[@"tool_calls"] isKindOfClass:NSArray.class]?m[@"tool_calls"]:@[];NSMutableArray *images=[NSMutableArray new];
@@ -171,7 +171,7 @@ NSDictionary *TFAIRequestBody(NSArray *messages,NSDictionary *c,NSArray *tools,B
  body[[protocol isEqual:@"responses"]?@"input":@"messages"]=out;
  if([protocol isEqual:@"responses"]){body[@"store"]=@NO;if([Str(c[@"model"]).lowercaseString hasPrefix:@"gpt-5"]||[Str(c[@"model"]).lowercaseString hasPrefix:@"o3"]||[Str(c[@"model"]).lowercaseString hasPrefix:@"o4-mini"])body[@"reasoning"]=@{@"summary":@"auto"};body[@"include"]=@[@"reasoning.encrypted_content"];body[@"max_output_tokens"]=@16384;}
  NSString *effort=Str(c[@"reasoningEffort"]);BOOL requested=effort.length&&![effort isEqual:@"auto"];if([protocol isEqual:@"anthropic"]){body[@"max_tokens"]=@4096;if(system.count)body[@"system"]=[system componentsJoinedByString:@"\n\n"];}
- if(requested){if(![[TFAIReasoningOptions(c) valueForKey:@"id"] containsObject:effort]){if(error)*error=TFAIError(5,@"当前适配不包含所选思考档位，请刷新档位或在模型能力中调整接口");return nil;}
+ if(requested){if(![[TFAIReasoningOptions(c) valueForKey:@"id"] containsObject:effort]){if(error)*error=TFAIError(5,DXLoc(@"当前适配不包含所选思考档位，请刷新档位或在模型能力中调整接口"));return nil;}
  TFApplyThinking(body,c,effort);
  }
  if(tools.count&&TFAIToolsAllowed(c)){NSMutableArray *encoded=[NSMutableArray new];for(NSDictionary *tool in tools){if([protocol isEqual:@"chat"])[encoded addObject:@{@"type":@"function",@"function":tool}];else if([protocol isEqual:@"responses"]){NSMutableDictionary *f=[tool mutableCopy];f[@"type"]=@"function";f[@"strict"]=@NO;[encoded addObject:f];}else [encoded addObject:@{@"name":tool[@"name"]?:@"",@"description":tool[@"description"]?:@"",@"input_schema":tool[@"parameters"]?:@{@"type":@"object"}}];}body[@"tools"]=encoded;if([c[@"_probeToolName"] isEqual:@"probe_ping"]){body[@"tool_choice"]=[protocol isEqual:@"chat"]?@{@"type":@"function",@"function":@{@"name":@"probe_ping"}}:[protocol isEqual:@"responses"]?@{@"type":@"function",@"name":@"probe_ping"}:@{@"type":@"tool",@"name":@"probe_ping"};}}

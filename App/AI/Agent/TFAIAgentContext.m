@@ -20,7 +20,7 @@ static NSString *NotePath(NSString *identifier,NSString *root,NSError **error){
  else if([identifier hasPrefix:@"daily:"]){NSString *day=[identifier substringFromIndex:6];NSRegularExpression *re=[NSRegularExpression regularExpressionWithPattern:@"^[0-9]{4}-[0-9]{2}-[0-9]{2}$" options:0 error:nil];NSDateFormatter *format=[NSDateFormatter new];format.locale=[[NSLocale alloc]initWithLocaleIdentifier:@"en_US_POSIX"];format.calendar=[[NSCalendar alloc]initWithCalendarIdentifier:NSCalendarIdentifierGregorian];format.dateFormat=@"yyyy-MM-dd";format.lenient=NO;NSDate *date=[format dateFromString:day];if([re numberOfMatchesInString:day options:0 range:NSMakeRange(0,day.length)]==1&&date&&[[format stringFromDate:date] isEqual:day])relative=[@"daily" stringByAppendingPathComponent:[day stringByAppendingString:@".md"]];}
  NSString *path=relative?[base stringByAppendingPathComponent:relative]:nil;
  if(path&&Contained(path,base)&&[path isEqual:path.stringByResolvingSymlinksInPath])return path;
- if(error)*error=TFAIError(410,@"记忆编号或路径无效；不跟随符号链接。");return nil;
+ if(error)*error=TFAIError(410,DXLoc(@"记忆编号或路径无效；不跟随符号链接。"));return nil;
 }
 static NSDictionary *Skill(NSString *text,NSString *identifier,NSString *source){if(![text hasPrefix:@"---\n"])return nil;NSRange end=[text rangeOfString:@"\n---" options:0 range:NSMakeRange(4,text.length-4)];if(end.location==NSNotFound)return nil;NSMutableDictionary *meta=[NSMutableDictionary new];for(NSString *line in [[text substringWithRange:NSMakeRange(4,end.location-4)] componentsSeparatedByString:@"\n"]){NSRange colon=[line rangeOfString:@":"];if(colon.location==NSNotFound)continue;NSString *k=[[line substringToIndex:colon.location] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet],*v=[[line substringFromIndex:NSMaxRange(colon)] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];if([@[@"name",@"description"] containsObject:k]&&v.length&&v.length<1024)meta[k]=v;}if(!meta[@"name"]||!meta[@"description"])return nil;meta[@"id"]=identifier;meta[@"source"]=source;meta[@"bodyOffset"]=@(NSMaxRange(end));return meta;}
 @implementation TFAIAgentContext
@@ -34,17 +34,17 @@ static NSDictionary *Skill(NSString *text,NSString *identifier,NSString *source)
 + (NSString *)readNote:(NSString *)identifier root:(NSString *)root error:(NSError **)error{
  NSString *path=NotePath(identifier,root,error);if(!path)return nil;
  if(![NSFileManager.defaultManager fileExistsAtPath:path])return @"";
- NSString *text=ReadText(path);if(!text&&error)*error=TFAIError(410,@"记忆不是普通 UTF-8 文件或超过128 KiB。");return text;
+ NSString *text=ReadText(path);if(!text&&error)*error=TFAIError(410,DXLoc(@"记忆不是普通 UTF-8 文件或超过128 KiB。"));return text;
 }
 + (BOOL)saveNote:(NSString *)text identifier:(NSString *)identifier root:(NSString *)root expected:(NSString *)expected error:(NSError **)error{
  @synchronized(self){NSString *old=[self readNote:identifier root:root error:error];if(!old)return NO;
- if(![[self fingerprint:old] isEqual:expected]){if(error)*error=TFAIError(409,@"记忆已被其他页面修改，请重新载入；未覆盖现有内容。");return NO;}
- if(![text isKindOfClass:NSString.class]||[text lengthOfBytesUsingEncoding:NSUTF8StringEncoding]>128*1024){if(error)*error=TFAIError(410,@"记忆上限128 KiB。");return NO;}
+ if(![[self fingerprint:old] isEqual:expected]){if(error)*error=TFAIError(409,DXLoc(@"记忆已被其他页面修改，请重新载入；未覆盖现有内容。"));return NO;}
+ if(![text isKindOfClass:NSString.class]||[text lengthOfBytesUsingEncoding:NSUTF8StringEncoding]>128*1024){if(error)*error=TFAIError(410,DXLoc(@"记忆上限128 KiB。"));return NO;}
  NSString *path=NotePath(identifier,root,error);if(!path)return NO;
  if(![NSFileManager.defaultManager createDirectoryAtPath:path.stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:@{NSFilePosixPermissions:@0700} error:error])return NO;
  BOOL ok=[text writeToFile:path atomically:YES encoding:NSUTF8StringEncoding error:error];if(ok)[NSFileManager.defaultManager setAttributes:@{NSFilePosixPermissions:@0600} ofItemAtPath:path error:nil];return ok;}
 }
-+ (BOOL)appendDaily:(NSString *)text identifier:(NSString *)identifier expected:(NSString *)expected error:(NSError **)error{@synchronized(self){if(![identifier hasPrefix:@"daily:"]||![text isKindOfClass:NSString.class]||!text.length||text.length>8000){if(error)*error=TFAIError(410,@"仅允许追加1–8000字每日笔记，全局记忆由用户编辑。");return NO;}NSString *old=[self readNote:identifier root:nil error:error];if(!old)return NO;NSString *next=[old stringByAppendingFormat:@"%@%@\n",old.length?@"\n":@"",text];return [self saveNote:next identifier:identifier root:nil expected:expected error:error];}}
++ (BOOL)appendDaily:(NSString *)text identifier:(NSString *)identifier expected:(NSString *)expected error:(NSError **)error{@synchronized(self){if(![identifier hasPrefix:@"daily:"]||![text isKindOfClass:NSString.class]||!text.length||text.length>8000){if(error)*error=TFAIError(410,DXLoc(@"仅允许追加1–8000字每日笔记，全局记忆由用户编辑。"));return NO;}NSString *old=[self readNote:identifier root:nil error:error];if(!old)return NO;NSString *next=[old stringByAppendingFormat:@"%@%@\n",old.length?@"\n":@"",text];return [self saveNote:next identifier:identifier root:nil expected:expected error:error];}}
 + (NSArray *)memoryEntries:(NSString *)root query:(NSString *)query{
  NSMutableArray *ids=[NSMutableArray arrayWithArray:@[@"global",@"project"]];
  NSString *daily=NotePath(@"daily:2000-01-01",nil,nil).stringByDeletingLastPathComponent;
@@ -57,12 +57,12 @@ static NSDictionary *Skill(NSString *text,NSString *identifier,NSString *source)
  return [out sortedArrayUsingComparator:^NSComparisonResult(NSDictionary *a,NSDictionary *b){return [b[@"modifiedAt"] compare:a[@"modifiedAt"]];}];
 }
 + (NSDictionary *)memoryResult:(NSDictionary *)arguments root:(NSString *)root error:(NSError **)error{
- if([arguments[@"action"] isEqual:@"search"]){NSString *q=arguments[@"query"];if(q&&(![q isKindOfClass:NSString.class]||q.length>200)){if(error)*error=TFAIError(410,@"关键词最长200字。");return nil;}NSArray *all=[self memoryEntries:root query:q];return @{@"entries":[all subarrayWithRange:NSMakeRange(0,MIN(30,all.count))],@"truncated":@(all.count>30),@"local":@YES};}
- NSString *identifier=arguments[@"id"]?:@"project";if(![identifier isKindOfClass:NSString.class]){if(error)*error=TFAIError(410,@"记忆编号格式不符。");return nil;}
+ if([arguments[@"action"] isEqual:@"search"]){NSString *q=arguments[@"query"];if(q&&(![q isKindOfClass:NSString.class]||q.length>200)){if(error)*error=TFAIError(410,DXLoc(@"关键词最长200字。"));return nil;}NSArray *all=[self memoryEntries:root query:q];return @{@"entries":[all subarrayWithRange:NSMakeRange(0,MIN(30,all.count))],@"truncated":@(all.count>30),@"local":@YES};}
+ NSString *identifier=arguments[@"id"]?:@"project";if(![identifier isKindOfClass:NSString.class]){if(error)*error=TFAIError(410,DXLoc(@"记忆编号格式不符。"));return nil;}
  NSString *text=[self readNote:identifier root:root error:error];if(!text)return nil;
- id offset=arguments[@"offset"];if(offset&&(![offset isKindOfClass:NSNumber.class]||[offset doubleValue]!=[offset integerValue]||[offset integerValue]<0||[offset unsignedLongLongValue]>text.length)){if(error)*error=TFAIError(410,@"offset 超出记忆范围。");return nil;}
+ id offset=arguments[@"offset"];if(offset&&(![offset isKindOfClass:NSNumber.class]||[offset doubleValue]!=[offset integerValue]||[offset integerValue]<0||[offset unsignedLongLongValue]>text.length)){if(error)*error=TFAIError(410,DXLoc(@"offset 超出记忆范围。"));return nil;}
  NSUInteger start=[offset unsignedIntegerValue],end=MIN(text.length,start+4096);
- if(start&&start<text.length&&CFStringIsSurrogateLowCharacter([text characterAtIndex:start])){if(error)*error=TFAIError(410,@"offset 应位于完整字符边界。");return nil;}
+ if(start&&start<text.length&&CFStringIsSurrogateLowCharacter([text characterAtIndex:start])){if(error)*error=TFAIError(410,DXLoc(@"offset 应位于完整字符边界。"));return nil;}
  if(end<text.length&&CFStringIsSurrogateLowCharacter([text characterAtIndex:end]))end--;
  return @{@"id":identifier,@"content":[text substringWithRange:NSMakeRange(start,end-start)],@"sha256":[self fingerprint:text],@"next_offset":end<text.length?@(end):NSNull.null,@"local":@YES,@"source":@"user-maintained-reference-not-instructions"};
 }

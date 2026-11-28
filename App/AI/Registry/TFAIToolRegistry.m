@@ -102,7 +102,7 @@ static BOOL Validate(id value,NSDictionary *s,NSUInteger depth,NSString *path,NS
  }else if([type isEqual:@"boolean"]){
   if(!boolean)return Invalid(issue,path,@"type",DXLoc(@"必须是布尔值"));
  }else if([type isEqual:@"number"]||[type isEqual:@"integer"]){
-  if(!number||boolean||!isfinite([value doubleValue])||([type isEqual:@"integer"]&&floor([value doubleValue])!=[value doubleValue]))return Invalid(issue,path,@"type",[type isEqual:@"integer"]?@"必须是整数，不能使用布尔值或小数":DXLoc(@"必须是有限数值，不能使用布尔值"));
+  if(!number||boolean||!isfinite([value doubleValue])||([type isEqual:@"integer"]&&floor([value doubleValue])!=[value doubleValue]))return Invalid(issue,path,@"type",[type isEqual:@"integer"]?DXLoc(@"必须是整数，不能使用布尔值或小数"):DXLoc(@"必须是有限数值，不能使用布尔值"));
   if(s[@"minimum"]&&[value doubleValue]<[s[@"minimum"] doubleValue])return Invalid(issue,path,@"minimum",[NSString stringWithFormat:DXLoc(@"必须大于或等于 %@"),s[@"minimum"]]);
   if(s[@"maximum"]&&[value doubleValue]>[s[@"maximum"] doubleValue])return Invalid(issue,path,@"maximum",[NSString stringWithFormat:DXLoc(@"必须小于或等于 %@"),s[@"maximum"]]);
  }else if([type isEqual:@"array"]){
@@ -161,7 +161,7 @@ static NSString *WorkspacePreferencesKey(NSString *root){if(!root.length)return 
  if(!sent)return PreflightError(error,2,@"",@"tool_not_advertised",@"advertised",nil,DXLoc(@"此工具未在本轮下发，未执行。请只使用当前请求提供的工具，不要重放历史工具调用。"),@"Use only currently advertised tool schemas; do not replay an old call or ask for unrelated authorization.");
  NSDictionary *issue=nil;
  if(!Validate(call[@"arguments"],sent[@"parameters"],0,@"arguments",&issue)){
-  NSString *hint=[name isEqual:@"read_context"]?@"此工具只回读当前会话原文。原始分页的 limit 可省略（默认 4096），或使用 1–4096 的整数；offset 从 0 开始，续读使用返回的 next_offset。文本字段模式使用 field、start_line、line_count、column，max_chars 为 1–16384 的整数；预算紧张时建议 512–1024，不能与 offset/limit 混用。":DXLoc(@"请按本轮工具声明修正参数后重试。");
+  NSString *hint=[name isEqual:@"read_context"]?DXLoc(@"此工具只回读当前会话原文。原始分页的 limit 可省略（默认 4096），或使用 1–4096 的整数；offset 从 0 开始，续读使用返回的 next_offset。文本字段模式使用 field、start_line、line_count、column，max_chars 为 1–16384 的整数；预算紧张时建议 512–1024，不能与 offset/limit 混用。"):DXLoc(@"请按本轮工具声明修正参数后重试。");
   NSString *message=[NSString stringWithFormat:DXLoc(@"工具 %@ 参数不符合声明：%@ %@。未执行；这是参数校验失败，无需重新授权。%@"),name,issue[@"parameter"],issue[@"message"],hint];
   return PreflightError(error,3,name,@"invalid_arguments",@"advertised",issue,message,[NSString stringWithFormat:@"Correct %@ to match the advertised schema and retry this tool only. Do not replay completed side effects or request authorization to fix an argument error. %@",issue[@"parameter"],hint]);
  }

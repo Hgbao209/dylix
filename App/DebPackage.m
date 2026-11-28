@@ -122,7 +122,7 @@ NSData *TMCDebPackageWithResources(NSData *dylib, NSString *name, NSData *filter
     }
     for (NSString *key in @[@"package", @"version", @"architecture", @"maintainer", @"description"]) {
         if (![fields[key] length]) {
-            if (error) *error = [NSError errorWithDomain:@"Compiler" code:3 userInfo:@{NSLocalizedDescriptionKey: [@"control 缺少字段：" stringByAppendingString:key]}];
+            if (error) *error = [NSError errorWithDomain:@"Compiler" code:3 userInfo:@{NSLocalizedDescriptionKey: [DXLoc(@"control 缺少字段：") stringByAppendingString:key]}];
             return nil;
         }
     }
@@ -151,7 +151,7 @@ NSData *TMCDebPackageWithResources(NSData *dylib, NSString *name, NSData *filter
     for(id resource in resources){
       if(![resource isKindOfClass:NSDictionary.class]||![resource[@"source"] isKindOfClass:NSString.class]||![resource[@"destination"] isKindOfClass:NSString.class]){if(error)*error=[NSError errorWithDomain:@"Compiler" code:6 userInfo:@{NSLocalizedDescriptionKey:DXLoc(@"资源需明确 source 和 destination")}];return nil;}
       NSString *source=resource[@"source"],*target=resource[@"destination"],*full=[root stringByAppendingPathComponent:source];BOOL directory=NO;
-      if(![NSFileManager.defaultManager fileExistsAtPath:full isDirectory:&directory]){if(error)*error=[NSError errorWithDomain:@"Compiler" code:6 userInfo:@{NSLocalizedDescriptionKey:[@"资源不存在：" stringByAppendingString:source]}];return nil;}
+      if(![NSFileManager.defaultManager fileExistsAtPath:full isDirectory:&directory]){if(error)*error=[NSError errorWithDomain:@"Compiler" code:6 userInfo:@{NSLocalizedDescriptionKey:[DXLoc(@"资源不存在：") stringByAppendingString:source]}];return nil;}
       if(directory){for(NSString *relative in [NSFileManager.defaultManager enumeratorAtPath:full]){NSString *f=[full stringByAppendingPathComponent:relative];if(![[NSFileManager.defaultManager attributesOfItemAtPath:f error:nil][NSFileType] isEqual:NSFileTypeDirectory])[entries addObject:@{@"source":[source stringByAppendingPathComponent:relative],@"destination":[target stringByAppendingPathComponent:relative]}];}}
       else [entries addObject:resource];
     }

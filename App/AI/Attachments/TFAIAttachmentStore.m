@@ -49,14 +49,14 @@ void TFAIImportAttachmentURLs(NSArray<NSURL *> *urls,void(^completion)(NSArray *
   }
   return;
  }
- if([safe.pathExtension.lowercaseString isEqual:@"deb"]){failure=Err(@"Debian 附件超过 128 MB，请通过项目目录授权后按需读取");return;}
+ if([safe.pathExtension.lowercaseString isEqual:@"deb"]){failure=Err(DXLoc(@"Debian 附件超过 128 MB，请通过项目目录授权后按需读取"));return;}
  if(![attrs[NSFileType] isEqual:NSFileTypeRegular]){failure=Err(DXLoc(@"所选项目不是普通文件或文件夹，请检查文件提供商是否已下载此项目"));return;}
  unsigned long long bytes=[attrs[NSFileSize] unsignedLongLongValue];NSUInteger cap=[Media(safe.lastPathComponent) isEqual:@"artifact"]?64*1024*1024:20*1024*1024;
  if(!Media(safe.lastPathComponent)||Excluded(safe.lastPathComponent)){failure=Err(DXLoc(@"此类型请通过对应工具处理；压缩包请在会话文件中解压，IPA 请使用头文件导出。支持图片、文本、源码、deb 和 dylib"));return;}
  if(bytes>cap){failure=Err([NSString stringWithFormat:DXLoc(@"文件大小 %.1f MB，超过此类型本机导入上限 %.0f MB；可选择并授权所在文件夹，让 AI 按需读取"),bytes/1024.0/1024,cap/1024.0/1024]);return;}
  if(total+bytes>128*1024*1024){failure=Err(DXLoc(@"本批本机导入量超过 128 MB，请分批选择；已成功导入的文件保留"));return;}
  NSData *data=[NSData dataWithContentsOfURL:safe options:NSDataReadingMappedIfSafe error:&failure];
- if(data){NSDictionary *entry=Stage(data,safe.lastPathComponent,@"外部参考",&failure);if(entry){[out addObject:entry];total+=bytes;}}
+ if(data){NSDictionary *entry=Stage(data,safe.lastPathComponent,DXLoc(@"外部参考"),&failure);if(entry){[out addObject:entry];total+=bytes;}}
  }];
  if(!failure)failure=coordinationError;if(!accessed&&!failure)failure=Err(DXLoc(@"文件提供商尚未返回文件，请在“文件”App 下载后重试"));
  if(access)[url stopAccessingSecurityScopedResource];

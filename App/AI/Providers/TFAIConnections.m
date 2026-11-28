@@ -11,8 +11,8 @@ static NSMutableDictionary *HeaderQuery(NSString *identifier){NSMutableDictionar
 @implementation TFAIConnections
 + (NSDictionary *)customHeaders:(NSString *)identifier error:(NSError **)error{
  if(!identifier.length)return @{};NSMutableDictionary *q=HeaderQuery(identifier);q[(__bridge id)kSecReturnData]=@YES;q[(__bridge id)kSecMatchLimit]=(__bridge id)kSecMatchLimitOne;CFTypeRef result=NULL;OSStatus status=SecItemCopyMatching((__bridge CFDictionaryRef)q,&result);
- if(status==errSecItemNotFound)return @{};if(status!=errSecSuccess){if(error)*error=TFAIError(status,@"无法读取请求头钥匙串，请解锁设备并检查签名权限。");return nil;}
- NSData *data=CFBridgingRelease(result);id raw=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];if(!raw){if(error)*error=TFAIError(5,@"请求头钥匙串数据无效，请重新配置。");return nil;}return TFAIValidatedCustomHeaders(raw,error);
+ if(status==errSecItemNotFound)return @{};if(status!=errSecSuccess){if(error)*error=TFAIError(status,DXLoc(@"无法读取请求头钥匙串，请解锁设备并检查签名权限。"));return nil;}
+ NSData *data=CFBridgingRelease(result);id raw=[NSJSONSerialization JSONObjectWithData:data options:0 error:nil];if(!raw){if(error)*error=TFAIError(5,DXLoc(@"请求头钥匙串数据无效，请重新配置。"));return nil;}return TFAIValidatedCustomHeaders(raw,error);
 }
 + (NSArray<NSDictionary *> *)all{@synchronized(self){NSArray *a=[NSUserDefaults.standardUserDefaults arrayForKey:TFConnectionsKey];return [a isKindOfClass:NSArray.class]?a:@[];}}
 + (NSString *)secret:(NSString *)identifier{if(!identifier.length)return @"";NSMutableDictionary *query=KeyQuery(identifier);query[(__bridge id)kSecReturnData]=@YES;query[(__bridge id)kSecMatchLimit]=(__bridge id)kSecMatchLimitOne;CFTypeRef result=NULL;OSStatus s=SecItemCopyMatching((__bridge CFDictionaryRef)query,&result);if(s!=errSecSuccess)return @"";NSData *data=CFBridgingRelease(result);return [[NSString alloc]initWithData:data encoding:NSUTF8StringEncoding]?:@"";}
@@ -47,7 +47,7 @@ static NSMutableDictionary *HeaderQuery(NSString *identifier){NSMutableDictionar
  if(headers){NSMutableDictionary *q=HeaderQuery(identifier);OSStatus status;
   if(!headers.count){status=SecItemDelete((__bridge CFDictionaryRef)q);if(status==errSecItemNotFound)status=errSecSuccess;}
   else{NSData *data=[NSJSONSerialization dataWithJSONObject:headers options:0 error:nil];status=SecItemUpdate((__bridge CFDictionaryRef)q,(__bridge CFDictionaryRef)@{(__bridge id)kSecValueData:data});if(status==errSecItemNotFound){q[(__bridge id)kSecValueData]=data;q[(__bridge id)kSecAttrAccessible]=(__bridge id)kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly;status=SecItemAdd((__bridge CFDictionaryRef)q,NULL);}}
-  if(status!=errSecSuccess){if(error)*error=TFAIError(status,@"请求头钥匙串保存失败；连接设置未保存。");return NO;}
+  if(status!=errSecSuccess){if(error)*error=TFAIError(status,DXLoc(@"请求头钥匙串保存失败；连接设置未保存。"));return NO;}
  }
  NSMutableArray *all=[[self all] mutableCopy];NSUInteger index=[all indexOfObjectPassingTest:^BOOL(NSDictionary *v,NSUInteger i,BOOL *stop){return [v[@"id"] isEqual:identifier];}];if(index==NSNotFound)[all addObject:c];else all[index]=c;[NSUserDefaults.standardUserDefaults setObject:all forKey:TFConnectionsKey];if(![NSUserDefaults.standardUserDefaults stringForKey:TFDefaultKey].length)[NSUserDefaults.standardUserDefaults setObject:identifier forKey:TFDefaultKey];return YES;
 }}

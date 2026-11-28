@@ -146,12 +146,12 @@ BOOL TMCExtractDebPackage(NSURL *input, NSURL *destination,
                           NSProgress *cancellation, TMCArchiveProgress progress, NSError **outError) {
     NSFileManager *fm = NSFileManager.defaultManager;
     if ([fm fileExistsAtPath:destination.path])
-        return Fail(outError,TMCArchiveInvalid,@"解包目标已存在，未覆盖原有文件，请使用新目录");
+        return Fail(outError,TMCArchiveInvalid,DXLoc(@"解包目标已存在，未覆盖原有文件，请使用新目录"));
     NSFileHandle *header=[NSFileHandle fileHandleForReadingFromURL:input error:outError];
     if(!header)return NO;
     NSData *magic=[header readDataUpToLength:8 error:outError];[header closeFile];
     if(![magic isEqual:[@"!<arch>\n" dataUsingEncoding:NSASCIIStringEncoding]])
-        return Fail(outError,TMCArchiveInvalid,@"不是有效的 Debian ar 包");
+        return Fail(outError,TMCArchiveInvalid,DXLoc(@"不是有效的 Debian ar 包"));
     NSString *stage = [NSTemporaryDirectory() stringByAppendingPathComponent:
                        [@"TweakForgeDeb-" stringByAppendingString:NSUUID.UUID.UUIDString]];
     NSError *error = nil;
@@ -168,7 +168,7 @@ BOOL TMCExtractDebPackage(NSURL *input, NSURL *destination,
     NSData *version=[NSData dataWithContentsOfFile:[stage stringByAppendingPathComponent:@"debian-binary"]];
     if (payloads!=1||controls!=1||![version isEqual:[@"2.0\n" dataUsingEncoding:NSASCIIStringEncoding]]) {
         [fm removeItemAtPath:stage error:nil];
-        if (outError) *outError = ImportError(TMCArchiveInvalid, @"Debian 包缺少有效版本、唯一内容层或控制层");
+        if (outError) *outError = ImportError(TMCArchiveInvalid, DXLoc(@"Debian 包缺少有效版本、唯一内容层或控制层"));
         return NO;
     }
     ok = [fm createDirectoryAtPath:destination.path.stringByDeletingLastPathComponent withIntermediateDirectories:YES attributes:@{NSFilePosixPermissions:@0700} error:&error];
@@ -224,7 +224,7 @@ NSArray<NSDictionary *> *TMCArchiveProjects(NSString *root, NSProgress *cancella
             if(sources.count||manifest){
                 NSDictionary *config=manifest?ReadManifest(path,nil):nil;
                 NSString *name=[config[@"name"] isKindOfClass:NSString.class]?config[@"name"]:path.lastPathComponent;
-                [candidates addObject:@{@"root":path,@"name":name,@"relative":[path isEqual:root]?@"压缩包根目录":[path substringFromIndex:root.length+1],@"sources":@(sources.count)}];
+                [candidates addObject:@{@"root":path,@"name":name,@"relative":[path isEqual:root]?DXLoc(@"压缩包根目录"):[path substringFromIndex:root.length+1],@"sources":@(sources.count)}];
                 continue;
             }
         }
@@ -246,7 +246,7 @@ NSArray<NSDictionary *> *TMCArchiveProjects(NSString *root, NSProgress *cancella
         if(![[fm attributesOfItemAtPath:child error:nil][NSFileType] isEqual:NSFileTypeDirectory]||SkipDirectory(child.lastPathComponent))break;
         project=child;
     }
-    return @[@{@"root":project,@"name":project.lastPathComponent,@"relative":[project isEqual:root]?@"压缩包根目录":[project substringFromIndex:root.length+1],@"sources":@(sources.count)}];
+    return @[@{@"root":project,@"name":project.lastPathComponent,@"relative":[project isEqual:root]?DXLoc(@"压缩包根目录"):[project substringFromIndex:root.length+1],@"sources":@(sources.count)}];
 }
 
 NSDictionary *TMCPrepareImportedProject(NSString *root, NSString *fallbackName, NSError **error) {
@@ -255,14 +255,14 @@ NSDictionary *TMCPrepareImportedProject(NSString *root, NSString *fallbackName, 
     NSMutableDictionary *config=existing?[ReadManifest(root,error) mutableCopy]:[NSMutableDictionary new];if(!config)return nil;
     for(NSString *key in @[@"packageSchemes",@"sources",@"includeDirectories",@"defines",@"warningFlags",@"frameworks",@"libraries",@"forcedIncludes"]){
         id value=config[key];if(!value)continue;
-        if(![value isKindOfClass:NSArray.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:@" 应为数组"]);return nil;}
-        for(id item in value)if(![item isKindOfClass:NSString.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:@" 应只包含字符串"]);return nil;}
+        if(![value isKindOfClass:NSArray.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:DXLoc(@" 应为数组")]);return nil;}
+        for(id item in value)if(![item isKindOfClass:NSString.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:DXLoc(@" 应只包含字符串")]);return nil;}
     }
-    for(NSString *key in @[@"name",@"productName",@"prefixHeader",@"optimization",@"logosGenerator",@"sdkVersion",@"deploymentTarget",@"cxxStandard",@"cStandard",@"outputPattern-deb",@"outputPattern-dylib"])if(config[key]&&![config[key] isKindOfClass:NSString.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:@" 应为字符串"]);return nil;}
+    for(NSString *key in @[@"name",@"productName",@"prefixHeader",@"optimization",@"logosGenerator",@"sdkVersion",@"deploymentTarget",@"cxxStandard",@"cStandard",@"outputPattern-deb",@"outputPattern-dylib"])if(config[key]&&![config[key] isKindOfClass:NSString.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:DXLoc(@" 应为字符串")]);return nil;}
     if(config[@"packageSchemes"]&&![config[@"packageSchemes"] count]){if(error)*error=ImportError(TMCArchiveProjectInvalid,DXLoc(@"packageSchemes 至少选择一项"));return nil;}
     for(NSString *scheme in config[@"packageSchemes"])if(![@[@"rootless",@"rootful",@"roothide"] containsObject:scheme]){if(error)*error=ImportError(TMCArchiveProjectInvalid,DXLoc(@"packageSchemes 包类型无效"));return nil;}
-    for(NSString *key in @[@"packageScheme",@"cpuArchitecture"]){NSArray *allowed=[key isEqual:@"packageScheme"]?@[@"rootless",@"rootful",@"roothide"]:@[@"arm64",@"arm64e"];if(config[key]&&![allowed containsObject:config[key]]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:@" 值不受支持"]);return nil;}}
-    for(NSString *key in @[@"package",@"exportDylib",@"collectErrors",@"objcArc"])if(config[key]&&![config[key] isKindOfClass:NSNumber.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:@" 应为布尔值"]);return nil;}
+    for(NSString *key in @[@"packageScheme",@"cpuArchitecture"]){NSArray *allowed=[key isEqual:@"packageScheme"]?@[@"rootless",@"rootful",@"roothide"]:@[@"arm64",@"arm64e"];if(config[key]&&![allowed containsObject:config[key]]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:DXLoc(@" 值不受支持")]);return nil;}}
+    for(NSString *key in @[@"package",@"exportDylib",@"collectErrors",@"objcArc"])if(config[key]&&![config[key] isKindOfClass:NSNumber.class]){if(error)*error=ImportError(TMCArchiveProjectInvalid,[key stringByAppendingString:DXLoc(@" 应为布尔值")]);return nil;}
     NSArray *sources=existing&&config[@"sources"]?config[@"sources"]:nil;
     NSDictionary *makeResult=existing?@{@"settings":@{},@"unresolved":@{},@"notes":@[]}:TMCReadTheosMakefile(root,error);
     if(!makeResult)return nil;
@@ -332,7 +332,7 @@ NSDictionary *TMCPrepareImportedProject(NSString *root, NSString *fallbackName, 
         if([makeResult[@"present"] boolValue]){
             NSMutableArray *notes=[makeResult[@"notes"] mutableCopy];
             [notes addObject:DXLoc(@"已在本机解析常用 Make 变量、wildcard 和静态配置；SCHEME 按 rootless 选择。未执行 make、shell、配方或安装命令；未识别的编译/链接参数请核对。")];
-            for(NSString *key in [unresolved.allKeys sortedArrayUsingSelector:@selector(compare:)])if(target&&[key hasPrefix:[target stringByAppendingString:@"_"]])[notes addObject:[@"待手动补充的 Make 变量：" stringByAppendingString:key]];
+            for(NSString *key in [unresolved.allKeys sortedArrayUsingSelector:@selector(compare:)])if(target&&[key hasPrefix:[target stringByAppendingString:@"_"]])[notes addObject:[DXLoc(@"待手动补充的 Make 变量：") stringByAppendingString:key]];
             config[@"importNotes"]=notes;
         }
         // Keep metadata as provided. Plain source archives build a dylib by default.

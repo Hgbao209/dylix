@@ -1,3 +1,4 @@
+#import "../../DylixI18n.h"
 #import <Foundation/Foundation.h>
 #import <CommonCrypto/CommonDigest.h>
 static NSString *RunProgressJSON(id object){NSData *d=[NSJSONSerialization dataWithJSONObject:object options:NSJSONWritingSortedKeys|NSJSONWritingFragmentsAllowed error:nil];return d?[[NSString alloc]initWithData:d encoding:NSUTF8StringEncoding]:@"{}";}
@@ -31,5 +32,5 @@ static NSString *RunProgressOutcome(NSDictionary *call,NSDictionary *value){
 static BOOL RunProgressContinuation(NSDictionary *message){
  if([message[@"localRecovery"] boolValue])return YES;
  NSString *text=[message[@"content"] isKindOfClass:NSString.class]?[message[@"content"] stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet]:@"";
- return [@[@"继续",@"继续。",@"继续啊",@"继续处理",@"continue",@"Continue"] containsObject:text]||[text hasPrefix:@"继续此前尚未完成的任务，保留已收到的答复和工具结果。"];
+ return [@[DXLoc(@"继续"),DXLoc(@"继续。"),DXLoc(@"继续啊"),DXLoc(@"继续处理"),@"continue",@"Continue"] containsObject:text]||[text hasPrefix:@"继续此前尚未完成的任务，保留已收到的答复和工具结果。"];
 }

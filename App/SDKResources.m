@@ -44,10 +44,10 @@ NSString *TMCPrepareSelectedSDK(NSBundle *bundle, NSString *cacheRoot, NSString 
         if(optional){
             archive=[DXResourceStore verifiedPath:@"sdk26" error:nil];
             if(!archive){
-                if(NSThread.isMainThread){if(error)*error=SDKError(@"请先从“安装工具”下载 iOS 26.0 SDK。");return nil;}
+                if(NSThread.isMainThread){if(error)*error=SDKError(DXLoc(@"请先从“安装工具”下载 iOS 26.0 SDK。"));return nil;}
                 dispatch_semaphore_t ready=dispatch_semaphore_create(0);__block NSString *downloaded=nil;__block NSError *failure=nil;
                 [DXResourceStore.shared fetch:@"sdk26" completion:^(NSString *path,NSError *e){downloaded=path;failure=e;dispatch_semaphore_signal(ready);}];
-                if(dispatch_semaphore_wait(ready,dispatch_time(DISPATCH_TIME_NOW,1810*NSEC_PER_SEC))!=0){if(error)*error=SDKError(@"SDK 下载等待超时；请在安装工具页查看状态后重试构建。");return nil;}
+                if(dispatch_semaphore_wait(ready,dispatch_time(DISPATCH_TIME_NOW,1810*NSEC_PER_SEC))!=0){if(error)*error=SDKError(DXLoc(@"SDK 下载等待超时；请在安装工具页查看状态后重试构建。"));return nil;}
                 if(!downloaded){if(error)*error=failure;return nil;}archive=downloaded;
             }
         }

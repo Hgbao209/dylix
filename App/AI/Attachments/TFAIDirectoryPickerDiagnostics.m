@@ -1,3 +1,4 @@
+#import "../../DylixI18n.h"
 #import "TFAIDirectoryPickerDiagnostics.h"
 #import "../../Incoming/TFShareGroups.h"
 static NSString *String(id value){return [value isKindOfClass:NSString.class]?value:@"";}
@@ -31,7 +32,7 @@ NSDictionary *TFAIDirectorySigningChecks(NSString *bundleID,NSDictionary *e,NSDi
   @"teamMatchesApplicationIdentifier":team.length&&appid.length?@([appid hasPrefix:[team stringByAppendingString:@"."]]):NSNull.null,
   @"profileMetadataAvailable":@(rights.count>0),
   @"profileAllowsSignedApplicationIdentifier":allowed.length&&appid.length?@(Allows(allowed,appid)):NSNull.null,
-  @"note":@"仅核对安装包声明的标识关系，不验证签名信任，不包含证书、密钥、设备标识或书签。null 表示无法判定。"
+  @"note":DXLoc(@"仅核对安装包声明的标识关系，不验证签名信任，不包含证书、密钥、设备标识或书签。null 表示无法判定。")
  } mutableCopy];
  r[@"bundleID"]=bundleID?:@"";
  r[@"profileMatchesBundleID"]=profileMatches;
@@ -41,17 +42,17 @@ NSDictionary *TFAIDirectorySigningChecks(NSString *bundleID,NSDictionary *e,NSDi
  r[@"profileApplicationIdentifier"]=allowed;
  BOOL mismatch=[profileMatches isEqual:@NO]||[r[@"applicationIdentifierMatchesBundleID"] isEqual:@NO]||[r[@"profileAllowsSignedApplicationIdentifier"] isEqual:@NO];
  r[@"identityStatus"]=mismatch?@"mismatch":(appid.length&&allowed.length?@"metadata_consistent":@"unknown");
- r[@"signingAdvice"]=mismatch?@"重签名时必须使主应用 Bundle ID、application-identifier 和描述文件授权匹配；分享/灵动岛扩展也需各自匹配的描述文件。优先保留原 Bundle ID。更换 Bundle ID 会建立新沙盒，请先备份；App Group 可用不能替代标识校验。此异常尚不能单独证明目录选择失败的根因。":@"这里只核对签名元数据；应用标识前缀可能与 Team ID 不同，需以描述文件为准。";
+ r[@"signingAdvice"]=mismatch?DXLoc(@"重签名时必须使主应用 Bundle ID、application-identifier 和描述文件授权匹配；分享/灵动岛扩展也需各自匹配的描述文件。优先保留原 Bundle ID。更换 Bundle ID 会建立新沙盒，请先备份；App Group 可用不能替代标识校验。此异常尚不能单独证明目录选择失败的根因。"):DXLoc(@"这里只核对签名元数据；应用标识前缀可能与 Team ID 不同，需以描述文件为准。");
  return r;
 }
 NSString *TFAIDirectorySigningWarning(NSDictionary *checks){
  BOOL mismatch=[checks[@"profileMatchesBundleID"] isEqual:@NO]||[checks[@"applicationIdentifierMatchesBundleID"] isEqual:@NO]||[checks[@"profileAllowsSignedApplicationIdentifier"] isEqual:@NO];
  if(!mismatch)return nil;
  NSString *bundle=String(checks[@"bundleID"]),*suggested=String(checks[@"suggestedBundleIdentifier"]);
- NSMutableString *message=[NSMutableString stringWithFormat:@"检测到当前软件 Bundle ID 与签名或描述文件的应用标识不一致，可能导致系统文件夹点“打开”无反应。\n\n当前 Bundle ID：%@",bundle.length?bundle:@"未读取到"];
- if(suggested.length)[message appendFormat:@"\n描述文件对应的 Bundle ID：%@\n\n请在签名软件中把软件的 Bundle ID 改成 %@ 后重新签名安装，不要带前面的 App ID 前缀。",suggested,suggested];
- else [message appendString:@"\n\n请让签名软件同步软件 Bundle ID、签名应用标识和描述文件的授权范围。通配描述文件不需要改成字面上的 *。"];
- [message appendString:@"\n\n分享和灵动岛扩展也需匹配。更改 Bundle ID 可能成为新应用，请先备份项目和会话。"];
+ NSMutableString *message=[NSMutableString stringWithFormat:DXLoc(@"检测到当前软件 Bundle ID 与签名或描述文件的应用标识不一致，可能导致系统文件夹点“打开”无反应。\n\n当前 Bundle ID：%@"),bundle.length?bundle:DXLoc(@"未读取到")];
+ if(suggested.length)[message appendFormat:DXLoc(@"\n描述文件对应的 Bundle ID：%@\n\n请在签名软件中把软件的 Bundle ID 改成 %@ 后重新签名安装，不要带前面的 App ID 前缀。"),suggested,suggested];
+ else [message appendString:DXLoc(@"\n\n请让签名软件同步软件 Bundle ID、签名应用标识和描述文件的授权范围。通配描述文件不需要改成字面上的 *。")];
+ [message appendString:DXLoc(@"\n\n分享和灵动岛扩展也需匹配。更改 Bundle ID 可能成为新应用，请先备份项目和会话。")];
  return message;
 }
 static NSData *BoundedFile(NSString *path,uint64_t limit){

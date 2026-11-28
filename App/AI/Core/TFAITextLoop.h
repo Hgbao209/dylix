@@ -1,9 +1,10 @@
 #pragma once
+#import "../../DylixI18n.h"
 #import <Foundation/Foundation.h>
 // Conservative natural-language suffix detector. Never scans code/table/list
 // output as prose. Returns NSNotFound for productive or intentionally formatted text.
 static inline BOOL TFAIExplicitRepetitionRequest(NSString *text){
- static NSRegularExpression *pattern;static dispatch_once_t once;dispatch_once(&once,^{pattern=[NSRegularExpression regularExpressionWithPattern:@"(重复.{0,10}[0-9一二三四五六七八九十百]+次|重复输出|重复写|原样重复|repeat.{0,24}(times|exactly)|verbatim)" options:NSRegularExpressionCaseInsensitive error:nil];});return [pattern firstMatchInString:text?:@"" options:0 range:NSMakeRange(0,[text length])]!=nil;
+ static NSRegularExpression *pattern;static dispatch_once_t once;dispatch_once(&once,^{pattern=[NSRegularExpression regularExpressionWithPattern:DXLoc(@"(重复.{0,10}[0-9一二三四五六七八九十百]+次|重复输出|重复写|原样重复|repeat.{0,24}(times|exactly)|verbatim)") options:NSRegularExpressionCaseInsensitive error:nil];});return [pattern firstMatchInString:text?:@"" options:0 range:NSMakeRange(0,[text length])]!=nil;
 }
 static inline NSUInteger TFAIRepeatingProse(NSString *text){
  if(text.length<192||[text containsString:@"```"]||[text containsString:@"~~~"])return NSNotFound;

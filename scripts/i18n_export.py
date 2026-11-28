@@ -8,6 +8,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import pathlib
 import re
 import sys
@@ -160,6 +161,14 @@ def apply(root, path):
         if replacements:
             for start, end, text in reversed(replacements):
                 src = src[:start] + text + src[end:]
+            if 'DylixI18n.h' not in src:
+                rel = os.path.relpath(root / 'App/DylixI18n.h', source.parent)
+                header = f'#import "{rel}"\n'
+                if src.startswith('#pragma once'):
+                    first_line = src.find('\n') + 1
+                    src = src[:first_line] + header + src[first_line:]
+                else:
+                    src = header + src
             source.write_text(src, encoding='utf-8')
             wrapped += len(replacements)
 
@@ -182,6 +191,7 @@ def self_test():
     with tempfile.TemporaryDirectory() as tmp:
         root = pathlib.Path(tmp)
         (root / 'App').mkdir()
+        (root / 'App/DylixI18n.h').write_text('// i18n\n', encoding='utf-8')
         (root / 'Resources/vi.lproj').mkdir(parents=True)
         source = root / 'App/Demo.m'
         source.write_text(
@@ -215,6 +225,7 @@ def self_test():
         assert 'isEqual:@"比较"' in out
         assert '/* @"注释" */' in out
         assert 'id c = DXLoc(@"%@ 秒");' in out
+        assert '#import "DylixI18n.h"' in out
         strings = (root / 'Resources/vi.lproj/Localizable.strings').read_text(encoding='utf-8')
         assert '"取消" = "Hủy";' in strings and '"%@ 秒" = "%@ giây";' in strings
         assert '"比较"' not in strings

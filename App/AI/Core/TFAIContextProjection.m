@@ -91,16 +91,16 @@ static NSIndexSet *DecisionTail(NSArray *messages,NSUInteger budget){
 }
 static NSDictionary *FieldPage(NSString *original,NSString *ref,NSDictionary *a,NSString *tool,NSError **error){
  NSString *field=Text(a[@"field"]);id object=[NSJSONSerialization JSONObjectWithData:[original dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
- if(![@[@"content",@"text",@"message",@"error"] containsObject:field]||![object isKindOfClass:NSDictionary.class]||![object[field] isKindOfClass:NSString.class]||a[@"offset"]||a[@"limit"]){if(error)*error=Failure(@"field 必须选择原始结果的文本字段，不能与 offset/limit 混用。 ");return nil;}
- for(NSString *k in @[@"start_line",@"line_count",@"column",@"max_chars"]){id v=a[k];if(v&&(![v isKindOfClass:NSNumber.class]||CFGetTypeID((__bridge CFTypeRef)v)==CFBooleanGetTypeID()||[v doubleValue]>9007199254740991.0||!isfinite([v doubleValue])||floor([v doubleValue])!=[v doubleValue]||[v doubleValue]<([k isEqual:@"column"]?0:1))){if(error)*error=Failure(@"字段行号、列偏移或行数无效。 ");return nil;}}
+ if(![@[@"content",@"text",@"message",@"error"] containsObject:field]||![object isKindOfClass:NSDictionary.class]||![object[field] isKindOfClass:NSString.class]||a[@"offset"]||a[@"limit"]){if(error)*error=Failure(DXLoc(@"field 必须选择原始结果的文本字段，不能与 offset/limit 混用。 "));return nil;}
+ for(NSString *k in @[@"start_line",@"line_count",@"column",@"max_chars"]){id v=a[k];if(v&&(![v isKindOfClass:NSNumber.class]||CFGetTypeID((__bridge CFTypeRef)v)==CFBooleanGetTypeID()||[v doubleValue]>9007199254740991.0||!isfinite([v doubleValue])||floor([v doubleValue])!=[v doubleValue]||[v doubleValue]<([k isEqual:@"column"]?0:1))){if(error)*error=Failure(DXLoc(@"字段行号、列偏移或行数无效。 "));return nil;}}
  NSString *body=object[field];NSUInteger line=a[@"start_line"]?[a[@"start_line"] unsignedIntegerValue]:1,count=a[@"line_count"]?[a[@"line_count"] unsignedIntegerValue]:200,column=[a[@"column"] unsignedIntegerValue];NSArray *lines=[body componentsSeparatedByString:@"\n"];
  NSUInteger fieldLimit=a[@"max_chars"]?[a[@"max_chars"] unsignedIntegerValue]:16384;
- if(!fieldLimit||fieldLimit>16384||!count||count>400||!line||line>lines.count||column>[lines[line-1] length]){if(error)*error=Failure(@"字段分页越界；line_count 范围为 1–400。 ");return nil;}
+ if(!fieldLimit||fieldLimit>16384||!count||count>400||!line||line>lines.count||column>[lines[line-1] length]){if(error)*error=Failure(DXLoc(@"字段分页越界；line_count 范围为 1–400。 "));return nil;}
  NSUInteger start=0;for(NSUInteger i=0;i<line-1;i++)start+=[lines[i] length]+1;start+=column;
- if(start<body.length&&[body rangeOfComposedCharacterSequenceAtIndex:start].location!=start){if(error)*error=Failure(@"列偏移位于组合字符内。 ");return nil;}
+ if(start<body.length&&[body rangeOfComposedCharacterSequenceAtIndex:start].location!=start){if(error)*error=Failure(DXLoc(@"列偏移位于组合字符内。 "));return nil;}
  NSUInteger end=start,current=line-1,taken=0;BOOL cut=NO;
  while(current<lines.count&&taken<count){NSUInteger remaining=[lines[current] length]-(taken?0:column)+(current+1<lines.count?1:0);if(end-start+remaining>fieldLimit){if(taken)break;end=MIN(body.length,start+fieldLimit);if(end<body.length)end=[body rangeOfComposedCharacterSequenceAtIndex:end].location;cut=YES;break;}end+=remaining;current++;taken++;}
- if(end==start&&start<body.length){if(error)*error=Failure(@"单个组合字符超过字段分页限制。 ");return nil;}
+ if(end==start&&start<body.length){if(error)*error=Failure(DXLoc(@"单个组合字符超过字段分页限制。 "));return nil;}
  NSUInteger base=[object[@"start_line"] isKindOfClass:NSNumber.class]?[object[@"start_line"] unsignedIntegerValue]:1;
  NSMutableDictionary *page=[@{@"historical":@YES,@"view":@"field",@"ref":ref,@"original_tool":tool?:@"",@"field":field,@"field_start_line":@(line),@"column":@(column),@"start_line":@(base+line-1),@"text":[body substringWithRange:NSMakeRange(start,end-start)],@"offset":@(start),@"sha256":Digest(body),@"original_sha256":Digest(original),@"total_utf16":@(body.length),@"original_bytes":@([original lengthOfBytesUsingEncoding:NSUTF8StringEncoding]),@"truncated_line":@(cut),@"next_line":end<body.length?@(cut?line:current+1):NSNull.null,@"next_column":cut?@(column+end-start):@0} mutableCopy];
  if(object[@"path"])page[@"path"]=object[@"path"];if(object[@"sha256"])page[@"source_sha256"]=object[@"sha256"];return page;
@@ -120,15 +120,15 @@ static NSDictionary *FieldPage(NSString *original,NSString *ref,NSDictionary *a,
  BOOL blocked=[stats[@"blockedBeforeRequest"] boolValue];
  NSNumber *actual=usage[@"prompt_tokens"]?:usage[@"input_tokens"]?:usage[@"promptTokenCount"];
  if(usage[@"input_tokens"]&&!usage[@"prompt_tokens"]&&(usage[@"cache_read_input_tokens"]||usage[@"cache_creation_input_tokens"]))actual=@([usage[@"input_tokens"] unsignedLongLongValue]+[usage[@"cache_read_input_tokens"] unsignedLongLongValue]+[usage[@"cache_creation_input_tokens"] unsignedLongLongValue]);
- NSMutableString *report=[NSMutableString stringWithFormat:DXLoc(@"%@\n整理前：%.1f KiB\n整理后：%.1f KiB\n应用保护预算：%.0f KiB\n\n参数卸载：%@ 次\n结果预览：%@ 次\n历史工具批次折叠：%@ 次\n历史 AI 回复卸载：%@ 次"),blocked?@"本次被本机保护拦截，未向模型发送":DXLoc(@"最近请求文本 JSON（含工具定义）"),[stats[@"beforeTextJSONBytes"] doubleValue]/1024.0,[stats[@"afterTextJSONBytes"] doubleValue]/1024.0,stats[@"budgetBytes"]?[stats[@"budgetBytes"] doubleValue]/1024.0:256,stats[@"argumentCallsOffloaded"]?:@0,stats[@"resultsOffloaded"]?:@0,stats[@"toolBatchesCollapsed"]?:@0,stats[@"assistantMessagesOffloaded"]?:@0];
- if(stats[@"pressureResultsPreviewed"])[report appendFormat:@"\n预算紧张后进一步缩小结果预览：%@ 次",stats[@"pressureResultsPreviewed"]];
+ NSMutableString *report=[NSMutableString stringWithFormat:DXLoc(@"%@\n整理前：%.1f KiB\n整理后：%.1f KiB\n应用保护预算：%.0f KiB\n\n参数卸载：%@ 次\n结果预览：%@ 次\n历史工具批次折叠：%@ 次\n历史 AI 回复卸载：%@ 次"),blocked?DXLoc(@"本次被本机保护拦截，未向模型发送"):DXLoc(@"最近请求文本 JSON（含工具定义）"),[stats[@"beforeTextJSONBytes"] doubleValue]/1024.0,[stats[@"afterTextJSONBytes"] doubleValue]/1024.0,stats[@"budgetBytes"]?[stats[@"budgetBytes"] doubleValue]/1024.0:256,stats[@"argumentCallsOffloaded"]?:@0,stats[@"resultsOffloaded"]?:@0,stats[@"toolBatchesCollapsed"]?:@0,stats[@"assistantMessagesOffloaded"]?:@0];
+ if(stats[@"pressureResultsPreviewed"])[report appendFormat:DXLoc(@"\n预算紧张后进一步缩小结果预览：%@ 次"),stats[@"pressureResultsPreviewed"]];
  if(stats[@"historyTargetBytes"])[report appendFormat:DXLoc(@"\n\n旧历史整理目标：%.0f KiB\n旧历史保留：%.1f KiB\n主动折叠旧工具批次：%@ 次\n最近保留工具批次：%@ 次\n目标仅约束可整理旧历史；系统、用户原文、最近结果等另计。"),[stats[@"historyTargetBytes"] doubleValue]/1024.0,[stats[@"historyRetainedBytes"] doubleValue]/1024.0,stats[@"proactiveToolBatchesCollapsed"]?:@0,stats[@"recentToolBatchesKept"]?:@0];
  if([stats[@"unusedProviderReplayBytesOmitted"] unsignedIntegerValue])[report appendFormat:DXLoc(@"\n未用于当前连接的推理副本：已排除 %.1f KiB（本地原文保留）"),[stats[@"unusedProviderReplayBytesOmitted"] doubleValue]/1024.0];
  if([stats[@"historyBatchesArchived"] unsignedIntegerValue])[report appendFormat:DXLoc(@"\n工具回执合并归档：%@ 批"),stats[@"historyBatchesArchived"]];
  NSDictionary *composition=stats[@"afterCompositionBytes"];
  if(composition.count){[report appendString:DXLoc(@"\n\n整理后构成（JSON 字节）：")];for(NSString *key in @[@"system",@"user",@"assistant",@"tool",@"schemas",@"other",@"framing"]){if([composition[key] unsignedIntegerValue]==0)continue;[report appendFormat:@"\n%@：%.1f KiB",@{@"system":DXLoc(@"系统 / 人设"),@"user":DXLoc(@"用户消息"),@"assistant":DXLoc(@"AI 回复 / 工具参数 / 历史回执"),@"tool":DXLoc(@"工具结果"),@"schemas":DXLoc(@"工具定义"),@"other":DXLoc(@"其他消息"),@"framing":DXLoc(@"JSON 结构")}[key],[composition[key] doubleValue]/1024.0];}}
- [report appendFormat:DXLoc(@"\n\n服务商本轮输入 tokens（含显式缓存）：%@\n文本 tokens 粗估：%@\n\n粗估不是精确分词，不含图片 token。应用保护预算不是模型窗口大小，累计消耗也不是当前占用。完整历史原文保留在本机会话，可按需回读。"),blocked?@"未发送，本次无模型请求用量":TFAITokenCountString(actual),TFAITokenCountString(stats[@"estimatedTextTokens"]?:@0)];
- NSDictionary *diagnostics=stats[@"agentDiagnostics"];if(diagnostics.count){[report appendFormat:@"\n\n本次执行诊断\n自动纠偏：%@ 次\n纠偏后实际修改：%@ 次\n可见原文复用：%@ 次\n策略版本：%@",diagnostics[@"recoveryAttempts"]?:@0,diagnostics[@"recoveriesWithAppliedChange"]?:@0,diagnostics[@"visibleReuses"]?:@0,diagnostics[@"contextPolicyVersion"]?:@271];}
+ [report appendFormat:DXLoc(@"\n\n服务商本轮输入 tokens（含显式缓存）：%@\n文本 tokens 粗估：%@\n\n粗估不是精确分词，不含图片 token。应用保护预算不是模型窗口大小，累计消耗也不是当前占用。完整历史原文保留在本机会话，可按需回读。"),blocked?DXLoc(@"未发送，本次无模型请求用量"):TFAITokenCountString(actual),TFAITokenCountString(stats[@"estimatedTextTokens"]?:@0)];
+ NSDictionary *diagnostics=stats[@"agentDiagnostics"];if(diagnostics.count){[report appendFormat:DXLoc(@"\n\n本次执行诊断\n自动纠偏：%@ 次\n纠偏后实际修改：%@ 次\n可见原文复用：%@ 次\n策略版本：%@"),diagnostics[@"recoveryAttempts"]?:@0,diagnostics[@"recoveriesWithAppliedChange"]?:@0,diagnostics[@"visibleReuses"]?:@0,diagnostics[@"contextPolicyVersion"]?:@271];}
  NSDictionary *breakdown=stats[@"toolBreakdown"];
  NSArray *names=[breakdown.allKeys sortedArrayUsingComparator:^NSComparisonResult(NSString *a,NSString *b){NSUInteger x=[breakdown[a][@"argumentsJSONBytes"] unsignedIntegerValue]+[breakdown[a][@"resultsUTF8Bytes"] unsignedIntegerValue],y=[breakdown[b][@"argumentsJSONBytes"] unsignedIntegerValue]+[breakdown[b][@"resultsUTF8Bytes"] unsignedIntegerValue];return x>y?NSOrderedAscending:x<y?NSOrderedDescending:NSOrderedSame;}];
  if(names.count)[report appendString:DXLoc(@"\n\n原始工具占用（整理前，非本次发送量）：")];
@@ -148,7 +148,7 @@ static NSDictionary *FieldPage(NSString *original,NSString *ref,NSDictionary *a,
  }
  if(!text||matches!=1){if(error)*error=Failure(DXLoc(@"原文引用不属于当前会话或已不存在，请重新查询。 "));return nil;}
  if(arguments[@"field"])return FieldPage(text,ref,arguments,originalTool,error);
- if(arguments[@"start_line"]||arguments[@"line_count"]||arguments[@"column"]||arguments[@"max_chars"]){if(error)*error=Failure(@"行分页需要指定 field。 ");return nil;}
+ if(arguments[@"start_line"]||arguments[@"line_count"]||arguments[@"column"]||arguments[@"max_chars"]){if(error)*error=Failure(DXLoc(@"行分页需要指定 field。 "));return nil;}
  NSUInteger offset=[arguments[@"offset"] unsignedIntegerValue],limit=arguments[@"limit"]?[arguments[@"limit"] unsignedIntegerValue]:4096;
  if(!limit||limit>4096||offset>text.length){if(error)*error=Failure(DXLoc(@"原文分页范围无效。 "));return nil;}
  NSUInteger end=MIN(text.length,offset+limit);if(offset<text.length&&[text rangeOfComposedCharacterSequenceAtIndex:offset].location!=offset){if(error)*error=Failure(DXLoc(@"offset 位于组合字符内，请使用返回的 next_offset。 "));return nil;}
@@ -180,11 +180,11 @@ static BOOL VisiblePage(id node,NSDictionary *page,NSUInteger depth){
  NSDictionary *page=[self read:arguments messages:messages error:error];if(!page||![page[@"text"] length])return page;
  for(NSDictionary *m in visibleMessages){NSString *content=Text(m[@"content"]);id data=nil;
   if([m[@"role"] isEqual:@"tool"]&&[page[@"ref"] isEqual:[@"result:" stringByAppendingString:Text(m[@"tool_call_id"])]]){
-   NSString *expected=page[@"original_sha256"]?:page[@"sha256"];if([Digest(content) isEqual:expected]){NSMutableDictionary *reuse=[page mutableCopy];[reuse removeObjectForKey:@"text"];reuse[@"already_visible"]=@YES;reuse[@"visible_location"]=[@"tool_result:" stringByAppendingString:Text(m[@"tool_call_id"])];reuse[@"notice"]=@"原始结果仍完整可见，直接使用该工具结果，不再请求同一原文。";return reuse;}
+   NSString *expected=page[@"original_sha256"]?:page[@"sha256"];if([Digest(content) isEqual:expected]){NSMutableDictionary *reuse=[page mutableCopy];[reuse removeObjectForKey:@"text"];reuse[@"already_visible"]=@YES;reuse[@"visible_location"]=[@"tool_result:" stringByAppendingString:Text(m[@"tool_call_id"])];reuse[@"notice"]=DXLoc(@"原始结果仍完整可见，直接使用该工具结果，不再请求同一原文。");return reuse;}
   }
   if([m[@"role"] isEqual:@"tool"])data=[NSJSONSerialization JSONObjectWithData:[content dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];
   else if([content hasPrefix:@"[DYLIX_WORKING_SET]"]){NSRange newline=[content rangeOfString:@"\n"];if(newline.location!=NSNotFound)data=[NSJSONSerialization JSONObjectWithData:[[content substringFromIndex:newline.location+1] dataUsingEncoding:NSUTF8StringEncoding] options:0 error:nil];}
-  if(data&&VisiblePage(data,page,0)){NSMutableDictionary *reuse=[page mutableCopy];reuse[@"end_offset"]=@([page[@"offset"] unsignedIntegerValue]+[page[@"text"] length]);[reuse removeObjectForKey:@"text"];reuse[@"already_visible"]=@YES;reuse[@"visible_location"]=[content hasPrefix:@"[DYLIX_WORKING_SET]"]?@"working_set":@"historical_page";reuse[@"notice"]=@"原文已在所标注的当前工作证据/工具结果中；直接使用，只有缺失范围才需读取。";return reuse;}
+  if(data&&VisiblePage(data,page,0)){NSMutableDictionary *reuse=[page mutableCopy];reuse[@"end_offset"]=@([page[@"offset"] unsignedIntegerValue]+[page[@"text"] length]);[reuse removeObjectForKey:@"text"];reuse[@"already_visible"]=@YES;reuse[@"visible_location"]=[content hasPrefix:@"[DYLIX_WORKING_SET]"]?@"working_set":@"historical_page";reuse[@"notice"]=DXLoc(@"原文已在所标注的当前工作证据/工具结果中；直接使用，只有缺失范围才需读取。");return reuse;}
  }
  return page;
 }
@@ -368,7 +368,7 @@ static BOOL VisiblePage(id node,NSDictionary *page,NSUInteger depth){
  stats[@"projectionPrefixReused"]=@(reusable&&!checkpoint);stats[@"projectionCheckpoint"]=@(checkpoint);
  stats[@"projectionCheckpointCount"]=@(self.checkpointCount+(checkpoint?1:0));stats[@"contextPolicyVersion"]=@278;
  if(statistics)*statistics=stats;
- if(after>budget){if(error)*error=Failure(@"上下文和本轮环境信息超过保护预算；完整记录已保留，请提高保护值或减少本轮输入。");return nil;}
+ if(after>budget){if(error)*error=Failure(DXLoc(@"上下文和本轮环境信息超过保护预算；完整记录已保留，请提高保护值或减少本轮输入。"));return nil;}
  self.sourceDigests=[digests copy];self.frozenMessages=[candidate copy];self.configurationDigest=configuration;if(checkpoint)self.checkpointCount++;
  // Metadata is consumed by the Anthropic builder, never serialized as a message field.
  if(candidate.count){NSMutableDictionary *boundary=[combined[candidate.count-1] mutableCopy];boundary[@"_cacheBoundary"]=@YES;combined[candidate.count-1]=boundary;}
