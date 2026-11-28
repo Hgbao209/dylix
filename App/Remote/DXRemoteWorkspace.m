@@ -1,3 +1,4 @@
+#import "../AI/Sandbox/TFAIISHRemote.h"
 #import "../AI/Actions/TFAISessionResources.h"
 #import "../DylixI18n.h"
 #import "../AI/Providers/TFAIRegistry.h"
@@ -41,11 +42,7 @@ static NSString *DXFileDigest(NSString *path,NSError **error){
  int fd=open(path.fileSystemRepresentation,O_RDONLY|O_NOFOLLOW);if(fd<0){if(errno==ENOENT)return @"missing";if(error)*error=[NSError errorWithDomain:NSPOSIXErrorDomain code:errno userInfo:nil];return nil;}
  CC_SHA256_CTX hash;CC_SHA256_Init(&hash);unsigned char buffer[64*1024];ssize_t n;while((n=read(fd,buffer,sizeof(buffer)))>0)CC_SHA256_Update(&hash,buffer,(CC_LONG)n);int failure=errno;close(fd);if(n<0){if(error)*error=[NSError errorWithDomain:NSPOSIXErrorDomain code:failure userInfo:nil];return nil;}unsigned char digest[CC_SHA256_DIGEST_LENGTH];CC_SHA256_Final(digest,&hash);NSMutableString *value=[NSMutableString new];for(NSUInteger i=0;i<sizeof(digest);i++)[value appendFormat:@"%02x",digest[i]];return value;
 }
-static id Clean(id value){
- if([value isKindOfClass:NSString.class])return TFAIContainsSecret(value)?@"[已隐藏疑似凭据]":value;
- if([value isKindOfClass:NSArray.class]){NSMutableArray *a=[NSMutableArray new];for(id x in value)[a addObject:Clean(x)];return a;}
- if([value isKindOfClass:NSDictionary.class]){NSMutableDictionary *d=[NSMutableDictionary new];for(NSString *k in value)if(![@[@"root",@"projectRoot",@"secret",@"token",@"apiKey",@"baseURL",@"authorization",@"cookie"] containsObject:k])d[k]=Clean(value[k]);return d;}return value?:NSNull.null;
-}
+#import "DXRemoteSanitize.h"
 @interface DXRemoteWorkspace ()
 @property dispatch_queue_t queue;
 @property NSMutableDictionary *jobs,*owners,*toolboxes,*runtimes,*decisions,*downloads,*uploads;
@@ -76,7 +73,7 @@ static id Clean(id value){
  if([j[@"action"] isEqual:@"build"]&&[j[@"state"] isEqual:@"running"]){j[@"cancelRequested"]=@YES;dispatch_async(dispatch_get_main_queue(),^{DXStudioWorkspace(owner,@"cancel_build",@{},^(NSDictionary *r,NSError *e){dispatch_async(self.queue,^{j[@"cancellation"]=r?:@{};});});});return [self job:identifier device:device];}
  [self.decisions removeObjectForKey:identifier];dispatch_async(dispatch_get_main_queue(),^{[runtime stop];[toolbox cancel];});j[@"state"]=@"cancelled";j[@"finishedAt"]=@(NSDate.date.timeIntervalSince1970);return [self job:identifier device:device];
 }
-- (void)revoke:(NSString *)device{[[DXFlexBridge shared] revokeDevice:device];for(NSString *key in self.owners){if(!device||[key hasPrefix:[device stringByAppendingString:@"/"]]){[self.owners[key] removeObjectForKey:@"remoteAutosaveGrant"];[self.owners[key] removeObjectForKey:@"flexSessionGrants"];}}for(NSString *key in self.uploads.allKeys){NSDictionary *input=self.uploads[key];if(!device||[input[@"device"] isEqual:device]){[NSFileManager.defaultManager removeItemAtPath:input[@"path"] error:nil];[self.uploads removeObjectForKey:key];}}for(NSString *identifier in self.jobs.allKeys){NSDictionary *j=self.jobs[identifier];if(!device||[j[@"device"] isEqual:device])[self cancel:identifier device:j[@"device"]];}for(NSString *key in self.downloads.allKeys)if(!device||[self.downloads[key][@"device"] isEqual:device])[self.downloads removeObjectForKey:key];}
+- (void)revoke:(NSString *)device{[TFAIISHRemote revokeDevice:device];[[DXFlexBridge shared] revokeDevice:device];for(NSString *key in self.owners){if(!device||[key hasPrefix:[device stringByAppendingString:@"/"]]){[self.owners[key] removeObjectForKey:@"remoteAutosaveGrant"];[self.owners[key] removeObjectForKey:@"flexSessionGrants"];}}for(NSString *key in self.uploads.allKeys){NSDictionary *input=self.uploads[key];if(!device||[input[@"device"] isEqual:device]){[NSFileManager.defaultManager removeItemAtPath:input[@"path"] error:nil];[self.uploads removeObjectForKey:key];}}for(NSString *identifier in self.jobs.allKeys){NSDictionary *j=self.jobs[identifier];if(!device||[j[@"device"] isEqual:device])[self cancel:identifier device:j[@"device"]];}for(NSString *key in self.downloads.allKeys)if(!device||[self.downloads[key][@"device"] isEqual:device])[self.downloads removeObjectForKey:key];}
 - (void)stop{self.generation++;[self revoke:nil];for(NSDictionary *input in self.uploads.allValues)[NSFileManager.defaultManager removeItemAtPath:input[@"path"] error:nil];[self.uploads removeAllObjects];}
 - (NSDictionary *)download:(NSString *)identifier device:(NSString *)device{
  NSDictionary *entry=self.downloads[identifier];if(!entry||![entry[@"device"] isEqual:device]||[entry[@"expires"] doubleValue]<NSDate.date.timeIntervalSince1970)return DXRemoteResponse(404,@{@"error":DXLoc(@"下载链接已过期")});
@@ -104,6 +101,7 @@ static id Clean(id value){
   NSString *root=selected[@"root"];
   dispatch_async(self.queue,^{
    if(generation!=self.generation||[job[@"state"] isEqual:@"cancelled"])return;
+   if([action hasPrefix:@"terminal_"]){NSString *operation=[action substringFromIndex:9],*session=args[@"sessionID"];BOOL belongs=NO;if(root.length&&[session isKindOfClass:NSString.class])for(NSDictionary *record in [TFAISessions sessions:project])if([record[@"id"] isEqual:session])belongs=YES;if(!belongs){[self finish:job result:nil error:DXError(@"请选择当前项目的真实会话后访问终端")];return;}void(^execute)(void)=^{dispatch_async(dispatch_get_main_queue(),^{[TFAIISHRemote perform:operation arguments:args session:session device:device completion:^(NSDictionary *r,NSError *e){dispatch_async(self.queue,^{[self finish:job result:r error:e];});}];});};if([@[@"status",@"read"] containsObject:operation])execute();else [self await:job summary:@{@"summary":@"执行已获手机会话授权的 Linux 终端操作",@"operation":operation,@"sessionID":session} execute:execute];return;}
    if([action isEqual:@"projects"]){[self finish:job result:@{@"projects":projects} error:nil];return;}
    if([action isEqual:@"flex_publish"]){NSError *error=nil;NSDictionary *result=[[DXFlexBridge shared] publish:args device:device error:&error];[self finish:job result:result error:error];return;}
    if([action isEqual:@"tasks"]){NSMutableArray *a=[NSMutableArray new];for(NSString *key in self.jobs.allKeys)if([self.jobs[key][@"device"] isEqual:device]&&![self.jobs[key][@"action"] isEqual:@"tasks"]){NSMutableDictionary *summary=[[self job:key device:device] mutableCopy];[summary removeObjectForKey:@"result"];[summary removeObjectForKey:@"live"];[summary removeObjectForKey:@"confirmation"];[summary removeObjectForKey:@"nonce"];[a addObject:summary];}[self finish:job result:@{@"tasks":a} error:nil];return;}
@@ -226,7 +224,11 @@ static id Clean(id value){
 - (void)mutate:(NSMutableDictionary *)job action:(NSString *)action arguments:(NSDictionary *)args root:(NSString *)root{
  dispatch_async(TMCGitService.queue,^{@autoreleasepool{
   NSError *error=nil;id result=@{};
-  if(job[@"autosaveGrant"]){__block BOOL allowed=NO;dispatch_sync(self.queue,^{NSString *key=[NSString stringWithFormat:@"%@/%@",job[@"device"],job[@"projectID"]];allowed=[job[@"state"] isEqual:@"running"]&&[self.owners[key][@"remoteAutosaveGrant"] isEqual:job[@"autosaveGrant"]];});if(!allowed)error=DXError(DXLoc(@"自动保存授权已结束，草稿尚未写入"));}
+  // Approval can be revoked while this work waits on the Git queue. Recheck
+  // every mutation, not only automatic saves, immediately before acquiring the lease.
+  __block BOOL active=NO,allowed=NO;dispatch_sync(self.queue,^{NSString *key=[NSString stringWithFormat:@"%@/%@",job[@"device"],job[@"projectID"]];active=self.jobs[job[@"id"]]==job&&[job[@"state"] isEqual:@"running"];allowed=active&&(!job[@"autosaveGrant"]||[self.owners[key][@"remoteAutosaveGrant"] isEqual:job[@"autosaveGrant"]]);});
+  if(!active)return;
+  if(!allowed)error=DXError(DXLoc(@"自动保存授权已结束，草稿尚未写入"));
   TMCGitLease *lease __attribute__((objc_precise_lifetime))=[TMCGitLease tryWrite];
   if(!lease||[TMCGitLease isBuilding:root])error=DXError(DXLoc(@"项目正被构建或 Git 使用，请稍后重试"));
   NSString *path=error?nil:TFAISafePath(root,args[@"path"]?:@"MobileCompiler.json",NO,&error);
@@ -260,7 +262,7 @@ static id Clean(id value){
  dispatch_async(dispatch_get_main_queue(),^{
   if([action isEqual:@"ai_sessions"]){NSArray *sessions=[TFAISessions summaries:scope];dispatch_async(self.queue,^{[self finish:job result:@{@"sessions":sessions} error:nil];});return;}
   if([action isEqual:@"ai_connections"]){
-   NSMutableArray *a=[NSMutableArray new];for(NSDictionary *c in TFAIAvailableModels())[a addObject:@{@"id":c[@"id"],@"name":c[@"name"]?:@"",@"model":c[@"model"]?:@"",@"provider":TFAIProvider(c[@"protocol"])[@"name"]?:c[@"name"]?:@"",@"protocol":TFAIWireProtocol(c[@"protocol"]?:@"chat"),@"capabilities":TFAIObservedCapabilities(c),@"efforts":TFAIReasoningOptions(c)}];
+   NSMutableArray *a=[NSMutableArray new];for(NSDictionary *c in TFAIAvailableModels())[a addObject:@{@"id":c[@"id"],@"name":c[@"name"]?:@"",@"model":c[@"model"]?:@"",@"provider":TFAIProvider(c[@"protocol"])[@"name"]?:c[@"name"]?:@"",@"protocol":TFAIWireProtocol(c[@"protocol"]?:@"chat"),@"capabilities":@{@"text":TFAIResolvedCapability(c,@"text")[@"state"],@"stream":TFAIResolvedCapability(c,@"stream")[@"state"],@"image":TFAIResolvedCapability(c,@"image")[@"state"],@"tools":TFAIResolvedCapability(c,@"tools")[@"state"],@"thinking":TFAIResolvedCapability(c,@"thinking")[@"state"]},@"observedCapabilities":TFAIObservedCapabilities(c),@"thinkingConfiguration":TFAIThinkingConfiguration(c),@"efforts":TFAIReasoningOptions(c)}];
    NSDictionary *defaultConnection=[TFAIConnections effectiveForProject:scope],*snapshot=TFAIPersonaStore.shared.snapshot,*active=[TFAIPersonaEngine active:snapshot];
    NSMutableDictionary *modules=[NSMutableDictionary new];for(NSString *key in @[@"skills",@"mcp",@"browser",@"memory",@"build_queue"])modules[key]=@([TFAIToolRegistry enabled:key]);
    NSMutableArray *tasks=[NSMutableArray new];for(NSDictionary *task in TFAIBuildQueue.shared.tasks)if([task[@"root"] isEqual:root]){NSMutableDictionary *safe=[NSMutableDictionary new];for(NSString *key in @[@"id",@"name",@"state",@"stage",@"progress",@"createdAt",@"startedAt",@"finishedAt"])if(task[key])safe[key]=task[key];[tasks addObject:safe];}
@@ -281,8 +283,12 @@ static id Clean(id value){
   NSDictionary *chosen=[TFAIConnections effectiveForProject:scope];NSString *cid=args[@"connectionID"],*model=args[@"model"];
   if(cid.length){chosen=nil;for(NSDictionary *candidate in TFAIAvailableModels())if([candidate[@"id"] isEqual:cid]&&(!model.length||[candidate[@"model"] isEqual:model])){chosen=candidate;break;}}
   if(!chosen||![chosen[@"model"] length]){dispatch_async(self.queue,^{[self finish:job result:nil error:DXError(DXLoc(@"模型已移除或未配置，请重新选择手机中已保存的模型"))];});return;}
-  NSString *effort=TFAIValidatedReasoningEffort(chosen,args[@"reasoningEffort"]?:@"auto");if(args[@"reasoningEffort"]&&![effort isEqual:args[@"reasoningEffort"]]){dispatch_async(self.queue,^{[self finish:job result:nil error:DXError(DXLoc(@"当前模型不支持所选思考档位，请刷新模型列表"))];});return;}
-  NSMutableDictionary *requestConnection=[chosen mutableCopy];if(![effort isEqual:@"auto"])requestConnection[@"reasoningEffort"]=effort;
+  // Omitted effort inherits the current session only for the same model.
+  // Explicit auto must clear any connection-level override.
+  BOOL sameModel=[session[@"connectionID"] isEqual:chosen[@"id"]]&&[session[@"modelID"] isEqual:chosen[@"model"]];
+  NSString *requestedEffort=args[@"reasoningEffort"]?: (sameModel?session[@"reasoningEffort"]:nil);
+  NSString *effort=TFAIValidatedReasoningEffort(chosen,requestedEffort?:@"auto");if(args[@"reasoningEffort"]&&![effort isEqual:args[@"reasoningEffort"]]){dispatch_async(self.queue,^{[self finish:job result:nil error:DXError(DXLoc(@"当前模型不支持所选思考档位，请刷新模型列表"))];});return;}
+  NSMutableDictionary *requestConnection=[chosen mutableCopy];if(![effort isEqual:@"auto"])requestConnection[@"reasoningEffort"]=effort;else[requestConnection removeObjectForKey:@"reasoningEffort"];
   if(!session)session=[TFAISessions create:scope title:[text substringToIndex:MIN(30,text.length)]];
   sid=session[@"id"];[[DXFlexBridge shared] bindSession:sid device:job[@"device"]];NSMutableArray *messages=[session[@"messages"] mutableCopy]?:[NSMutableArray new];[messages addObject:@{@"role":@"user",@"content":text,@"messageID":NSUUID.UUID.UUIDString,@"timestamp":@(NSDate.date.timeIntervalSince1970)}];
   session[@"connectionID"]=chosen[@"id"];session[@"modelID"]=chosen[@"model"];session[@"reasoningEffort"]=effort;session[@"messages"]=messages;session[@"state"]=@"streaming";session[@"projectRoot"]=root;session[@"projectName"]=root.lastPathComponent;session[@"remoteRevision"]=@([session[@"remoteRevision"] unsignedLongLongValue]+1);NSError *error=nil;

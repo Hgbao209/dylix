@@ -1,3 +1,6 @@
+#import "DocumentPresentation.h"
+#import "AI/Resources/DXAppUpdate.h"
+#import "AI/Backup/DXBackup.h"
 #import "AI/Agent/TFAIBuildCheckpoint.h"
 #import "DylixI18n.h"
 #import "AI/Agent/TFAIBuildQueue.h"
@@ -153,6 +156,9 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
 #import "GitUI.h"
 
 // App-owned Documents needs no File Provider hand-off. Browse it directly.
+#if TARGET_OS_SIMULATOR
+extern UIViewController *TMCStorageBackup258Regression(void);
+#endif
 @interface TMCLocalFolders : UITableViewController
 @property NSString *directory;
 @property NSString *boundary;
@@ -573,6 +579,7 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
     NSString *build = self.lastBuild;
     NSError *directoryError=nil;if(![NSFileManager.defaultManager createDirectoryAtPath:build withIntermediateDirectories:YES attributes:nil error:&directoryError]){self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.console.text=[@"创建构建目录失败：" stringByAppendingString:directoryError.localizedDescription];if(self.buildCompletion)self.buildCompletion(NO);return;}
     NSDictionary *running=@{@"startedAt":@(NSDate.date.timeIntervalSince1970)};[[NSJSONSerialization dataWithJSONObject:running options:0 error:nil] writeToFile:[build stringByAppendingPathComponent:@".build-in-progress.json"] atomically:YES];
+    TMCDocumentHide(build);
     NSString *globalDebPattern=[NSUserDefaults.standardUserDefaults stringForKey:@"StudioOutputPattern-deb"]?:TMCDefaultOutputPattern(@"deb");
     NSString *globalDylibPattern=[NSUserDefaults.standardUserDefaults stringForKey:@"StudioOutputPattern-dylib"]?:TMCDefaultOutputPattern(@"dylib");
     NSTimeInterval startedAt=NSDate.date.timeIntervalSince1970;
@@ -841,6 +848,7 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
         fflush(log);
         NSString *text = [NSString stringWithContentsOfFile:logPath encoding:NSUTF8StringEncoding error:nil] ?: @"No log";
         fclose(input); fclose(log);
+        TMCDocumentPublishBuild(documents,build,nil);
         dispatch_async(dispatch_get_main_queue(), ^{
             TFScreenAwakeSet(@"build",NO);
             self.console.text = [NSString stringWithFormat:DXLoc(@"%@ · %lu 个源码\n日志与产物已保存，可导出完整文件。"), [report[@"success"] boolValue] ? @"构建成功" : @"构建失败", (unsigned long)projectSources.count];
@@ -859,19 +867,72 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
 #endif
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 @property(nonatomic) UIWindow *window;
+@property(nonatomic) BOOL restoringData;
+@property(nonatomic) NSURL *pendingRestoreURL;
+@property(nonatomic) BOOL interfaceStarted;
+- (BOOL)startInterfaceWithOptions:(NSDictionary *)options;
+@end
+
+// UIKit owns the window lifecycle; retain the same window during data restoration.
+@interface DylixSceneDelegate : UIResponder <UIWindowSceneDelegate>
+@property(nonatomic, strong) UIWindow *window;
+@end
+@implementation DylixSceneDelegate
+- (void)scene:(UIScene *)scene willConnectToSession:(UISceneSession *)session options:(UISceneConnectionOptions *)options {
+    if (![scene isKindOfClass:UIWindowScene.class]) return;
+    AppDelegate *app = (AppDelegate *)UIApplication.sharedApplication.delegate;
+    if (!app.window) app.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
+    else app.window.windowScene = (UIWindowScene *)scene;
+    self.window = app.window;
+    [app startInterfaceWithOptions:@{}];
+    for (UIOpenURLContext *context in options.URLContexts)
+        [app application:UIApplication.sharedApplication openURL:context.URL options:@{}];
+}
+- (void)scene:(UIScene *)scene openURLContexts:(NSSet<UIOpenURLContext *> *)contexts {
+    AppDelegate *app = (AppDelegate *)UIApplication.sharedApplication.delegate;
+    for (UIOpenURLContext *context in contexts)
+        [app application:UIApplication.sharedApplication openURL:context.URL options:@{}];
+}
+- (void)sceneDidBecomeActive:(UIScene *)scene {
+    AppDelegate *app = (AppDelegate *)UIApplication.sharedApplication.delegate;
+    [app applicationDidBecomeActive:UIApplication.sharedApplication];
+}
 @end
 @implementation AppDelegate
 - (void)openBuildQueueFromNotification:(NSNotification *)note{UIViewController *root=self.window.rootViewController;if(root.presentedViewController)return;if([root isKindOfClass:UITabBarController.class])root=[(UITabBarController *)root selectedViewController];if([root isKindOfClass:UINavigationController.class])[(UINavigationController *)root pushViewController:TFAIBuildQueueController() animated:YES];}
 - (void)openAIFromNotification:(NSNotification *)note{TMCOpenAIConversation(self.window.rootViewController,note.userInfo[@"sessionID"],note.userInfo[@"projectID"]);}
-- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {if(url.isFileURL){TFIncomingReceive(self.window.rootViewController,url);return YES;}if(([url.scheme isEqual:@"tweakforge"]||[url.scheme isEqual:@"dylix"])&&[url.host isEqual:@"ai"]){TMCOpenAIConversation(self.window.rootViewController,nil,nil);return YES;}if(([url.scheme isEqual:@"tweakforge"]||[url.scheme isEqual:@"dylix"])&&[url.host isEqual:@"incoming"]){TFIncomingDrain(self.window.rootViewController);return YES;}return NO;}
-- (void)applicationDidBecomeActive:(UIApplication *)application {TFIncomingDrain(self.window.rootViewController);}
+- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {if(self.restoringData){self.pendingRestoreURL=url;return YES;}if(url.isFileURL){TFIncomingReceive(self.window.rootViewController,url);return YES;}if(([url.scheme isEqual:@"tweakforge"]||[url.scheme isEqual:@"dylix"])&&[url.host isEqual:@"ai"]){TMCOpenAIConversation(self.window.rootViewController,nil,nil);return YES;}if(([url.scheme isEqual:@"tweakforge"]||[url.scheme isEqual:@"dylix"])&&[url.host isEqual:@"incoming"]){TFIncomingDrain(self.window.rootViewController);return YES;}return NO;}
+- (void)applicationDidBecomeActive:(UIApplication *)application {if(!self.restoringData)TFIncomingDrain(self.window.rootViewController);}
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)options {
+    // BGTask handlers must be registered before this method returns, before scene connection.
+    TFAIBackgroundRegister();
+    return YES;
+}
+- (BOOL)startInterfaceWithOptions:(NSDictionary *)options {
+    if (self.interfaceStarted) return YES;
+    self.interfaceStarted = YES;
+    NSString *pending=[NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/DylixRestore/pending.json"];
+    if(![NSFileManager.defaultManager fileExistsAtPath:pending])return [self finishLaunching:options];
+    self.restoringData=YES;
+    // Return to UIKit immediately: large restores must not trigger the launch watchdog.
+    NSAssert(self.window.windowScene, @"A connected UIWindowScene is required before startup");
+    UIViewController *loading=[UIViewController new];loading.view.backgroundColor=UIColor.systemBackgroundColor;
+    UILabel *label=[UILabel new];label.text=@"正在恢复 Dylix 数据，请勿关闭应用";label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleBody];label.translatesAutoresizingMaskIntoConstraints=NO;
+    UIActivityIndicatorView *spinner=[[UIActivityIndicatorView alloc]initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];spinner.translatesAutoresizingMaskIntoConstraints=NO;[spinner startAnimating];
+    [loading.view addSubview:label];[loading.view addSubview:spinner];
+    [NSLayoutConstraint activateConstraints:@[[label.centerXAnchor constraintEqualToAnchor:loading.view.centerXAnchor],[label.centerYAnchor constraintEqualToAnchor:loading.view.centerYAnchor],[spinner.centerXAnchor constraintEqualToAnchor:loading.view.centerXAnchor],[spinner.bottomAnchor constraintEqualToAnchor:label.topAnchor constant:-20]]];
+    self.window.rootViewController=loading;[self.window makeKeyAndVisible];
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{NSError *error=nil;DXBackupApplyPending(NSHomeDirectory(),&error);dispatch_async(dispatch_get_main_queue(),^{self.restoringData=NO;NSMutableDictionary *launch=[options mutableCopy]?:[NSMutableDictionary new];if(self.pendingRestoreURL)launch[UIApplicationLaunchOptionsURLKey]=self.pendingRestoreURL;self.pendingRestoreURL=nil;[self finishLaunching:launch];if(error){UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"数据恢复未完成" message:error.localizedDescription preferredStyle:UIAlertControllerStyleAlert];[alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];[self.window.rootViewController presentViewController:alert animated:YES completion:nil];}});});
+    return YES;
+}
+- (BOOL)finishLaunching:(NSDictionary *)options {
     [DXRemoteService shared];
-    TFAIBackgroundRegister();TFAINotificationsRegister();[NSNotificationCenter.defaultCenter addObserver:self selector:@selector(openBuildQueueFromNotification:) name:@"TFAIOpenBuildQueue" object:nil];[NSNotificationCenter.defaultCenter addObserver:self selector:@selector(openAIFromNotification:) name:@"TFAIOpenConversation" object:nil];
+    TFAINotificationsRegister();[NSNotificationCenter.defaultCenter addObserver:self selector:@selector(openBuildQueueFromNotification:) name:@"TFAIOpenBuildQueue" object:nil];[NSNotificationCenter.defaultCenter addObserver:self selector:@selector(openAIFromNotification:) name:@"TFAIOpenConversation" object:nil];
     [NSUserDefaults.standardUserDefaults registerDefaults:@{@"StudioTheme":@1, @"StudioFont":@14, @"StudioSDKVersion":@"16.4", @"StudioDeploymentTarget":@"15.0"}];
-    self.window = [[UIWindow alloc] initWithFrame:UIScreen.mainScreen.bounds];
+    NSAssert(self.window.windowScene, @"A connected UIWindowScene is required before startup");
     self.window.tintColor=[UIColor colorWithDynamicProvider:^UIColor *(UITraitCollection *trait){return trait.userInterfaceStyle==UIUserInterfaceStyleDark?[UIColor colorWithRed:.93 green:.77 blue:.52 alpha:1]:[UIColor colorWithRed:.45 green:.30 blue:.10 alpha:1];}];
     NSString *documents=NSSearchPathForDirectoriesInDomains(NSDocumentDirectory,NSUserDomainMask,YES).firstObject;
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0),^{TMCPrepareDocumentPresentation(documents);});
     for(NSString *name in @[@"import.log",@"picker-test.json"])[NSFileManager.defaultManager removeItemAtPath:[documents stringByAppendingPathComponent:name] error:nil];
     // Only unreported builds from earlier processes are marked interrupted.
     for(NSString *entry in [NSFileManager.defaultManager contentsOfDirectoryAtPath:documents error:nil])if([entry hasPrefix:@"Build-"]){NSString *path=[documents stringByAppendingPathComponent:entry],*marker=[path stringByAppendingPathComponent:@".build-in-progress.json"],*report=[path stringByAppendingPathComponent:@"report.json"];if([NSFileManager.defaultManager fileExistsAtPath:marker]&&![NSFileManager.defaultManager fileExistsAtPath:report]){NSDictionary *interrupted=@{@"success":@NO,@"commands":@[],@"interrupted":@YES,@"packageError":DXLoc(@"上次构建被系统或应用退出中断，请重新构建。原始日志已保留。")};[[NSJSONSerialization dataWithJSONObject:interrupted options:0 error:nil] writeToFile:report atomically:YES];}}
@@ -882,6 +943,9 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
     extern UIViewController *DXIntegration165Controller(void);
     if([NSProcessInfo.processInfo.arguments containsObject:@"--integration165-tests"])self.window.rootViewController=[[TMCNavigationController alloc]initWithRootViewController:DXIntegration165Controller()];
 #endif
+    if([NSProcessInfo.processInfo.arguments containsObject:@"--session239"]){extern UIViewController *TMCSessionArchive239Regression(void);self.window.rootViewController=TMCSessionArchive239Regression();}
+    if([NSProcessInfo.processInfo.arguments containsObject:@"--data-settings237"]){extern UIViewController *TMCData237SettingsRegression(void);self.window.rootViewController=TMCData237SettingsRegression();}
+    if([NSProcessInfo.processInfo.arguments containsObject:@"--ui235-tests"]){extern UIViewController *TMCChatNavigation235Regression(void);self.window.rootViewController=TMCChatNavigation235Regression();}
     extern UIViewController *TFAIAgent163Regression(void);
     extern UIViewController *TFAIToolRegistry164Regression(void);
     if([NSProcessInfo.processInfo.arguments containsObject:@"--registry164-tests"])self.window.rootViewController=[[TMCNavigationController alloc]initWithRootViewController:TFAIToolRegistry164Regression()];
@@ -925,6 +989,8 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
         self.window.rootViewController=[[TMCNavigationController alloc] initWithRootViewController:TFAIIntegrationRegression()];
     else if([NSProcessInfo.processInfo.arguments containsObject:@"--maintenance-test"])
         self.window.rootViewController=[[TMCNavigationController alloc] initWithRootViewController:TMCMaintenanceRegression()];
+    else if([NSProcessInfo.processInfo.arguments containsObject:@"--storage258-test"])
+        self.window.rootViewController=TMCStorageBackup258Regression();
     else if([NSProcessInfo.processInfo.arguments containsObject:@"--storage-test"])
         self.window.rootViewController=[[TMCNavigationController alloc] initWithRootViewController:TMCStorageController()];
     else if([NSProcessInfo.processInfo.arguments containsObject:@"--settings-test"])
@@ -951,6 +1017,7 @@ static NSArray<NSString *> *sourcePaths(NSString *root) {
         self.window.rootViewController=[[TMCNavigationController alloc] initWithRootViewController:TMCStudioEditorRegression()];
 #endif
     [self.window makeKeyAndVisible];
+    DXAppUpdateOnLaunch(self.window.rootViewController);
     NSURL *incoming=options[UIApplicationLaunchOptionsURLKey];if(incoming)dispatch_async(dispatch_get_main_queue(),^{TFIncomingReceive(self.window.rootViewController,incoming);});
     return YES;
 }
