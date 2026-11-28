@@ -49,7 +49,8 @@ jobs:
           echo "DYLIX_LLD=$LLVM_BIN/ld.lld" >> $GITHUB_ENV
           # iSH's ARM64 VDSO meson target hardcodes /opt/homebrew/opt/llvm/bin/clang.
           sudo mkdir -p /opt/homebrew/opt/llvm/bin
-          sudo ln -sf "$LLVM_BIN/ld.lld" /opt/homebrew/opt/llvm/bin/ld.lld
+          # build_ish.py resolves DYLIX_LLD; symlink to that resolved path, not the Homebrew prefix link.
+          sudo ln -sf "$(python3 -c 'from pathlib import Path; import os; print(Path(os.environ["LLVM_BIN"]).resolve())')" /opt/homebrew/opt/llvm/bin/ld.lld
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
