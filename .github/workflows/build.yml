@@ -44,12 +44,9 @@ jobs:
       - name: Install iSH build dependencies
         run: |
           python3 -m pip install meson ninja
-          brew install llvm
-          LLVM_BIN="$(brew --prefix llvm)/bin"
-          echo "DYLIX_LLD=$(python3 -c 'from pathlib import Path; import os; print(Path(os.environ["LLVM_BIN"]).resolve())')/ld.lld" >> $GITHUB_ENV
-          # iSH's ARM64 VDSO meson target hardcodes /opt/homebrew/opt/llvm/bin/clang
-          # and uses -fuse-ld=lld, which searches next to that compiler.
-          sudo ln -sfn "$(brew --prefix llvm)" /opt/homebrew/opt/llvm
+          brew install llvm lld
+          echo "DYLIX_LLD=$(brew --prefix lld)/bin/ld.lld" >> $GITHUB_ENV
+          echo "$(brew --prefix lld)/bin" >> $GITHUB_PATH
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
