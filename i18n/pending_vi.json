@@ -58,7 +58,7 @@
     {
       "key": "\n\n请让签名软件同步软件 Bundle ID、签名应用标识和描述文件的授权范围。通配描述文件不需要改成字面上的 *。",
       "suggested": "",
-      "translation": "\n\nVui lòng để phần mềm ký đồng bộ hóa ID gói phần mềm, ID ứng dụng ký và phạm vi ủy quyền của tệp mô tả. Các tệp mô tả ký tự đại diện không cần phải thay đổi thành dạng chữ *.",
+      "translation": "\n\nHãy để phần mềm ký đồng bộ Bundle ID, mã định danh ứng dụng và phạm vi cấp quyền của profile. Profile wildcard không cần đổi thành dấu * theo nghĩa đen.",
       "count": 1,
       "occurrences": [
         "App/AI/Attachments/TFAIDirectoryPickerDiagnostics.m:53"
@@ -266,7 +266,7 @@
     {
       "key": " · 当前目录暂不可读",
       "suggested": "",
-      "translation": " · Thư mục hiện tại hiện không thể đọc được",
+      "translation": " · Thư mục hiện tại tạm không đọc được",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:111"
@@ -348,7 +348,7 @@
     {
       "key": " 应为布尔值",
       "suggested": "",
-      "translation": " Dự kiến ​​là một boolean",
+      "translation": " Dự kiến là một boolean",
       "count": 2,
       "occurrences": [
         "App/ArchiveImport.m:265",
@@ -358,7 +358,7 @@
     {
       "key": " 应为数组",
       "suggested": "",
-      "translation": " Dự kiến ​​là một mảng",
+      "translation": " Dự kiến là một mảng",
       "count": 2,
       "occurrences": [
         "App/ArchiveImport.m:258",
@@ -404,7 +404,7 @@
     {
       "key": "%@\n%@\n\n将在本会话沙盒内执行，不挂载项目。依赖需先在 Linux 安装；发现后仍需逐项开启工具，交互及未声明只读项需确认调用。服务端可修改沙盒内文件，请只启动可信程序。",
       "suggested": "",
-      "translation": "%@\n%@\n\nNó sẽ được thực thi trong hộp cát phiên này và dự án sẽ không được gắn kết. Trước tiên, các phần phụ thuộc cần phải được cài đặt trên Linux; Sau khi khám phá, các công cụ vẫn cần được mở lần lượt và các mục chỉ đọc tương tác và không được khai báo cần được xác nhận để gọi. Máy chủ có thể sửa đổi các tệp trong hộp cát, vui lòng chỉ khởi động các chương trình đáng tin cậy.",
+      "translation": "%@\n%@\n\nSẽ thực thi trong hộp cát của phiên này, không gắn dự án. Cần cài đặt các gói phụ thuộc trong Linux trước; sau khi phát hiện, vẫn phải bật từng công cụ, và các mục tương tác hoặc không khai báo chỉ đọc phải được xác nhận trước mỗi lần gọi. Máy chủ có thể sửa tệp trong hộp cát, vì vậy chỉ chạy chương trình đáng tin cậy.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:52"
@@ -431,7 +431,7 @@
     {
       "key": "%@ · %@\n%@ · 工具全局共用",
       "suggested": "",
-      "translation": "%@ · %@\n%@ · Công cụ được chia sẻ trên toàn cầu",
+      "translation": "%@ · %@\n%@ · Công cụ dùng chung",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:111"
@@ -684,7 +684,7 @@
     {
       "key": "Alpine Linux · 正在准备",
       "suggested": "",
-      "translation": "Alpine Linux · Đang chuẩn bị",
+      "translation": "Alpine Linux · Đang khởi tạo",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:42"
@@ -1219,7 +1219,7 @@
     {
       "key": "Linux 后台进程已达 %lu 个上限",
       "suggested": "",
-      "translation": "Quá trình nền Linux đã đạt đến giới hạn %lu",
+      "translation": "Đã đạt giới hạn %lu tiến trình nền Linux",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:647"
@@ -1337,7 +1337,7 @@
     {
       "key": "Linux 终端",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối Linux",
+      "translation": "Terminal Linux",
       "count": 2,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:94",
@@ -1356,7 +1356,7 @@
     {
       "key": "Linux 进程 · %@",
       "suggested": "",
-      "translation": "Quá trình Linux · %@",
+      "translation": "Tiến trình Linux · %@",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:39"
@@ -1727,7 +1727,7 @@
     {
       "key": "STDIO 只支持沙盒内绝对 command 与 args；环境值请用 env 字典或设置页钥匙串配置；不接受密钥参数或宿主命令。依赖须先在 Linux 安装。",
       "suggested": "",
-      "translation": "STDIO chỉ hỗ trợ các lệnh và đối số tuyệt đối trong hộp cát; vui lòng sử dụng từ điển env hoặc cấu hình móc khóa trang cài đặt cho các giá trị môi trường; nó không chấp nhận các tham số chính hoặc lệnh máy chủ. Các phần phụ thuộc phải được cài đặt trên Linux trước tiên.",
+      "translation": "STDIO chỉ nhận lệnh và đối số tuyệt đối trong hộp cát; giá trị môi trường dùng từ điển env hoặc cấu hình Keychain trong phần cài đặt; không nhận tham số khóa hay lệnh của máy chủ. Cần cài đặt phụ thuộc trong Linux trước.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIMCP.m:67"
@@ -2073,7 +2073,7 @@
     {
       "key": "下次进入自动读取本机钥匙串",
       "suggested": "",
-      "translation": "Tự động đọc chuỗi khóa cục bộ vào lần tiếp theo bạn nhập",
+      "translation": "Tự đọc Keychain trên thiết bị ở lần mở tiếp theo",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:105"
@@ -2082,7 +2082,7 @@
     {
       "key": "下次重启 App 后、打开终端时执行。所选 Linux 环境会先完整备份；项目源码、消息和人设不会清除。请先保存终端中的工作。",
       "suggested": "",
-      "translation": "Thực thi nó khi bạn mở terminal sau khi khởi động lại ứng dụng vào lần tiếp theo. Môi trường Linux đã chọn sẽ được sao lưu đầy đủ trước tiên; mã nguồn dự án, tin nhắn và cài đặt cá nhân sẽ không bị xóa. Vui lòng lưu công việc của bạn trong thiết bị đầu cuối trước.",
+      "translation": "Thực thi nó khi bạn mở terminal sau khi khởi động lại ứng dụng vào lần tiếp theo. Môi trường Linux đã chọn sẽ được sao lưu đầy đủ trước tiên; mã nguồn dự án, tin nhắn và cài đặt cá nhân sẽ không bị xóa. Vui lòng lưu công việc của bạn trong Terminal trước.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:23"
@@ -2091,7 +2091,7 @@
     {
       "key": "下次重启后、终端启动前删除。此操作不再创建快照，将丢失该环境中的文件和已安装工具；项目源码与聊天记录保留。请先导出需要的文件。",
       "suggested": "",
-      "translation": "Xóa nó sau lần khởi động lại tiếp theo và trước khi khởi động thiết bị đầu cuối. Thao tác này sẽ không tạo ảnh chụp nhanh nữa và các tệp cũng như công cụ đã cài đặt trong môi trường sẽ bị mất; mã nguồn dự án và bản ghi trò chuyện sẽ được giữ lại. Vui lòng xuất các tệp được yêu cầu trước.",
+      "translation": "Xóa nó sau lần khởi động lại tiếp theo và trước khi khởi động Terminal. Thao tác này sẽ không tạo ảnh chụp nhanh nữa và các tệp cũng như công cụ đã cài đặt trong môi trường sẽ bị mất; mã nguồn dự án và bản ghi trò chuyện sẽ được giữ lại. Vui lòng xuất các tệp được yêu cầu trước.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:23"
@@ -2420,7 +2420,7 @@
     {
       "key": "交互终端",
       "suggested": "",
-      "translation": "thiết bị đầu cuối tương tác",
+      "translation": "Terminal tương tác",
       "count": 2,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:111",
@@ -2457,7 +2457,7 @@
     {
       "key": "人设与提示词",
       "suggested": "",
-      "translation": "Ký tự và lời nhắc",
+      "translation": "Nhân vật và lời nhắc",
       "count": 1,
       "occurrences": [
         "App/Studio.m:396"
@@ -2484,7 +2484,7 @@
     {
       "key": "仅保留人设，替换 developer 提示层；工具 schema 保持不变。",
       "suggested": "",
-      "translation": "Chỉ có tính cách được giữ lại và lớp nhắc nhở của nhà phát triển được thay thế; lược đồ công cụ vẫn không thay đổi.",
+      "translation": "Chỉ giữ nhân vật, thay lớp lời nhắc developer; schema công cụ giữ nguyên.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIPersonaUI.m:70"
@@ -2493,7 +2493,7 @@
     {
       "key": "仅保留退出或中断状态。进程未自动重放，命令和输出未写入历史文件。会话 Linux 文件仍保留。",
       "suggested": "",
-      "translation": "Chỉ trạng thái thoát hoặc gián đoạn được giữ lại. Các quy trình không được tự động phát lại và các lệnh cũng như đầu ra không được ghi vào tệp lịch sử. Các tập tin phiên Linux vẫn còn.",
+      "translation": "Chỉ giữ trạng thái đã kết thúc hoặc bị ngắt. Tiến trình không tự chạy lại; lệnh và kết quả không ghi vào lịch sử. Tệp Linux của phiên vẫn được giữ lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:123"
@@ -2538,7 +2538,7 @@
     {
       "key": "仅列出真实监听本机端口的运行中进程。",
       "suggested": "",
-      "translation": "Chỉ liệt kê các tiến trình đang chạy thực sự đang lắng nghe trên cổng cục bộ.",
+      "translation": "Chỉ liệt kê các tiến trình đang chạy thực sự lắng nghe cổng trên máy.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:122"
@@ -2718,7 +2718,7 @@
     {
       "key": "从 dylib.cn 下载并校验后在本页安装，不自动跳转终端。工具和下载缓存全局共用，关闭或删除会话不会删除工具；保持同一应用数据容器覆盖安装也会保留。卸载套件会影响全部会话。",
       "suggested": "",
-      "translation": "Tải xuống và xác minh nó từ dylib.cn, sau đó cài đặt nó trên trang này mà không tự động chuyển đến thiết bị đầu cuối. Các công cụ và bộ nhớ đệm tải xuống được chia sẻ trên toàn cầu. Đóng hoặc xóa phiên sẽ không xóa các công cụ; giữ cùng một vùng chứa dữ liệu ứng dụng ghi đè cài đặt cũng sẽ giữ lại nó. Việc gỡ cài đặt gói sẽ ảnh hưởng đến tất cả các phiên.",
+      "translation": "Tải xuống và xác minh nó từ dylib.cn, sau đó cài đặt nó trên trang này mà không tự động chuyển đến Terminal. Các công cụ và bộ nhớ đệm tải xuống được chia sẻ trên dùng chung. Đóng hoặc xóa phiên sẽ không xóa các công cụ; giữ cùng một vùng chứa dữ liệu ứng dụng ghi đè cài đặt cũng sẽ giữ lại nó. Việc gỡ cài đặt gói sẽ ảnh hưởng đến tất cả các phiên.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:56"
@@ -2763,7 +2763,7 @@
     {
       "key": "从系统“文件”授权文件夹，供所有会话按需读取。授权会保存；外部目录迁移到其他设备后需重新授权。当前采用只读挂载。\n\n证书签名安装：请确保软件的 Bundle ID 与描述文件允许的应用标识匹配（不含前面的 App ID 前缀）。固定标识的描述文件需使用对应 Bundle ID；通配描述文件只需符合授权范围。标识不一致可能导致点“打开”无反应。更改前请备份项目和会话。",
       "suggested": "",
-      "translation": "Cho phép thư mục từ hệ thống \"Tệp\" để đọc theo yêu cầu trong tất cả các phiên. Ủy quyền sẽ được lưu lại; các thư mục bên ngoài cần được cấp phép lại sau khi được chuyển sang thiết bị khác. Hiện tại, việc gắn chỉ đọc được sử dụng.\n\nCài đặt ký chứng chỉ: Vui lòng đảm bảo rằng ID gói của phần mềm khớp với ID ứng dụng được tệp mô tả cho phép (không có tiền tố ID ứng dụng trước đó). Các tệp mô tả có mã định danh cố định cần sử dụng ID gói tương ứng; các tệp mô tả ký tự đại diện chỉ cần tuân thủ phạm vi ủy quyền. Nhận dạng không nhất quán có thể khiến nút \"Mở\" không phản hồi. Vui lòng sao lưu các dự án và phiên trước khi thực hiện thay đổi.",
+      "translation": "Cấp quyền thư mục từ ứng dụng Tệp của hệ thống để mọi phiên đọc khi cần. Quyền được lưu lại; thư mục bên ngoài cần cấp quyền lại sau khi chuyển sang thiết bị khác. Hiện dùng chế độ gắn chỉ đọc.\n\nCài đặt ký chứng chỉ: đảm bảo Bundle ID khớp với mã định danh ứng dụng mà profile cho phép (không tính tiền tố App ID). Profile với mã cố định cần Bundle ID tương ứng; profile wildcard chỉ cần nằm trong phạm vi cấp quyền. Mã không khớp có thể khiến nút “Mở” không phản hồi. Hãy sao lưu dự án và phiên trước khi đổi.",
       "count": 1,
       "occurrences": [
         "App/AI/Attachments/TFAIDirectoryRegistryUI.m:151"
@@ -2808,7 +2808,7 @@
     {
       "key": "任务 %@；终端的后台进程菜单可查看安装进度。安装完成后回到服务页检查依赖。",
       "suggested": "",
-      "translation": "Nhiệm vụ %@; bạn có thể kiểm tra tiến trình cài đặt trong menu tiến trình nền của thiết bị đầu cuối. Sau khi cài đặt hoàn tất, hãy quay lại trang dịch vụ để kiểm tra các phần phụ thuộc.",
+      "translation": "Nhiệm vụ %@; bạn có thể kiểm tra tiến trình cài đặt trong menu tiến trình nền của Terminal. Sau khi cài đặt hoàn tất, hãy quay lại trang dịch vụ để kiểm tra các phần phụ thuộc.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:49"
@@ -2904,7 +2904,7 @@
     {
       "key": "会话 Linux 进程",
       "suggested": "",
-      "translation": "Quá trình phiên Linux",
+      "translation": "Tiến trình Linux của phiên",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:122"
@@ -3290,7 +3290,7 @@
     {
       "key": "停止 Linux 进程",
       "suggested": "",
-      "translation": "Dừng quá trình Linux",
+      "translation": "Dừng tiến trình Linux",
       "count": 1,
       "occurrences": [
         "App/AI/Registry/TFAIToolRegistryUI.m:63"
@@ -3317,7 +3317,7 @@
     {
       "key": "停止当前进程",
       "suggested": "",
-      "translation": "Dừng quá trình hiện tại",
+      "translation": "Dừng tiến trình hiện tại",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:153"
@@ -3444,7 +3444,7 @@
     {
       "key": "先在手机对应会话的 Linux 终端菜单开启「局域网终端授权」；重启后须重新授权。",
       "suggested": "",
-      "translation": "Trước tiên hãy bật \"Ủy quyền thiết bị đầu cuối LAN\" trong menu thiết bị đầu cuối Linux của phiên tương ứng trên điện thoại di động; bạn phải ủy quyền lại sau khi khởi động lại.",
+      "translation": "Trước tiên hãy bật \"Ủy quyền Terminal LAN\" trong menu Terminal Linux của phiên tương ứng trên điện thoại di động; bạn phải ủy quyền lại sau khi khởi động lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRemote.m:16"
@@ -3462,7 +3462,7 @@
     {
       "key": "先校验官方归档并导入独立 fakefs，再安排下次重启切换。当前环境保持运行；切换前完整备份，可恢复快照。切换影响全部终端，已安装工具随所选环境变化；请先打开一次终端创建共享环境。",
       "suggested": "",
-      "translation": "Trước tiên, hãy xác minh kho lưu trữ chính thức và nhập các bản giả mạo độc lập, sau đó sắp xếp công tắc khởi động lại tiếp theo. Môi trường hiện tại vẫn đang chạy; một bản sao lưu hoàn chỉnh trước khi chuyển đổi và các ảnh chụp nhanh có thể được khôi phục. Việc chuyển đổi ảnh hưởng đến tất cả các thiết bị đầu cuối và các công cụ được cài đặt sẽ thay đổi theo môi trường đã chọn; vui lòng mở terminal một lần để tạo môi trường chia sẻ.",
+      "translation": "Trước tiên, hãy xác minh kho lưu trữ chính thức và nhập các bản giả mạo độc lập, sau đó sắp xếp công tắc khởi động lại tiếp theo. Môi trường hiện tại vẫn đang chạy; một bản sao lưu hoàn chỉnh trước khi chuyển đổi và các ảnh chụp nhanh có thể được khôi phục. Việc chuyển đổi ảnh hưởng đến tất cả các Terminal và các công cụ được cài đặt sẽ thay đổi theo môi trường đã chọn; vui lòng mở terminal một lần để tạo môi trường chia sẻ.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRootCatalogUI.m:18"
@@ -3498,7 +3498,7 @@
     {
       "key": "全局 GLOBAL.md",
       "suggested": "",
-      "translation": "toàn cầuGLOBAL.md",
+      "translation": "GLOBAL.md dùng chung",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:33"
@@ -3507,7 +3507,7 @@
     {
       "key": "全局技能、记忆、提示词与人设；项目技能随项目备份",
       "suggested": "",
-      "translation": "Kỹ năng toàn cầu, trí nhớ, lời nhắc và cài đặt ký tự; kỹ năng dự án được hỗ trợ với dự án",
+      "translation": "Kỹ năng, trí nhớ, lời nhắc và nhân vật dùng chung; kỹ năng của dự án được sao lưu cùng dự án",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:30"
@@ -3516,7 +3516,7 @@
     {
       "key": "全局笔记",
       "suggested": "",
-      "translation": "ghi chú toàn cầu",
+      "translation": "Ghi chú dùng chung",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:37"
@@ -3525,7 +3525,7 @@
     {
       "key": "全局能力开关",
       "suggested": "",
-      "translation": "Chuyển đổi khả năng toàn cầu",
+      "translation": "Công tắc khả năng dùng chung",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:88"
@@ -3921,7 +3921,7 @@
     {
       "key": "写入沙盒失败，可能存储空间不足",
       "suggested": "",
-      "translation": "Việc ghi vào hộp cát không thành công, có thể không đủ dung lượng lưu trữ.",
+      "translation": "Ghi vào hộp cát thất bại; có thể do hết dung lượng",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:587"
@@ -4167,7 +4167,7 @@
     {
       "key": "切换查看不会停止进程；App 重启只保留历史状态。",
       "suggested": "",
-      "translation": "Việc chuyển đổi chế độ xem sẽ không dừng quá trình; khởi động lại ứng dụng chỉ giữ lại trạng thái lịch sử.",
+      "translation": "Chuyển chế độ xem không dừng tiến trình; khởi động lại ứng dụng chỉ giữ lại trạng thái lịch sử.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:122"
@@ -4223,7 +4223,7 @@
     {
       "key": "创建或打开项目后即可使用该项目的 Linux 终端。",
       "suggested": "",
-      "translation": "Sau khi tạo hoặc mở một dự án, bạn có thể sử dụng thiết bị đầu cuối Linux của dự án.",
+      "translation": "Sau khi tạo hoặc mở một dự án, bạn có thể sử dụng Terminal Linux của dự án.",
       "count": 1,
       "occurrences": [
         "App/Studio.m:1282"
@@ -4367,7 +4367,7 @@
     {
       "key": "删除旧恢复暂存与恢复前副本，将失去回滚能力；正在等待恢复的数据保留。",
       "suggested": "",
-      "translation": "Nếu bạn xóa giai đoạn khôi phục cũ và các bản sao trước khi khôi phục, bạn sẽ mất khả năng khôi phục; dữ liệu chờ phục hồi sẽ được giữ lại.",
+      "translation": "Xóa bản sao tạm và bản sao trước khi khôi phục cũ sẽ mất khả năng quay lại; dữ liệu đang chờ khôi phục vẫn được giữ.",
       "count": 1,
       "occurrences": [
         "App/StorageSpace.m:39"
@@ -4403,7 +4403,7 @@
     {
       "key": "删除终端输出日志、进程历史及可重建技能视图。请先结束终端任务并保存需要的日志。",
       "suggested": "",
-      "translation": "Đã xóa nhật ký đầu ra của thiết bị đầu cuối, lịch sử quy trình và chế độ xem kỹ năng có thể xây dựng lại. Vui lòng kết thúc tác vụ đầu cuối trước và lưu nhật ký cần thiết.",
+      "translation": "Đã xóa nhật ký đầu ra của Terminal, lịch sử quy trình và chế độ xem kỹ năng có thể xây dựng lại. Vui lòng kết thúc tác vụ đầu cuối trước và lưu nhật ký cần thiết.",
       "count": 1,
       "occurrences": [
         "App/StorageSpace.m:36"
@@ -4543,7 +4543,7 @@
     {
       "key": "包含接收原文件、目录附件解包及终端导出。删除后相关读取入口失效，请先保存所需文件。",
       "suggested": "",
-      "translation": "Bao gồm nhận tệp gốc, giải nén tệp đính kèm thư mục và xuất thiết bị đầu cuối. Lối đọc có liên quan sẽ trở nên không hợp lệ sau khi xóa. Vui lòng lưu các tập tin cần thiết trước tiên.",
+      "translation": "Bao gồm nhận tệp gốc, giải nén tệp đính kèm thư mục và xuất Terminal. Lối đọc có liên quan sẽ trở nên không hợp lệ sau khi xóa. Vui lòng lưu các tập tin cần thiết trước tiên.",
       "count": 1,
       "occurrences": [
         "App/StorageSpace.m:33"
@@ -4634,7 +4634,7 @@
     {
       "key": "卸载共享环境中的套件，并关闭自动安装；所有终端和 AI 会话都会受到影响。",
       "suggested": "",
-      "translation": "Gỡ cài đặt gói khỏi môi trường dùng chung và tắt cài đặt tự động; tất cả các phiên thiết bị đầu cuối và AI đều bị ảnh hưởng.",
+      "translation": "Gỡ cài đặt gói khỏi môi trường dùng chung và tắt cài đặt tự động; tất cả các phiên Terminal và AI đều bị ảnh hưởng.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:87"
@@ -5010,7 +5010,7 @@
     {
       "key": "只能导出沙盒内不超过 1 GiB 的普通文件，符号链接不会跟随",
       "suggested": "",
-      "translation": "Chỉ có thể xuất các tệp thông thường trong hộp cát lên tới 1 GiB, các liên kết tượng trưng sẽ không được theo dõi",
+      "translation": "Chỉ xuất được tệp thường trong hộp cát, tối đa 1 GiB; không đi theo liên kết tượng trưng.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:607"
@@ -5082,7 +5082,7 @@
     {
       "key": "可以新建一个进程，或让 AI 启动。",
       "suggested": "",
-      "translation": "Bạn có thể tạo một quy trình mới hoặc để AI khởi động.",
+      "translation": "Bạn có thể tạo tiến trình mới hoặc để AI khởi động.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:126"
@@ -5127,7 +5127,7 @@
     {
       "key": "可恢复快照",
       "suggested": "",
-      "translation": "Ảnh chụp nhanh có thể phục hồi",
+      "translation": "Ảnh chụp nhanh có thể khôi phục",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:15"
@@ -5219,7 +5219,7 @@
     {
       "key": "合并恢复所选分类，同名文件会被覆盖。恢复前保留原文件；重启 App 后，在会话与工具加载前执行。外部目录授权需重新选择。",
       "suggested": "",
-      "translation": "Hợp nhất và khôi phục các danh mục đã chọn và các tệp có cùng tên sẽ bị ghi đè. Giữ lại file gốc trước khi khôi phục; sau khi khởi động lại ứng dụng, hãy thực thi nó trước khi phiên và các công cụ được tải. Ủy quyền thư mục bên ngoài cần phải được chọn lại.",
+      "translation": "Gộp khôi phục các danh mục đã chọn; tệp trùng tên sẽ bị ghi đè. Hãy giữ lại bản gốc trước khi khôi phục. Việc khôi phục chạy sau khi khởi động lại ứng dụng, trước khi tải phiên và công cụ. Cần cấp quyền lại cho thư mục bên ngoài.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:97"
@@ -5367,7 +5367,7 @@
     {
       "key": "命令已取消",
       "suggested": "",
-      "translation": "Đơn hàng bị hủy",
+      "translation": "Lệnh đã bị hủy",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:464"
@@ -5376,7 +5376,7 @@
     {
       "key": "命令已结束",
       "suggested": "",
-      "translation": "lệnh kết thúc",
+      "translation": "Lệnh đã kết thúc",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:464"
@@ -5385,7 +5385,7 @@
     {
       "key": "命令超时",
       "suggested": "",
-      "translation": "Hết thời gian lệnh",
+      "translation": "Lệnh hết thời gian chờ",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:464"
@@ -5430,7 +5430,7 @@
     {
       "key": "回答风格",
       "suggested": "",
-      "translation": "phong cách trả lời",
+      "translation": "Phong cách trả lời",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:138"
@@ -5439,7 +5439,7 @@
     {
       "key": "回答风格 · 工具按需加载 · 缓存",
       "suggested": "",
-      "translation": "Kiểu trả lời · Tải công cụ theo yêu cầu · Bộ nhớ đệm",
+      "translation": "Phong cách trả lời · Tải công cụ khi cần · Bộ nhớ đệm",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:163"
@@ -5448,7 +5448,7 @@
     {
       "key": "回答风格、工具加载与缓存",
       "suggested": "",
-      "translation": "Kiểu trả lời, tải công cụ và bộ nhớ đệm",
+      "translation": "Phong cách trả lời, tải công cụ và bộ nhớ đệm",
       "count": 1,
       "occurrences": [
         "App/Studio.m:396"
@@ -5457,7 +5457,7 @@
     {
       "key": "回车",
       "suggested": "",
-      "translation": "Nhập",
+      "translation": "Enter",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:52"
@@ -5517,7 +5517,7 @@
     {
       "key": "在共享 Linux 中启动独立 Shell，归属当前会话。从默认工作目录开始，不继承现有终端中的 cd、export 或临时变量；退出 App 后停止。",
       "suggested": "",
-      "translation": "Khởi chạy một shell độc lập trong Linux dùng chung, thuộc sở hữu của phiên hiện tại. Bắt đầu từ thư mục làm việc mặc định, không kế thừa các biến cd, xuất hoặc tạm thời từ các thiết bị đầu cuối hiện có; dừng lại sau khi thoát khỏi ứng dụng.",
+      "translation": "Khởi chạy shell độc lập trong Linux dùng chung, thuộc phiên hiện tại. Bắt đầu từ thư mục làm việc mặc định, không kế thừa cd, export hay biến tạm từ terminal hiện có; tiến trình dừng khi thoát ứng dụng.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:130"
@@ -5607,7 +5607,7 @@
     {
       "key": "备份与恢复",
       "suggested": "",
-      "translation": "Sao lưu và phục hồi",
+      "translation": "Sao lưu và khôi phục",
       "count": 2,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:54",
@@ -5700,7 +5700,7 @@
     {
       "key": "备份在本机进行 · 轻点按钮可终止",
       "suggested": "",
-      "translation": "Quá trình sao lưu diễn ra cục bộ · Có thể kết thúc bằng một lần nhấn nút",
+      "translation": "Sao lưu chạy trên thiết bị · Nhấn nút để hủy",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:90"
@@ -5754,7 +5754,7 @@
     {
       "key": "备份密码",
       "suggested": "",
-      "translation": "Sao lưu mật khẩu",
+      "translation": "Mật khẩu sao lưu",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:104"
@@ -5808,7 +5808,7 @@
     {
       "key": "备份损坏、路径不安全、超过大小限制或已取消；没有恢复数据。",
       "suggested": "",
-      "translation": "Bản sao lưu bị hỏng, đường dẫn không an toàn, vượt quá giới hạn kích thước hoặc bị hủy; không có dữ liệu nào được khôi phục.",
+      "translation": "Bản sao lưu hỏng, đường dẫn không an toàn, vượt quá giới hạn hoặc đã bị hủy; không khôi phục dữ liệu nào.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:122"
@@ -5817,7 +5817,7 @@
     {
       "key": "备份文件",
       "suggested": "",
-      "translation": "Sao lưu tập tin",
+      "translation": "Tệp sao lưu",
       "count": 2,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:17",
@@ -6061,7 +6061,7 @@
     {
       "key": "复制当前目录",
       "suggested": "",
-      "translation": "sao chép thư mục hiện tại",
+      "translation": "Sao chép thư mục hiện tại",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:119"
@@ -6343,7 +6343,7 @@
     {
       "key": "安排恢复",
       "suggested": "",
-      "translation": "Lên lịch phục hồi",
+      "translation": "Lên lịch khôi phục",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:119"
@@ -6379,7 +6379,7 @@
     {
       "key": "安装 App 随附的 Alpine 官方签名工具包，不启动服务器。完成后可重新检查依赖；服务专用 npm/pip 包仍须在 Linux 终端明确安装。",
       "suggested": "",
-      "translation": "Cài đặt bộ công cụ có chữ ký chính thức của Alpine đi kèm với ứng dụng mà không cần khởi động máy chủ. Các phần phụ thuộc có thể được kiểm tra lại khi hoàn thành; Các gói npm/pip dành riêng cho dịch vụ vẫn phải được cài đặt rõ ràng trong thiết bị đầu cuối Linux.",
+      "translation": "Cài đặt bộ công cụ có chữ ký chính thức của Alpine đi kèm với ứng dụng mà không cần khởi động máy chủ. Các phần phụ thuộc có thể được kiểm tra lại khi hoàn thành; Các gói npm/pip dành riêng cho dịch vụ vẫn phải được cài đặt rõ ràng trong Terminal Linux.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:49"
@@ -6728,7 +6728,7 @@
     {
       "key": "密码错误或备份被修改；没有恢复任何数据。",
       "suggested": "",
-      "translation": "Mật khẩu sai hoặc bản sao lưu đã bị sửa đổi; không có dữ liệu nào được phục hồi.",
+      "translation": "Sai mật khẩu hoặc bản sao lưu đã bị thay đổi; không có dữ liệu nào được khôi phục.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:52"
@@ -6909,7 +6909,7 @@
     {
       "key": "导出",
       "suggested": "",
-      "translation": "Xuất khẩu",
+      "translation": "Xuất",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:162"
@@ -7005,7 +7005,7 @@
     {
       "key": "导出文件",
       "suggested": "",
-      "translation": "Xuất tập tin",
+      "translation": "Xuất tệp",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:149"
@@ -7014,7 +7014,7 @@
     {
       "key": "导出文件已丢失",
       "suggested": "",
-      "translation": "Tệp xuất đã bị mất",
+      "translation": "Tệp đã xuất bị thiếu",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:163"
@@ -7023,7 +7023,7 @@
     {
       "key": "导出未完成",
       "suggested": "",
-      "translation": "Xuất chưa hoàn thành",
+      "translation": "Chưa xuất xong",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:163"
@@ -7032,7 +7032,7 @@
     {
       "key": "导出沙盒文件",
       "suggested": "",
-      "translation": "Xuất tệp hộp cát",
+      "translation": "Xuất tệp trong hộp cát",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:159"
@@ -7041,7 +7041,7 @@
     {
       "key": "导出目录包含符号链接，未保存",
       "suggested": "",
-      "translation": "Thư mục xuất chứa các liên kết tượng trưng, ​​chưa được lưu",
+      "translation": "Thư mục xuất chứa liên kết tượng trưng, chưa được lưu",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:613"
@@ -7230,7 +7230,7 @@
     {
       "key": "局域网终端授权",
       "suggested": "",
-      "translation": "Ủy quyền thiết bị đầu cuối LAN",
+      "translation": "Ủy quyền Terminal LAN",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:152"
@@ -7248,7 +7248,7 @@
     {
       "key": "工具保存在 Linux 环境中。所有 AI 和终端共用；同一 App 保留数据覆盖安装后继续可用；卸载影响所有会话，仅移除本页管理的安装，仍被其他工具依赖时会保留。",
       "suggested": "",
-      "translation": "Các công cụ được lưu giữ trong môi trường Linux. Được chia sẻ bởi tất cả AI và thiết bị đầu cuối; cùng một Ứng dụng sẽ giữ lại dữ liệu và tiếp tục khả dụng sau khi ghi đè cài đặt; việc gỡ cài đặt ảnh hưởng đến tất cả các phiên, chỉ cài đặt do trang này quản lý bị xóa và nó sẽ được giữ lại nếu vẫn được các công cụ khác dựa vào.",
+      "translation": "Các công cụ được lưu giữ trong môi trường Linux. Được chia sẻ bởi tất cả AI và Terminal; cùng một Ứng dụng sẽ giữ lại dữ liệu và tiếp tục khả dụng sau khi ghi đè cài đặt; việc gỡ cài đặt ảnh hưởng đến tất cả các phiên, chỉ cài đặt do trang này quản lý bị xóa và nó sẽ được giữ lại nếu vẫn được các công cụ khác dựa vào.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:74"
@@ -7257,7 +7257,7 @@
     {
       "key": "工具全局共用，进程归属当前会话。",
       "suggested": "",
-      "translation": "Các công cụ được chia sẻ trên toàn cầu và các quy trình thuộc về phiên hiện tại.",
+      "translation": "Công cụ dùng chung; tiến trình thuộc phiên hiện tại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:135"
@@ -7542,7 +7542,7 @@
     {
       "key": "已启动会话终端 · 工具全局共用",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối phiên đã bắt đầu · Công cụ được chia sẻ trên toàn cầu",
+      "translation": "Đã khởi động terminal phiên · Công cụ dùng chung",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:94"
@@ -7569,7 +7569,7 @@
     {
       "key": "已复制 %@ 个文件 · 跳过 %@ 项",
       "suggested": "",
-      "translation": "%@ đã sao chép các tệp · %@ các mục bị bỏ qua",
+      "translation": "Đã sao chép %@ tệp · Bỏ qua %@ mục",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:132"
@@ -7779,7 +7779,7 @@
     {
       "key": "已有 %lu 个 Linux 任务运行，请先停止或等待",
       "suggested": "",
-      "translation": "%lu Các tác vụ Linux đang chạy, vui lòng dừng hoặc đợi trước",
+      "translation": "Đang có %lu tác vụ Linux chạy; hãy dừng hoặc đợi chúng kết thúc",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:757"
@@ -7788,7 +7788,7 @@
     {
       "key": "已有 %lu 个 Linux 任务运行，请等待或取消后再试。",
       "suggested": "",
-      "translation": "%lu Các tác vụ Linux đang chạy, vui lòng đợi hoặc hủy rồi thử lại.",
+      "translation": "Đang có %lu tác vụ Linux chạy; hãy đợi hoặc hủy rồi thử lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:499"
@@ -7905,7 +7905,7 @@
     {
       "key": "已跳过工程目录以外的 wildcard 路径。",
       "suggested": "",
-      "translation": "Đường dẫn ký tự đại diện bên ngoài thư mục dự án bị bỏ qua.",
+      "translation": "Đã bỏ qua đường dẫn wildcard ngoài thư mục dự án.",
       "count": 1,
       "occurrences": [
         "App/TheosMakefile.m:69"
@@ -7914,7 +7914,7 @@
     {
       "key": "已连接会话终端 · 保留原目录与变量",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối phiên được kết nối · Giữ lại thư mục gốc và các biến",
+      "translation": "Đã kết nối terminal phiên · Giữ nguyên thư mục và biến",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:113"
@@ -7923,7 +7923,7 @@
     {
       "key": "已连接现有终端 · 保留原目录与变量",
       "suggested": "",
-      "translation": "Đã kết nối với thiết bị đầu cuối hiện có · Giữ các thư mục và biến gốc",
+      "translation": "Đã kết nối terminal hiện có · Giữ nguyên thư mục và biến",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:94"
@@ -8300,7 +8300,7 @@
     {
       "key": "当前会话终端",
       "suggested": "",
-      "translation": "thiết bị đầu cuối phiên hiện tại",
+      "translation": "Terminal phiên hiện tại",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:135"
@@ -8778,7 +8778,7 @@
     {
       "key": "恢复分类不合法。",
       "suggested": "",
-      "translation": "Phân loại phục hồi là bất hợp pháp.",
+      "translation": "Danh mục khôi phục không hợp lệ.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:136"
@@ -8941,7 +8941,7 @@
     {
       "key": "恢复版本",
       "suggested": "",
-      "translation": "phiên bản phục hồi",
+      "translation": "Phiên bản khôi phục",
       "count": 1,
       "occurrences": [
         "App/GitUI.m:194"
@@ -8959,7 +8959,7 @@
     {
       "key": "恢复路径不合法。",
       "suggested": "",
-      "translation": "Con đường phục hồi là bất hợp pháp.",
+      "translation": "Đường dẫn khôi phục không hợp lệ.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:136"
@@ -9022,7 +9022,7 @@
     {
       "key": "所属：%@\n会话 ID：%@\n项目：%@\n当前目录：%@\n新命令默认目录：%@\n\n连接会话终端：继续使用原 Shell，保留 cd 和临时变量。\n新建命令任务：启动独立 Shell，不继承原 Shell 的临时状态。\n\n所有会话共用工具和 Linux 文件；关闭页面不会停止终端，App 结束后进程不自动恢复。",
       "suggested": "",
-      "translation": "Thuộc về: %@\nID phiên: %@\nDự án: %@\nThư mục hiện tại: %@\nThư mục mặc định cho các lệnh mới: %@\n\nKết nối với thiết bị đầu cuối phiên: tiếp tục sử dụng shell gốc, giữ lại cd và các biến tạm thời.\nTạo tác vụ lệnh mới: khởi động Shell độc lập và không kế thừa trạng thái tạm thời của Shell ban đầu.\n\nTất cả các phiên chia sẻ công cụ và tệp Linux; việc đóng trang không dừng thiết bị đầu cuối và quá trình không tự động tiếp tục sau khi ứng dụng kết thúc.",
+      "translation": "Thuộc về: %@\nID phiên: %@\nDự án: %@\nThư mục hiện tại: %@\nThư mục mặc định cho lệnh mới: %@\n\nKết nối terminal phiên: dùng lại shell cũ, giữ lệnh cd và biến tạm.\nTạo tác vụ lệnh mới: khởi động shell độc lập, không kế thừa trạng thái tạm của shell cũ.\n\nMọi phiên dùng chung công cụ và tệp Linux; đóng trang không dừng terminal và tiến trình không tự khôi phục sau khi thoát ứng dụng.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:118"
@@ -9031,7 +9031,7 @@
     {
       "key": "所有终端和 AI 共用持久环境。旧环境保留，可重启切换找回工具；原共享环境也会保留。删除聊天不会删除工具；重建、删除或更换 Linux 版本会影响环境中的工具。",
       "suggested": "",
-      "translation": "Tất cả các thiết bị đầu cuối và AI đều chia sẻ một môi trường bền vững. Môi trường cũ được giữ lại và bạn có thể khởi động lại và chuyển sang truy xuất công cụ; môi trường chia sẻ ban đầu cũng sẽ được giữ lại. Xóa cuộc trò chuyện không xóa các công cụ; việc xây dựng lại, xóa hoặc thay đổi phiên bản Linux sẽ ảnh hưởng đến các công cụ trong môi trường của bạn.",
+      "translation": "Tất cả các Terminal và AI đều chia sẻ một môi trường bền vững. Môi trường cũ được giữ lại và bạn có thể khởi động lại và chuyển sang truy xuất công cụ; môi trường chia sẻ ban đầu cũng sẽ được giữ lại. Xóa cuộc trò chuyện không xóa các công cụ; việc xây dựng lại, xóa hoặc thay đổi phiên bản Linux sẽ ảnh hưởng đến các công cụ trong môi trường của bạn.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:16"
@@ -9184,7 +9184,7 @@
     {
       "key": "执行与回答",
       "suggested": "",
-      "translation": "Thực hiện và trả lời",
+      "translation": "Thực thi và trả lời",
       "count": 3,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:135",
@@ -9213,7 +9213,7 @@
     {
       "key": "执行已获手机会话授权的 Linux 终端操作",
       "suggested": "",
-      "translation": "Thực hiện các hoạt động của thiết bị đầu cuối Linux được ủy quyền bởi phiên di động",
+      "translation": "Thực hiện các hoạt động của Terminal Linux được ủy quyền bởi phiên di động",
       "count": 1,
       "occurrences": [
         "App/Remote/DXRemoteWorkspace.m:104"
@@ -9746,7 +9746,7 @@
     {
       "key": "撤销局域网终端授权",
       "suggested": "",
-      "translation": "Thu hồi ủy quyền thiết bị đầu cuối mạng LAN",
+      "translation": "Thu hồi ủy quyền Terminal mạng LAN",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:152"
@@ -9855,7 +9855,7 @@
     {
       "key": "收起",
       "suggested": "",
-      "translation": "đóng",
+      "translation": "Thu gọn",
       "count": 2,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:90",
@@ -11273,7 +11273,7 @@
     {
       "key": "未开放此终端操作",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối này không mở để hoạt động",
+      "translation": "Terminal này không mở để hoạt động",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRemote.m:18"
@@ -11526,7 +11526,7 @@
     {
       "key": "本地人设与提示词",
       "suggested": "",
-      "translation": "Ký tự địa phương và lời nhắc",
+      "translation": "Nhân vật và lời nhắc cục bộ",
       "count": 1,
       "occurrences": [
         "App/Studio.m:396"
@@ -12085,7 +12085,7 @@
     {
       "key": "校验通过 · 恢复将在重启后执行",
       "suggested": "",
-      "translation": "Đã xác minh thành công · Quá trình khôi phục sẽ được thực hiện sau khi khởi động lại",
+      "translation": "Xác thực thành công · Khôi phục sẽ chạy sau khi khởi động lại",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:80"
@@ -12454,7 +12454,7 @@
     {
       "key": "正在安排恢复",
       "suggested": "",
-      "translation": "Sắp xếp phục hồi",
+      "translation": "Đang lên lịch khôi phục",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackupUI.m:119"
@@ -13000,7 +13000,7 @@
     {
       "key": "沙盒不可用",
       "suggested": "",
-      "translation": "Hộp cát không có sẵn",
+      "translation": "Hộp cát không khả dụng",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIAgentUI.m:50"
@@ -13009,7 +13009,7 @@
     {
       "key": "沙盒初始化未完成，已保留原目录；请在终端页面重试或检查存储空间。",
       "suggested": "",
-      "translation": "Quá trình khởi tạo hộp cát chưa hoàn tất và thư mục gốc vẫn được giữ lại; vui lòng thử lại trên trang thiết bị đầu cuối hoặc kiểm tra dung lượng lưu trữ.",
+      "translation": "Khởi tạo hộp cát chưa xong; thư mục gốc vẫn được giữ nguyên. Hãy thử lại trong Terminal hoặc kiểm tra dung lượng lưu trữ.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:233"
@@ -13027,7 +13027,7 @@
     {
       "key": "没有匹配的人设\n换个关键词试试",
       "suggested": "",
-      "translation": "Không có nhân cách phù hợp\nHãy thử thay đổi từ khóa",
+      "translation": "Không có nhân vật phù hợp\nThử đổi từ khóa",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIPersonaUI.m:159"
@@ -14052,7 +14052,7 @@
     {
       "key": "目录授权 · 只读\n\n发送时只交给 AI 一个目录引用，不复制、不逐个附加，也不上传整个文件夹。AI 按需浏览目录、搜索和读取。读取的片段才会发送给模型服务商。\n\n授权随会话保留；发送后可点击会话中的目录卡片撤销授权。移除待发送卡片会取消此次添加。",
       "suggested": "",
-      "translation": "Ủy quyền thư mục · Chỉ đọc\n\nKhi gửi, chỉ cung cấp cho AI tham chiếu thư mục, không sao chép, nối thêm từng cái một hoặc tải lên toàn bộ thư mục. AI duyệt các thư mục, tìm kiếm và đọc theo yêu cầu. Chỉ các đoạn đã đọc mới được gửi đến nhà cung cấp dịch vụ mô hình.\n\nViệc ủy ​​quyền được giữ lại trong phiên; bạn có thể nhấp vào thẻ thư mục trong phiên để thu hồi ủy quyền sau khi gửi. Việc xóa thẻ đang chờ xử lý sẽ hủy việc bổ sung.",
+      "translation": "Ủy quyền thư mục · Chỉ đọc\n\nKhi gửi, chỉ cung cấp cho AI tham chiếu thư mục, không sao chép, nối thêm từng cái một hoặc tải lên toàn bộ thư mục. AI duyệt các thư mục, tìm kiếm và đọc theo yêu cầu. Chỉ các đoạn đã đọc mới được gửi đến nhà cung cấp dịch vụ mô hình.\n\nViệc ủy quyền được giữ lại trong phiên; bạn có thể nhấp vào thẻ thư mục trong phiên để thu hồi ủy quyền sau khi gửi. Việc xóa thẻ đang chờ xử lý sẽ hủy việc bổ sung.",
       "count": 1,
       "occurrences": [
         "App/AI/Attachments/TFAIAttachmentBrowser.m:10"
@@ -14178,7 +14178,7 @@
     {
       "key": "目标包含链接，未恢复数据。",
       "suggested": "",
-      "translation": "Mục tiêu chứa các liên kết và không có dữ liệu nào được phục hồi.",
+      "translation": "Mục tiêu chứa các liên kết và không có dữ liệu nào được khôi phục.",
       "count": 1,
       "occurrences": [
         "App/AI/Backup/DXBackup.m:141"
@@ -14350,7 +14350,7 @@
     {
       "key": "离线开发包仅适配 Alpine3.21；当前版本请在终端通过官方签名 apk 源安装 python3 py3-pip nodejs npm git 等工具，或恢复3.21快照。",
       "suggested": "",
-      "translation": "Gói phát triển ngoại tuyến chỉ thích ứng với Alpine3.21; đối với phiên bản hiện tại, vui lòng cài đặt python3, py3-pip, nodejs, npm git và các công cụ khác thông qua nguồn apk đã ký chính thức trong thiết bị đầu cuối hoặc khôi phục ảnh chụp nhanh 3.21.",
+      "translation": "Gói phát triển ngoại tuyến chỉ thích ứng với Alpine3.21; đối với phiên bản hiện tại, vui lòng cài đặt python3, py3-pip, nodejs, npm git và các công cụ khác thông qua nguồn apk đã ký chính thức trong Terminal hoặc khôi phục ảnh chụp nhanh 3.21.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:811"
@@ -14688,7 +14688,7 @@
     {
       "key": "终端",
       "suggested": "",
-      "translation": "thiết bị đầu cuối",
+      "translation": "Terminal",
       "count": 1,
       "occurrences": [
         "App/Studio.m:398"
@@ -14697,7 +14697,7 @@
     {
       "key": "终端与逆向",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối và đảo ngược",
+      "translation": "Terminal và đảo ngược",
       "count": 1,
       "occurrences": [
         "App/Studio.m:398"
@@ -14715,7 +14715,7 @@
     {
       "key": "终端历史与持久输出",
       "suggested": "",
-      "translation": "Lịch sử thiết bị đầu cuối và đầu ra liên tục",
+      "translation": "Lịch sử Terminal và đầu ra liên tục",
       "count": 1,
       "occurrences": [
         "App/StorageSpace.m:36"
@@ -14733,7 +14733,7 @@
     {
       "key": "终端已退出，可重新打开",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối đã được thoát và có thể mở lại",
+      "translation": "Terminal đã được thoát và có thể mở lại",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRuntime.m:458"
@@ -14751,7 +14751,7 @@
     {
       "key": "终端操作",
       "suggested": "",
-      "translation": "Vận hành thiết bị đầu cuối",
+      "translation": "Vận hành Terminal",
       "count": 2,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:41",
@@ -14770,7 +14770,7 @@
     {
       "key": "终端未启动",
       "suggested": "",
-      "translation": "Thiết bị đầu cuối chưa được khởi động",
+      "translation": "Terminal chưa được khởi động",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:155"
@@ -14788,7 +14788,7 @@
     {
       "key": "终端设置",
       "suggested": "",
-      "translation": "Cài đặt thiết bị đầu cuối",
+      "translation": "Cài đặt Terminal",
       "count": 2,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:21",
@@ -14826,7 +14826,7 @@
     {
       "key": "统一管理授权文件夹，AI 与终端均可使用",
       "suggested": "",
-      "translation": "Quản lý thống nhất các thư mục được ủy quyền, có thể được sử dụng bởi cả AI và thiết bị đầu cuối",
+      "translation": "Quản lý thống nhất các thư mục được ủy quyền, có thể được sử dụng bởi cả AI và Terminal",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:40"
@@ -15056,7 +15056,7 @@
     {
       "key": "编辑人设",
       "suggested": "",
-      "translation": "Chỉnh sửa tính cách",
+      "translation": "Chỉnh sửa nhân vật",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIPersonaUI.m:58"
@@ -15610,7 +15610,7 @@
     {
       "key": "设置页本机终端",
       "suggested": "",
-      "translation": "Trang cài đặt thiết bị đầu cuối gốc",
+      "translation": "Trang cài đặt Terminal gốc",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:111"
@@ -15664,7 +15664,7 @@
     {
       "key": "该会话的远程终端进程已请求停止。",
       "suggested": "",
-      "translation": "Quá trình thiết bị đầu cuối từ xa cho phiên này đã được yêu cầu dừng lại.",
+      "translation": "Quá trình Terminal từ xa cho phiên này đã được yêu cầu dừng lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:152"
@@ -15691,7 +15691,7 @@
     {
       "key": "该工具须使用 Dylix 原有项目、构建、Git 或终端审批入口。",
       "suggested": "",
-      "translation": "Công cụ này phải sử dụng cổng phê duyệt dự án Dylix, bản dựng, Git hoặc thiết bị đầu cuối.",
+      "translation": "Công cụ này phải sử dụng cổng phê duyệt dự án Dylix, bản dựng, Git hoặc Terminal.",
       "count": 1,
       "occurrences": [
         "App/AI/Agent/TFAIMCP.m:89"
@@ -15808,7 +15808,7 @@
     {
       "key": "请先在终端中选择要复制的文本",
       "suggested": "",
-      "translation": "Vui lòng chọn văn bản bạn muốn sao chép trong thiết bị đầu cuối trước",
+      "translation": "Vui lòng chọn văn bản bạn muốn sao chép trong Terminal trước",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:77"
@@ -16223,7 +16223,7 @@
     {
       "key": "请选择当前项目的真实会话后访问终端",
       "suggested": "",
-      "translation": "Vui lòng chọn phiên thực sự của dự án hiện tại và truy cập thiết bị đầu cuối",
+      "translation": "Vui lòng chọn phiên thực sự của dự án hiện tại và truy cập Terminal",
       "count": 1,
       "occurrences": [
         "App/Remote/DXRemoteWorkspace.m:104"
@@ -16776,7 +16776,7 @@
     {
       "key": "这是全部终端和 AI 共用的环境，删除或重建会影响全部工具。",
       "suggested": "",
-      "translation": "Đây là môi trường được chia sẻ bởi tất cả các thiết bị đầu cuối và AI, việc xóa hoặc xây dựng lại sẽ ảnh hưởng đến tất cả các công cụ.",
+      "translation": "Đây là môi trường được chia sẻ bởi tất cả các Terminal và AI, việc xóa hoặc xây dựng lại sẽ ảnh hưởng đến tất cả các công cụ.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:27"
@@ -16803,7 +16803,7 @@
     {
       "key": "进程不属于此设备与会话，不能访问本机或其他设备的终端。",
       "suggested": "",
-      "translation": "Quá trình này không thuộc về thiết bị và phiên này và không thể truy cập thiết bị đầu cuối của máy này hoặc các thiết bị khác.",
+      "translation": "Quá trình này không thuộc về thiết bị và phiên này và không thể truy cập Terminal của máy này hoặc các thiết bị khác.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRemote.m:19"
@@ -16902,7 +16902,7 @@
     {
       "key": "远程进程记录已达64个，请撤销会话终端授权后重新开启。",
       "suggested": "",
-      "translation": "Số lượng bản ghi quy trình từ xa đã lên tới 64. Vui lòng thu hồi ủy quyền thiết bị đầu cuối phiên và mở lại.",
+      "translation": "Số lượng bản ghi quy trình từ xa đã lên tới 64. Vui lòng thu hồi ủy quyền Terminal phiên và mở lại.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHRemote.m:20"
@@ -16940,7 +16940,7 @@
     {
       "key": "连接会话终端",
       "suggested": "",
-      "translation": "Kết nối thiết bị đầu cuối phiên",
+      "translation": "Kết nối Terminal phiên",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHTerminal.m:136"
@@ -17194,7 +17194,7 @@
     {
       "key": "逐项安装到全局持久 Linux 环境，所有会话和终端直接共用，使用所选软件源并由 apk 校验签名，首次安装需要联网。卸载仅移除本页的安装记录，其他工具仍需要的依赖会保留；终端手动或套件安装的包不会直接删除。",
       "suggested": "",
-      "translation": "Cài đặt từng phần vào môi trường Linux bền bỉ toàn cầu, được chia sẻ trực tiếp bởi tất cả các phiên và thiết bị đầu cuối, sử dụng các nguồn phần mềm đã chọn và được ký bằng xác minh apk, cần có kết nối Internet để cài đặt lần đầu. Việc gỡ cài đặt chỉ xóa bản ghi cài đặt của trang này và các phần phụ thuộc vẫn được các công cụ khác yêu cầu sẽ được giữ lại; các gói được cài đặt thủ công bởi thiết bị đầu cuối hoặc bởi một bộ phần mềm sẽ không bị xóa trực tiếp.",
+      "translation": "Cài đặt từng phần vào môi trường Linux bền bỉ dùng chung, được chia sẻ trực tiếp bởi tất cả các phiên và Terminal, sử dụng các nguồn phần mềm đã chọn và được ký bằng xác minh apk, cần có kết nối Internet để cài đặt lần đầu. Việc gỡ cài đặt chỉ xóa bản ghi cài đặt của trang này và các phần phụ thuộc vẫn được các công cụ khác yêu cầu sẽ được giữ lại; các gói được cài đặt thủ công bởi Terminal hoặc bởi một bộ phần mềm sẽ không bị xóa trực tiếp.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHHub.m:56"
@@ -17268,7 +17268,7 @@
     {
       "key": "重启后将这份旧环境切换为所有终端共用的环境。当前共享环境会保留在原旧环境位置，不合并或删除工具。",
       "suggested": "",
-      "translation": "Sau khi khởi động lại, hãy chuyển môi trường cũ này sang môi trường được chia sẻ bởi tất cả các thiết bị đầu cuối. Môi trường chia sẻ hiện tại sẽ vẫn ở vị trí của môi trường cũ và các công cụ sẽ không được hợp nhất hoặc xóa.",
+      "translation": "Sau khi khởi động lại, hãy chuyển môi trường cũ này sang môi trường được chia sẻ bởi tất cả các Terminal. Môi trường chia sẻ hiện tại sẽ vẫn ở vị trí của môi trường cũ và các công cụ sẽ không được hợp nhất hoặc xóa.",
       "count": 1,
       "occurrences": [
         "App/AI/Sandbox/TFAIISHEnvironmentUI.m:23"
@@ -17666,7 +17666,7 @@
     {
       "key": "项目 Linux 终端",
       "suggested": "",
-      "translation": "Dự án thiết bị đầu cuối Linux",
+      "translation": "Dự án Terminal Linux",
       "count": 2,
       "occurrences": [
         "App/Studio.m:1006",
@@ -17898,7 +17898,7 @@
     {
       "key": "项目默认继承全局连接。点击服务可为此项目选择；点击当前生效可恢复继承。",
       "suggested": "",
-      "translation": "Các dự án kế thừa các kết nối toàn cầu theo mặc định. Bấm vào Dịch vụ để chọn cho dự án này; nhấp vào Hiện có hiệu lực để tiếp tục kế thừa.",
+      "translation": "Các dự án kế thừa các kết nối dùng chung theo mặc định. Bấm vào Dịch vụ để chọn cho dự án này; nhấp vào Hiện có hiệu lực để tiếp tục kế thừa.",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAISettings.m:162"
@@ -18015,7 +18015,7 @@
     {
       "key": "验证与恢复",
       "suggested": "",
-      "translation": "Xác minh và phục hồi",
+      "translation": "Xác minh và khôi phục",
       "count": 1,
       "occurrences": [
         "App/AI/UI/TFAIModelConfiguration.m:20"
